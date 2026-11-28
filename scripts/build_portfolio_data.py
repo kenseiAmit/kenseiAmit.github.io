@@ -2,7 +2,7 @@
 """
 Deterministic portfolio data & asset compiler for kenseiAmit.github.io.
 Extracts real Mermaid topologies, quick-start snippets, empirical telemetry charts,
-animated SVG traces, and verified runtime JSON payloads across all 31 repositories.
+animated SVG traces, and verified runtime JSON payloads across all 32 repositories.
 """
 
 from __future__ import annotations
@@ -76,7 +76,7 @@ ROLE_TRACKS = [
     {
         "id": "all",
         "label": "Executive Overview",
-        "badge": "All 31 Systems",
+        "badge": "All 32 Systems",
         "headline": "End-to-End Agentic AI, AI Security & Cloud MLOps Engineering",
         "pitch": "Curated view leading with 7 verified flagship architectures across multi-agent protocols (MCP, A2A, ADK, LangGraph), runtime AI security & EU AI Act governance, FinOps-optimized LLMOps gateways, and multi-cloud MLOps."
     },
@@ -220,6 +220,18 @@ CURATED_SYSTEMS = {
         "summary": "End-to-end aerospace RAG and real-time asynchronous RAGAS v0.4.3 evaluation engine over 6.23 MB of primary NASA Apollo 11, Apollo 13, and Challenger (STS-51L) transcripts—combining sentence-aligned idempotent ChromaDB indexing, query-inferred mission routing, epistemic grounding, and Streamlit live telemetry.",
         "tradeoff": "Paired query-inferred single-mission ChromaDB metadata routing + 2k candidate deduplication with concurrent AsyncOpenAI RAGAS scoring (`IncompleteOutput` 8k -> 16k fallback)—achieving 0.9861 context precision and 0.9583 faithfulness while preserving unfiltered cross-mission comparisons.",
         "stack": ["OpenAI", "ChromaDB", "RAGAS", "Streamlit", "AsyncIO", "Pytest", "Python", "GitHub Actions"],
+        "language": "Python"
+    },
+    "omnitrainer-multimodal-service-trainer": {
+        "title": "OmniTrainer: Multimodal Guardrail & Service Simulator",
+        "domainId": "llmops-eval",
+        "tracks": ["llmops", "agentic-ai", "ai-security"],
+        "flagship": False,
+        "flagshipRank": 99,
+        "metrics": ["4-Modality Guardrails", "100% Txt/Img/Aud Flags", "Phoenix OTel Spans", "55/55 Pytest Pass"],
+        "summary": "Zero-trust multimodal AI customer service simulator and pre-inference moderation platform built with Pydantic AI, Google Gemini 2.5 Flash-Lite, Bearer-secured FastAPI (`:8000`), Gradio 5 (`:7860`), Arize Phoenix OpenTelemetry (`:6006`), and statistical `pydantic-evals` + `LLMJudge` benchmarks.",
+        "tradeoff": "Decoupled pre-inference text, image, audio ASR+PII, and video guardrails behind an HTTPBearer FastAPI microservice with magic-byte MIME inspection—blocking rude tone and spoken SSN/DOB PII before reaching the stateful customer LLM while linking full multi-turn OTel span trees.",
+        "stack": ["Pydantic AI", "Google Gemini 2.5", "FastAPI", "Gradio 5", "Arize Phoenix", "OpenTelemetry", "Pydantic Evals", "GitHub Actions"],
         "language": "Python"
     },
     "claude-multiagent-pr-reviewer": {
@@ -1082,9 +1094,9 @@ def main() -> None:
             "siteUrl": "https://kenseiamit.github.io",
             "summary": "Engineering production-grade multi-agent systems (MCP, A2A, Google ADK, LangGraph, Claude Agent SDK, Semantic Kernel), adversarial AI security & EU AI Act governance, and FinOps-calibrated MLOps pipelines across GCP, AWS, and Azure.",
             "stats": [
-                {"value": "31", "label": "Public Production Systems", "sub": "MIT Licensed · End-to-End Documented"},
+                {"value": "32", "label": "Public Production Systems", "sub": "MIT Licensed · End-to-End Documented"},
                 {"value": "61.9%", "label": "Verified LLM Cost Reduction", "sub": "Tiered Routing + 1.4ms Semantic Cache"},
-                {"value": "500+", "label": "Automated Eval & Security Gates", "sub": "12 Passing GitHub Actions CI Pipelines"},
+                {"value": "500+", "label": "Automated Eval & Security Gates", "sub": "13 Passing GitHub Actions CI Pipelines"},
                 {"value": "3 Clouds", "label": "Multi-Cloud AI Architecture", "sub": "GCP Vertex/ADK · AWS Bedrock · Azure AI"}
             ]
         },

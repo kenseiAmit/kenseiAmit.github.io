@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Syncs:
-#   1. kenseiAmit/nexushub-autonomous-knowledge-agent (creates repo if needed + pushes 16-commit history & v1.0.0 tag)
-#   2. @kenseiAmit GitHub display name ("Amit Kumar") + 31-System bio
+#   1. kenseiAmit/omnitrainer-multimodal-service-trainer (creates repo if needed + pushes 16-commit history & v1.0.0 tag)
+#   2. @kenseiAmit GitHub display name ("Amit Kumar") + 32-System bio
 #   3. kenseiAmit/kenseiAmit profile README & kenseiAmit/kenseiAmit.github.io website
 # Usage: GITHUB_PAT="<your_kenseiAmit_pat>" [HF_TOKEN="<your_hf_token>"] bash scripts/sync_github_profile.sh
 set -euo pipefail
@@ -12,7 +12,7 @@ if [[ -z "${GITHUB_PAT:-}" ]]; then
 fi
 
 SHOWCASE_DIR="$(cd "$(dirname "$0")/../.." && pwd)"
-NEW_REPO="nexushub-autonomous-knowledge-agent"
+NEW_REPO="omnitrainer-multimodal-service-trainer"
 
 echo "1/4 Ensuring kenseiAmit/${NEW_REPO} exists on GitHub & pushing main + v1.0.0 tag..."
 HTTP_CODE="$(curl -sS -o /dev/null -w "%{http_code}" \
@@ -27,7 +27,7 @@ if [[ "$HTTP_CODE" == "404" ]]; then
     -H "X-GitHub-Api-Version: 2022-11-28" \
     -d "{
       \"name\": \"${NEW_REPO}\",
-      \"description\": \"Autonomous 8-Node LangGraph Multi-Agent Customer Support Engine with FastMCP Protocol Server, 0.55 Confidence-Gated Hybrid RAG & Dual SQLite Memory (14/14 Pytest Gates)\",
+      \"description\": \"Zero-Trust Multimodal AI Customer Service Simulator & Pre-Inference Guardrail Platform (Pydantic AI · Google Gemini 2.5 · FastAPI · Gradio 5 · Arize Phoenix OpenTelemetry · 55/55 Pytest Gates)\",
       \"homepage\": \"https://kenseiamit.github.io/portfolio/?system=${NEW_REPO}\",
       \"private\": false,
       \"has_issues\": true,
@@ -43,7 +43,7 @@ curl -fsSL -X PUT "https://api.github.com/repos/kenseiAmit/${NEW_REPO}/topics" \
   -H "Authorization: Bearer $GITHUB_PAT" \
   -H "Accept: application/vnd.github+json" \
   -H "X-GitHub-Api-Version: 2022-11-28" \
-  -d '{"names":["langgraph","mcp","fastmcp","multi-agent-systems","rag","agentic-ai","llmops","python"]}' >/dev/null || true
+  -d '{"names":["multimodal-ai","pydantic-ai","gemini","fastapi","opentelemetry","arize-phoenix","guardrails","llmops"]}' >/dev/null || true
 
 echo "2/4 Updating @kenseiAmit GitHub Display Name ('Amit Kumar'), Bio & Website URL..."
 curl -fsSL -X PATCH "https://api.github.com/user" \
@@ -52,7 +52,7 @@ curl -fsSL -X PATCH "https://api.github.com/user" \
   -H "X-GitHub-Api-Version: 2022-11-28" \
   -d '{
     "name": "Amit Kumar",
-    "bio": "Data, MLOps & Agentic AI Engineer · IIT Kanpur · 31 Systems (MCP, A2A, ADK, LangGraph, AI Security & Cloud MLOps) → https://kenseiamit.github.io",
+    "bio": "Data, MLOps & Agentic AI Engineer · IIT Kanpur · 32 Systems (MCP, A2A, ADK, LangGraph, AI Security & Cloud MLOps) → https://kenseiamit.github.io",
     "blog": "https://kenseiamit.github.io",
     "location": "Stockholm, Sweden"
   }' >/dev/null
@@ -86,4 +86,4 @@ if [[ -n "${HF_TOKEN:-}" ]]; then
   HF_USERNAME="kenseiamit" HF_TOKEN="$HF_TOKEN" bash "$SHOWCASE_DIR/hf-space-agentops-governance-demo/deploy_to_hf_spaces.sh"
 fi
 
-echo "Done! Published kenseiAmit/${NEW_REPO} (with atomic commits & v1.0.0 tag) and updated @kenseiAmit + kenseiamit.github.io (31 Systems)."
+echo "Done! Published kenseiAmit/${NEW_REPO} (with atomic commits & v1.0.0 tag) and updated @kenseiAmit + kenseiamit.github.io (32 Systems)."

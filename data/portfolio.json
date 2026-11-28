@@ -11,7 +11,7 @@
     "summary": "Engineering production-grade multi-agent systems (MCP, A2A, Google ADK, LangGraph, Claude Agent SDK, Semantic Kernel), adversarial AI security & EU AI Act governance, and FinOps-calibrated MLOps pipelines across GCP, AWS, and Azure.",
     "stats": [
       {
-        "value": "31",
+        "value": "32",
         "label": "Public Production Systems",
         "sub": "MIT Licensed \u00b7 End-to-End Documented"
       },
@@ -23,7 +23,7 @@
       {
         "value": "500+",
         "label": "Automated Eval & Security Gates",
-        "sub": "12 Passing GitHub Actions CI Pipelines"
+        "sub": "13 Passing GitHub Actions CI Pipelines"
       },
       {
         "value": "3 Clouds",
@@ -86,26 +86,26 @@
     {
       "id": "all",
       "label": "Executive Overview",
-      "badge": "All 31 Systems",
+      "badge": "All 32 Systems",
       "headline": "End-to-End Agentic AI, AI Security & Cloud MLOps Engineering",
       "pitch": "Curated view leading with 7 verified flagship architectures across multi-agent protocols (MCP, A2A, ADK, LangGraph), runtime AI security & EU AI Act governance, FinOps-optimized LLMOps gateways, and multi-cloud MLOps.",
-      "count": 31
+      "count": 32
     },
     {
       "id": "agentic-ai",
       "label": "Agentic AI & MCP",
-      "badge": "18 Systems",
+      "badge": "19 Systems",
       "headline": "Senior / Principal Agentic AI & Multi-Agent Systems Track",
       "pitch": "Production orchestration across Anthropic Claude Agent SDK, Google ADK (A2A JSON-RPC), LangGraph StateGraphs, Microsoft Semantic Kernel, PydanticAI, and custom FastMCP servers\u2014combining deterministic math/SQL tools with bounded autonomy.",
-      "count": 18
+      "count": 19
     },
     {
       "id": "llmops",
       "label": "LLMOps & Reliability",
-      "badge": "11 Systems",
+      "badge": "12 Systems",
       "headline": "LLMOps, AgentOps, Evaluation & FinOps Platform Track",
       "pitch": "Focused on unit economics, latency, and post-deployment reliability: 61.9% tiered-routing cost savings, 1.4ms semantic caching, Arize Phoenix OpenTelemetry spans, RAGAS sweeps, AST sandboxes, and sliced Brier calibration.",
-      "count": 11
+      "count": 12
     },
     {
       "id": "fintech",
@@ -118,10 +118,10 @@
     {
       "id": "ai-security",
       "label": "AI Security & GRC",
-      "badge": "7 Systems",
+      "badge": "8 Systems",
       "headline": "AI Security Engineering, Red-Teaming & EU AI Act Governance Track",
       "pitch": "Both offensive exploit engineering (PyTorch FGSM evasion, label-flip poisoning, FAISS RAG exfiltration) and verifiable defense-in-depth (36/36 Bedrock Guardrails, STRIDE-ML, ML-BOM, IAM explicit-deny, TreeSHAP + EU AI Act Annex III).",
-      "count": 7
+      "count": 8
     },
     {
       "id": "mlops",
@@ -1143,6 +1143,84 @@
         {
           "caption": "Challenger",
           "url": "https://raw.githubusercontent.com/kenseiAmit/nasa-mission-rag-eval-engine/main/docs/images/03_challenger_grounded_analysis.png"
+        }
+      ]
+    },
+    {
+      "slug": "omnitrainer-multimodal-service-trainer",
+      "title": "OmniTrainer: Multimodal Guardrail & Service Simulator",
+      "domainId": "llmops-eval",
+      "domainName": "LLMOps & Calibration",
+      "domainColor": "#A855F7",
+      "tracks": [
+        "llmops",
+        "agentic-ai",
+        "ai-security"
+      ],
+      "flagship": false,
+      "flagshipRank": 99,
+      "metrics": [
+        "4-Modality Guardrails",
+        "100% Txt/Img/Aud Flags",
+        "Phoenix OTel Spans",
+        "55/55 Pytest Pass"
+      ],
+      "summary": "Zero-trust multimodal AI customer service simulator and pre-inference moderation platform built with Pydantic AI, Google Gemini 2.5 Flash-Lite, Bearer-secured FastAPI (`:8000`), Gradio 5 (`:7860`), Arize Phoenix OpenTelemetry (`:6006`), and statistical `pydantic-evals` + `LLMJudge` benchmarks.",
+      "tradeoff": "Decoupled pre-inference text, image, audio ASR+PII, and video guardrails behind an HTTPBearer FastAPI microservice with magic-byte MIME inspection\u2014blocking rude tone and spoken SSN/DOB PII before reaching the stateful customer LLM while linking full multi-turn OTel span trees.",
+      "highlights": [
+        "Zero-Trust Pre-Inference Multimodal Guardrails ([fastapi_app.py](multimodal_moderation/fastapi_app.py), [gradio_app.py](multimodal_moderation/gradio_app.py)): Intercepts outbound text, images (`JPEG`/`PNG`/`WebP`), audio (`MP3`/`WAV`), and video (`MP4`) via magic-byte MIME verification (`filetype`) and 5 MB payload limits before any unsafe tone or PII reaches the customer LLM.",
+        "Strongly Typed `Pydantic AI` Moderation Schemas ([moderation_result.py](multimodal_moderation/types/moderation_result.py)): Enforces deterministic structured outputs across four specialized Gemini 2.5 agents (`TextModerationResult`, `ImageModerationResult`, `AudioModerationResult` with inline ASR transcription, and `VideoModerationResult`).",
+        "Decoupled Frontend / Microservice Topology: Separates the `Gradio 5` multimodal cockpit (`:7860`) from the `HTTPBearer`-protected `FastAPI` guardrail service (`:8000`), allowing drop-in reuse behind React/Next.js apps or Zendesk/Slack webhooks.",
+        "Full-Stack OpenTelemetry & Arize Phoenix Tracing ([tracing.py](multimodal_moderation/tracing.py)): Correlates multi-turn sessions under a persistent root `conversation` span (`session.id`), nesting per-turn `chat_turn`, `moderate_{text|image|audio|video}`, blocked `feedback`, and `llm_customer` spans (`:6006`).",
+        "Statistical `pydantic-evals` + `LLMJudge` & 55-Test CI Suite ([evals/](evals/), [tests/](tests/)): Combines multi-run `LLMJudge` assertion suites across all four modalities with 55 deterministic offline `pytest` gates (`TestModel`, FastAPI `TestClient`, MIME magic bytes, and Gradio component wiring)."
+      ],
+      "mermaids": [
+        "flowchart LR\n    subgraph UI[\"Gradio 5 Training Cockpit (:7860)\"]\n        Rep[\"Trainee Support Rep\\n(Text / Image / Audio / Video)\"]\n        ChatUI[\"gr.ChatInterface\\n+ MultimodalTextbox\"]\n        FeedbackUI[\"Moderation Feedback Sidebar\\n(Real-Time Rationale & ASR)\"]\n        State[\"gr.State\\n(Pydantic AI Message History)\"]\n    end\n\n    subgraph API[\"FastAPI Guardrail Service (:8000)\"]\n        Auth[\"HTTPBearer Auth\\n(USER_API_KEY)\"]\n        MIME[\"MIME & Size Validator\\n(filetype + 5MB Cap)\"]\n        TAgent[\"Text Moderation Agent\\n(PII \u00b7 Unfriendly \u00b7 Unprofessional)\"]\n        IAgent[\"Image Moderation Agent\\n(PII/Person \u00b7 Disturbing \u00b7 Low Quality)\"]\n        AAgent[\"Audio Moderation Agent\\n(ASR Transcription \u00b7 PII \u00b7 Tone)\"]\n        VAgent[\"Video Moderation Agent\\n(Face/PII \u00b7 Disturbing \u00b7 Quality)\"]\n    end\n\n    subgraph Sim[\"Customer Simulation\"]\n        CustAgent[\"ACME Customer Agent\\n(Stateful Gemini 2.5 Persona)\"]\n    end\n\n    subgraph Obs[\"Observability (:6006)\"]\n        OTel[\"OpenTelemetry + OpenInference\\n(conversation -> chat_turn -> spans)\"]\n        Phoenix[\"Arize Phoenix Dashboard\\n(Traces \u00b7 Spans \u00b7 Media Links)\"]\n    end\n\n    Rep --> ChatUI\n    ChatUI -->|\"HTTP POST + Bearer\"| Auth --> MIME\n    MIME --> TAgent & IAgent & AAgent & VAgent\n    TAgent & IAgent & AAgent & VAgent -->|\"Structured Pydantic Result\"| ChatUI\n    ChatUI -->|\"Flagged -> Block + Rationale\"| FeedbackUI\n    ChatUI -->|\"Safe -> Text + BinaryContent\"| CustAgent\n    State <--> CustAgent\n    CustAgent -->|\"Contextual Reply\"| ChatUI\n    ChatUI -.->|\"OTLP HTTP /v1/traces\"| OTel --> Phoenix\n    CustAgent -.->|\"Instrumented Agent Spans\"| OTel"
+      ],
+      "quickStart": "uv venv .venv\nsource .venv/bin/activate\nuv pip install -e \".[dev]\"\n\n# Run all 55 deterministic offline unit, FastAPI & Gradio wiring tests (no API key needed)\npytest tests/ -v -m \"not integration\" --ignore=tests/test_env_setup.py\n\n# Launch full platform (Arize Phoenix :6006 + FastAPI :8000 + Gradio 5 :7860)\ncp .env.example .env   # Set GEMINI_API_KEY and USER_API_KEY\nmultimodal-moderation",
+      "stack": [
+        "Pydantic AI",
+        "Google Gemini 2.5",
+        "FastAPI",
+        "Gradio 5",
+        "Arize Phoenix",
+        "OpenTelemetry",
+        "Pydantic Evals",
+        "GitHub Actions"
+      ],
+      "language": "Python",
+      "repoUrl": "https://github.com/kenseiAmit/omnitrainer-multimodal-service-trainer",
+      "liveUrl": null,
+      "ci": {
+        "badge": "https://github.com/kenseiAmit/omnitrainer-multimodal-service-trainer/actions/workflows/ci.yml/badge.svg",
+        "url": "https://github.com/kenseiAmit/omnitrainer-multimodal-service-trainer/actions/workflows/ci.yml"
+      },
+      "liveDemoSvg": "assets/demos/omnitrainer-multimodal-service-trainer.svg",
+      "primaryImage": "assets/telemetry/omnitrainer-multimodal-service-trainer.png",
+      "gallery": [
+        {
+          "caption": "OmniTrainer Multimodal Enterprise Architecture Blueprint",
+          "url": "assets/telemetry/omnitrainer-multimodal-service-trainer.png"
+        },
+        {
+          "caption": "OmniTrainer Multimodal Evaluation & Latency Scorecard",
+          "url": "https://raw.githubusercontent.com/kenseiAmit/omnitrainer-multimodal-service-trainer/main/docs/images/01_multimodal_eval_and_latency_scorecard.png"
+        },
+        {
+          "caption": "Gradio Multimodal Product Verification",
+          "url": "https://raw.githubusercontent.com/kenseiAmit/omnitrainer-multimodal-service-trainer/main/docs/screenshots/01_gradio_multimodal_welcome_and_image.png"
+        },
+        {
+          "caption": "Gradio Audio ASR Transcription & SSN/DOB PII Guardrail",
+          "url": "https://raw.githubusercontent.com/kenseiAmit/omnitrainer-multimodal-service-trainer/main/docs/screenshots/03_gradio_audio_pii_moderation.png"
+        },
+        {
+          "caption": "Arize Phoenix 5-Turn Multimodal Trace Tree",
+          "url": "https://raw.githubusercontent.com/kenseiAmit/omnitrainer-multimodal-service-trainer/main/docs/screenshots/07_phoenix_multimodal_trace_tree.png"
+        },
+        {
+          "caption": "Arize Phoenix Audio Span Inspector",
+          "url": "https://raw.githubusercontent.com/kenseiAmit/omnitrainer-multimodal-service-trainer/main/docs/screenshots/08_phoenix_audio_span_inspector.png"
         }
       ]
     },

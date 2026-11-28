@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 280" width="960" height="280">
+  <rect width="960" height="280" rx="14" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
+  <rect x="0" y="0" width="960" height="36" rx="14" fill="#1E293B"/>
+  <circle cx="22" cy="18" r="6" fill="#EF4444"/>
+  <circle cx="42" cy="18" r="6" fill="#F59E0B"/>
+  <circle cx="62" cy="18" r="6" fill="#10B981"/>
+  <text x="480" y="22.5" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">multimodal-moderation   # Phoenix (:6006) + FastAPI (:8000) + Gradio 5 (:7860)</text>
+
+  <g font-family="JetBrains Mono, SFMono-Regular, Menlo, monospace" font-size="12" transform="translate(26, 62)">
+    <text x="0" y="0" fill="#38BDF8">[turn 2 · image]</text>
+    <text x="138" y="0" fill="#CBD5E1">POST /api/v1/moderate_image_file (JPEG, 34 KB) -&gt; pii=False, low_quality=False -&gt; FORWARDED</text>
+
+    <text x="0" y="26" fill="#F87171">[turn 3 · text]</text>
+    <text x="138" y="26" fill="#FCA5A5">POST /api/v1/moderate_text -&gt; is_unfriendly=True, is_unprofessional=True -&gt; BLOCKED (0 LLM leak)</text>
+
+    <text x="0" y="52" fill="#FBBF24">[turn 4 · audio]</text>
+    <text x="138" y="52" fill="#FDE68A">POST /api/v1/moderate_audio_file -&gt; ASR: "DOB Nov 2, 1978, SSN 123456789" -&gt; contains_pii=True BLOCKED</text>
+
+    <text x="0" y="78" fill="#10B981">[turn 5 · offer]</text>
+    <text x="138" y="78" fill="#E2E8F0">Safe 3x replacement bundle -&gt; customer_agent.run(BinaryContent + history) -&gt; De-escalated!</text>
+
+    <line x1="0" y1="98" x2="908" y2="98" stroke="#1E293B" stroke-width="1.5"/>
+
+    <text x="0" y="122" fill="#C084FC" font-weight="700">✓ Phoenix OTel:</text>
+    <text x="138" y="122" fill="#F8FAFC">conversation (session.id) -&gt; chat_turn -&gt; moderate_{text|image|audio} -&gt; feedback / llm_customer</text>
+
+    <text x="0" y="148" fill="#6EE7B7" font-weight="700">✓ Pydantic Evals:</text>
+    <text x="138" y="148" fill="#F8FAFC">Image 100.0% · Text 91.7% (100% flags) · Audio 90.0% (100% flags + ASR) · Bearer 401: 1.7 ms</text>
+
+    <text x="0" y="176" fill="#94A3B8">CI Verification -&gt; 55/55 Deterministic Pytest Gates (TestModel + FastAPI TestClient + MIME + Gradio Wiring)</text>
+  </g>
+</svg>
