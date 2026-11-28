@@ -45,7 +45,7 @@ curl -fsSL -X PUT "https://api.github.com/repos/kenseiAmit/${NEW_REPO}/topics" \
   -H "X-GitHub-Api-Version: 2022-11-28" \
   -d '{"names":["multimodal-ai","pydantic-ai","gemini","fastapi","opentelemetry","arize-phoenix","guardrails","llmops"]}' >/dev/null || true
 
-echo "2/4 Updating @kenseiAmit GitHub Display Name ('Amit Kumar'), Bio & Website URL..."
+echo "2/4 Updating @kenseiAmit GitHub Display Name, Bio & Core Repo Descriptions..."
 curl -fsSL -X PATCH "https://api.github.com/user" \
   -H "Authorization: Bearer $GITHUB_PAT" \
   -H "Accept: application/vnd.github+json" \
@@ -57,15 +57,45 @@ curl -fsSL -X PATCH "https://api.github.com/user" \
     "location": "Stockholm, Sweden"
   }' >/dev/null
 
-echo "3/4 Pushing kenseiAmit/kenseiAmit profile README & SVG banner..."
+curl -fsSL -X PATCH "https://api.github.com/repos/kenseiAmit/kenseiAmit" \
+  -H "Authorization: Bearer $GITHUB_PAT" \
+  -H "Accept: application/vnd.github+json" \
+  -H "X-GitHub-Api-Version: 2022-11-28" \
+  -d '{
+    "description": "Executive engineering profile & 32-system architecture index for Amit Kumar (@kenseiAmit).",
+    "homepage": "https://kenseiamit.github.io"
+  }' >/dev/null
+
+curl -fsSL -X PATCH "https://api.github.com/repos/kenseiAmit/kenseiAmit.github.io" \
+  -H "Authorization: Bearer $GITHUB_PAT" \
+  -H "Accept: application/vnd.github+json" \
+  -H "X-GitHub-Api-Version: 2022-11-28" \
+  -d '{
+    "description": "Interactive engineering portfolio & runtime trace replay showcase across 32 Agentic AI, AI Security & Cloud MLOps systems.",
+    "homepage": "https://kenseiamit.github.io"
+  }' >/dev/null
+
+echo "3/4 Pushing kenseiAmit/kenseiAmit, kenseiAmit.github.io & sanitized system repositories..."
 GIT_TERMINAL_PROMPT=0 git -C "$SHOWCASE_DIR/kenseiAmit" \
   -c "credential.helper=" \
   push "https://x-access-token:${GITHUB_PAT}@github.com/kenseiAmit/kenseiAmit.git" main:main --force --quiet
 
-echo "4/4 Pushing kenseiAmit/kenseiAmit.github.io portfolio website..."
 GIT_TERMINAL_PROMPT=0 git -C "$SHOWCASE_DIR/kenseiAmit.github.io" \
   -c "credential.helper=" \
   push "https://x-access-token:${GITHUB_PAT}@github.com/kenseiAmit/kenseiAmit.github.io.git" main:main --force --quiet
+
+echo "4/4 Syncing all sanitized public repositories to GitHub..."
+for repo_path in "$SHOWCASE_DIR"/*; do
+  [[ -d "$repo_path/.git" ]] || continue
+  repo_name="$(basename "$repo_path")"
+  if [[ "$repo_name" == "kenseiAmit" || "$repo_name" == "kenseiAmit.github.io" || "$repo_name" == "hf-space-agentops-governance-demo" || "$repo_name" == "$NEW_REPO" ]]; then
+    continue
+  fi
+  echo "  -> kenseiAmit/${repo_name}"
+  GIT_TERMINAL_PROMPT=0 git -C "$repo_path" \
+    -c "credential.helper=" \
+    push "https://x-access-token:${GITHUB_PAT}@github.com/kenseiAmit/${repo_name}.git" main:main --force --tags --quiet
+done
 
 if [[ "${SYNC_ALL_REPOS:-0}" == "1" ]]; then
   echo "Bonus: Syncing all local project repositories..."

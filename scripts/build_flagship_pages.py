@@ -428,7 +428,7 @@ FLAGSHIP_SPECS: dict[str, dict] = {
             {
                 "cat": "Cloud IAM Security",
                 "title": "Resource-Scoped IAM & Guardrail-Bypass Explicit Deny",
-                "desc": "Replaces wildcard starter permissions with ARN-scoped policies and explicit `Deny` rules preventing callers from invoking models without the mandated guardrail version.",
+                "desc": "Replaces wildcard baseline permissions with ARN-scoped policies and explicit `Deny` rules preventing callers from invoking models without the mandated guardrail version.",
                 "files": ["scripts/10_scope_iam.py", "scripts/09_override_test.py", "Task4_IAM_Least_Privilege_Report.md"]
             },
             {
