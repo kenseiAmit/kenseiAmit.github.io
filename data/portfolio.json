@@ -11,7 +11,7 @@
     "summary": "Engineering production-grade multi-agent systems (MCP, A2A, Google ADK, LangGraph, Claude Agent SDK, Semantic Kernel), adversarial AI security & EU AI Act governance, and FinOps-calibrated MLOps pipelines across GCP, AWS, and Azure.",
     "stats": [
       {
-        "value": "30",
+        "value": "31",
         "label": "Public Production Systems",
         "sub": "MIT Licensed \u00b7 End-to-End Documented"
       },
@@ -23,7 +23,7 @@
       {
         "value": "500+",
         "label": "Automated Eval & Security Gates",
-        "sub": "11 Passing GitHub Actions CI Pipelines"
+        "sub": "12 Passing GitHub Actions CI Pipelines"
       },
       {
         "value": "3 Clouds",
@@ -86,26 +86,26 @@
     {
       "id": "all",
       "label": "Executive Overview",
-      "badge": "All 30 Systems",
+      "badge": "All 31 Systems",
       "headline": "End-to-End Agentic AI, AI Security & Cloud MLOps Engineering",
       "pitch": "Curated view leading with 7 verified flagship architectures across multi-agent protocols (MCP, A2A, ADK, LangGraph), runtime AI security & EU AI Act governance, FinOps-optimized LLMOps gateways, and multi-cloud MLOps.",
-      "count": 30
+      "count": 31
     },
     {
       "id": "agentic-ai",
       "label": "Agentic AI & MCP",
-      "badge": "17 Systems",
+      "badge": "18 Systems",
       "headline": "Senior / Principal Agentic AI & Multi-Agent Systems Track",
       "pitch": "Production orchestration across Anthropic Claude Agent SDK, Google ADK (A2A JSON-RPC), LangGraph StateGraphs, Microsoft Semantic Kernel, PydanticAI, and custom FastMCP servers\u2014combining deterministic math/SQL tools with bounded autonomy.",
-      "count": 17
+      "count": 18
     },
     {
       "id": "llmops",
       "label": "LLMOps & Reliability",
-      "badge": "10 Systems",
+      "badge": "11 Systems",
       "headline": "LLMOps, AgentOps, Evaluation & FinOps Platform Track",
       "pitch": "Focused on unit economics, latency, and post-deployment reliability: 61.9% tiered-routing cost savings, 1.4ms semantic caching, Arize Phoenix OpenTelemetry spans, RAGAS sweeps, AST sandboxes, and sliced Brier calibration.",
-      "count": 10
+      "count": 11
     },
     {
       "id": "fintech",
@@ -946,6 +946,71 @@
         {
           "caption": "MCP Cross-Provider Pricing",
           "url": "https://raw.githubusercontent.com/kenseiAmit/mcp-llm-pricing-intelligence/main/docs/images/mcp_cross_provider_pricing.png"
+        }
+      ]
+    },
+    {
+      "slug": "nexushub-autonomous-knowledge-agent",
+      "title": "NexusHub: Multi-Agent Support Brain (FastMCP + RAG)",
+      "domainId": "multi-agent-mcp",
+      "domainName": "Multi-Agent & MCP",
+      "domainColor": "#3B82F6",
+      "tracks": [
+        "agentic-ai",
+        "llmops"
+      ],
+      "flagship": false,
+      "flagshipRank": 99,
+      "metrics": [
+        "8-Node LangGraph",
+        "7 FastMCP Tools",
+        "0.55 Hybrid RAG Gate",
+        "14/14 Pytest Pass"
+      ],
+      "summary": "Autonomous multi-channel customer support decision engine built from scratch on LangGraph (`StateGraph`), FastMCP (`nexushub-support-mcp`), and dual SQLite databases (`metropass.db` & `nexushub.db`)\u2014orchestrating 6 specialized agents with calibrated hybrid RAG confidence gating and cross-session customer memory.",
+      "tradeoff": "Paired a 0.75-dense / 0.25-lexical RAG confidence threshold (`>= 0.55` + verbatim out-of-scope scoring) with policy-gated FastMCP tools\u2014enforcing automatic Tier-2 SLA escalation on blocked accounts, subscription refund disputes, and undocumented queries with zero hallucinations.",
+      "highlights": [
+        "Custom 8-Node Supervisor `StateGraph` ([agentic/workflow.py](agentic/workflow.py)): Built from scratch over a typed `NexusHubState` schema\u2014connecting `memory_load_node`, `classifier_agent`, `supervisor_agent`, `operations_agent`, `knowledge_resolver_agent`, `escalation_agent`, `response_synthesizer_agent`, and `memory_persist_node` with dynamic multi-agent chaining and deterministic loop prevention.",
+        "Model Context Protocol (`FastMCP`) & ACID Tooling ([agentic/tools/mcp_server.py](agentic/tools/mcp_server.py), [metropass_tools.py](agentic/tools/metropass_tools.py)): Exposes 7 Pydantic-validated operational, RAG, and history tools over both a `FastMCP` protocol server (`nexushub-support-mcp`) and transactional SQLAlchemy sessions with automatic rollback safety.",
+        "Calibrated Hybrid RAG (`>= 0.55` Gate, [agentic/tools/knowledge_tools.py](agentic/tools/knowledge_tools.py)): Blends `text-embedding-3-small` cosine similarity (`0.75` weight, SHA-256 content-cached) with stem-normalized lexical/tag scoring (`0.25` weight) across `16` curated KB articles\u2014automatically escalating unsupported/out-of-scope queries (`confidence < 0.55`) with zero policy hallucination.",
+        "Dual-Layer Short & Long-Term Memory ([agentic/tools/memory_tools.py](agentic/tools/memory_tools.py)): Pairs `LangGraph MemorySaver` (`thread_id` multi-turn context) with relational SQLite persistence (`nexushub.db` `tickets`, `ticket_metadata`, `ticket_messages`), automatically hydrating prior ticket history when returning customers open new threads."
+      ],
+      "mermaids": [
+        "flowchart TD\n    START((START)) --> MEM_IN[\"memory_load_node\\n(Session State + Returning Customer Recall)\"]\n    MEM_IN --> CLASSIFIER[\"classifier_agent\\n(Pydantic Triage: Issue, Urgency, Complexity)\"]\n    CLASSIFIER --> SUPERVISOR{\"supervisor_agent\\n(Dynamic Decision Router)\"}\n\n    SUPERVISOR -->|\"DB Lookup / Account Mutation\"| OPS[\"operations_agent\\n(MetroPass Transactional Tools)\"]\n    SUPERVISOR -->|\"Policy / Troubleshooting\"| RAG[\"knowledge_resolver_agent\\n(Hybrid RAG + 0.55 Gate)\"]\n    SUPERVISOR -->|\"Conf < 0.55 / Blocked / Refund Lead\"| ESC[\"escalation_agent\\n(Tier-2 Brief + 1h/4h/24h SLA)\"]\n    SUPERVISOR -->|\"Context Complete\"| SYNTH[\"response_synthesizer_agent\\n(Grounded Personalized Reply)\"]\n\n    OPS --> SUPERVISOR\n    RAG --> SUPERVISOR\n    OPS -.->|\"FastMCP / SQLAlchemy\"| CP[(\"metropass.db\")]\n    RAG -.->|\"Embeddings + Lexical\"| KB[(\"nexushub.db: knowledge\")]\n\n    SYNTH --> MEM_OUT[\"memory_persist_node\\n(Persist Ticket, Metadata & Transcript)\"]\n    ESC --> MEM_OUT\n    MEM_OUT -.-> CORE[(\"nexushub.db: tickets & messages\")]\n    MEM_OUT --> END((END))"
+      ],
+      "quickStart": "python3 -m venv .venv\nsource .venv/bin/activate\npip install -r requirements.txt\n\n# Run all 14 automated database, FastMCP, RAG & E2E StateGraph tests (works offline in CI!)\npytest tests/ -v\n\n# Run live OpenAI multi-agent demo or interactive CLI session\ncp .env.example .env   # Set OPENAI_API_KEY\npython app.py --demo\npython app.py --interactive --ticket-id TKT-LIVE-001",
+      "stack": [
+        "LangGraph",
+        "FastMCP",
+        "MCP",
+        "LangChain",
+        "SQLAlchemy",
+        "SQLite",
+        "Hybrid RAG",
+        "Pytest",
+        "GitHub Actions"
+      ],
+      "language": "Python",
+      "repoUrl": "https://github.com/kenseiAmit/nexushub-autonomous-knowledge-agent",
+      "liveUrl": null,
+      "ci": {
+        "badge": "https://github.com/kenseiAmit/nexushub-autonomous-knowledge-agent/actions/workflows/ci.yml/badge.svg",
+        "url": "https://github.com/kenseiAmit/nexushub-autonomous-knowledge-agent/actions/workflows/ci.yml"
+      },
+      "liveDemoSvg": "assets/demos/nexushub-autonomous-knowledge-agent.svg",
+      "primaryImage": "assets/telemetry/nexushub-autonomous-knowledge-agent.png",
+      "gallery": [
+        {
+          "caption": "NexusHub Multi-Agent Enterprise Architecture Blueprint",
+          "url": "assets/telemetry/nexushub-autonomous-knowledge-agent.png"
+        },
+        {
+          "caption": "7-Scenario Multi-Agent Routing & Escalation Scorecard",
+          "url": "https://raw.githubusercontent.com/kenseiAmit/nexushub-autonomous-knowledge-agent/main/docs/images/01_scenario_routing_scorecard.png"
+        },
+        {
+          "caption": "Calibrated Hybrid RAG Confidence Gate & Dual-DB Telemetry",
+          "url": "https://raw.githubusercontent.com/kenseiAmit/nexushub-autonomous-knowledge-agent/main/docs/images/02_hybrid_rag_and_memory_telemetry.png"
         }
       ]
     },
