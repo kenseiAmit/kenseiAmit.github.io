@@ -3,6 +3,8 @@
    Zero plaintext resume data in repository; unlocked strictly via URL fragment
    ========================================================================== */
 
+import "./grid-warp.js";
+
 let activeLenses = null;
 let unlockedKey = null;
 

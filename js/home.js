@@ -3,6 +3,8 @@
    Theme Toggle · Legacy Deep-Link Forwarding (?track= / ?system= -> /portfolio/)
    ========================================================================== */
 
+import "./grid-warp.js";
+
 const THEME_STORAGE_KEY = "ak_portfolio_theme_v2";
 
 function applyTheme(theme, persist = true) {

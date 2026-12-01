@@ -3,6 +3,8 @@
    Role-Lens Deep Linking · Runtime Trace Replay Lab · Mermaid v11 Topologies
    ========================================================================== */
 
+import "./grid-warp.js";
+
 const STACK_QUICK_FILTERS = [
   "All Stack",
   "Claude",

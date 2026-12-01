@@ -3,6 +3,8 @@
    Light-Default Theme · Reading Progress · Mermaid v11 · G0-G6 Simulator
    ========================================================================== */
 
+import "./grid-warp.js";
+
 const THEME_STORAGE_KEY = "ak_portfolio_theme_v2";
 let mermaidMod = null;
 

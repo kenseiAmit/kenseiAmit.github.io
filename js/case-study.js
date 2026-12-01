@@ -3,6 +3,8 @@
    Dual-Lens Tab Engine · Mermaid v11 · Theme Sync · Scroll-Spy · ROI Simulators
    ========================================================================== */
 
+import "./grid-warp.js";
+
 let mermaidMod = null;
 let activeView = "tech";
 
