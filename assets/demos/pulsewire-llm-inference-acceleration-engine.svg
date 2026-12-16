@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 260" width="920" height="260">
+  <rect width="920" height="260" rx="14" fill="#0F172A" stroke="#334155"/>
+  <circle cx="24" cy="22" r="6" fill="#EF4444"/><circle cx="44" cy="22" r="6" fill="#F59E0B"/><circle cx="64" cy="22" r="6" fill="#10B981"/>
+  <text x="90" y="26" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="12">pulsewire — 9-stage T4 inference telemetry</text>
+  <g font-family="ui-monospace, monospace" font-size="12" fill="#E2E8F0">
+    <text x="24" y="60" fill="#38BDF8">$ pulsewire report</text>
+    <text x="24" y="84">Baseline (No Cache)                | 0.7399s | 33.49 tok/s | R1=0.1865 | Mem=2357.13 MB</text>
+    <text x="24" y="106" fill="#34D399">KV Caching                         | 0.5859s | 42.29 tok/s | R1=0.1866 | Mem=2357.13 MB</text>
+    <text x="24" y="128" fill="#C084FC">Quantization (4-bit NF4)           | 1.0151s | 24.45 tok/s | R1=0.1627 | Mem= 965.13 MB</text>
+    <text x="24" y="150" fill="#60A5FA">Tensor Parallelism (4-GPU Sim)     | 0.3687s | 67.21 tok/s | R1=0.1866 | Mem= 589.28 MB</text>
+    <text x="24" y="172" fill="#FBBF24">Speculative Decoding (3B + 1B)     | 1.0720s | 23.32 tok/s | R1=0.2177 | Mem=6127.84 MB</text>
+    <text x="24" y="206" fill="#38BDF8">$ pulsewire simulate-parallel --mode pp --batch-size 16 --microbatches 4</text>
+    <text x="24" y="228" fill="#A7F3D0">{"est_latency_s": 0.2591, "throughput_tok_s": 1543.8, "per_gpu_mem_mb": 589.28}</text>
+  </g>
+</svg>

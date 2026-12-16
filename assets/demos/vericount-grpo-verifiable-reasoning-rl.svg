@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 240" width="920" height="240">
+  <rect width="920" height="240" rx="14" fill="#0F172A" stroke="#334155"/>
+  <circle cx="24" cy="22" r="6" fill="#EF4444"/><circle cx="44" cy="22" r="6" fill="#F59E0B"/><circle cx="64" cy="22" r="6" fill="#10B981"/>
+  <text x="90" y="26" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="12">vericount — 125-step GRPO rollout audit</text>
+  <g font-family="ui-monospace, monospace" font-size="12.5" fill="#E2E8F0">
+    <text x="24" y="64" fill="#38BDF8">$ vericount audit-telemetry --csv benchmarks/training_metrics_125steps.csv</text>
+    <text x="24" y="92" fill="#A7F3D0">{"steps": 125, "early_total_reward": 2.718, "late_total_reward": 5.344,</text>
+    <text x="24" y="114" fill="#A7F3D0"> "early_implied_accuracy_pct": 68.6, "late_implied_accuracy_pct": 92.3,</text>
+    <text x="24" y="136" fill="#A7F3D0"> "late_counting_mean": 0.985, "late_format_mean": 1.0, "final_kl": 0.203}</text>
+    <text x="24" y="172" fill="#38BDF8">$ vericount score --word sapphire --letter p --completion "&lt;reasoning&gt;..."</text>
+    <text x="24" y="196" fill="#34D399">{"numbering": 0.5, "spelling": 2.0, "counting": 1.0, "format": 1.0, "correct_answer": 2.0, "total": 6.5}</text>
+  </g>
+</svg>

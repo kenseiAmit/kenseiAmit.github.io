@@ -3,6 +3,8 @@
    Role-Lens Deep Linking · Runtime Trace Replay Lab · Mermaid v11 Topologies
    ========================================================================== */
 
+import "./grid-warp.js";
+
 const STACK_QUICK_FILTERS = [
   "All Stack",
   "Claude",
@@ -32,6 +34,12 @@ const state = {
   cmdSelectedIndex: 0,
   cmdFilteredItems: [],
   mermaidModule: null
+};
+
+const ROOT = document.body?.dataset?.root || ".";
+const relUrl = (u) => {
+  if (!u || /^(https?:|mailto:|data:|#)/.test(u)) return u;
+  return `${ROOT}/${u.replace(/^\/+/, "")}`;
 };
 
 const esc = (str) =>
@@ -77,15 +85,20 @@ async function copyText(text, label = "Copied to clipboard") {
    Theme Management
    ========================================================================== */
 
+const THEME_STORAGE_KEY = "ak_portfolio_theme_v2";
+
 function initTheme() {
-  const saved = localStorage.getItem("ak_portfolio_theme");
-  const theme = saved === "light" || saved === "dark" ? saved : "dark";
-  applyTheme(theme);
+  localStorage.removeItem("ak_portfolio_theme");
+  const saved = localStorage.getItem(THEME_STORAGE_KEY);
+  const theme = saved === "light" || saved === "dark" ? saved : "light";
+  applyTheme(theme, false);
 }
 
-function applyTheme(theme) {
+function applyTheme(theme, persist = true) {
   document.documentElement.setAttribute("data-theme", theme);
-  localStorage.setItem("ak_portfolio_theme", theme);
+  if (persist) {
+    localStorage.setItem(THEME_STORAGE_KEY, theme);
+  }
   const icon = document.getElementById("themeIcon");
   if (icon) icon.textContent = theme === "dark" ? "☀" : "☾";
   // Re-render mermaid if topology tab is currently open
@@ -224,10 +237,15 @@ function renderFlagships() {
     .map((sys, idx) => {
       const isHeroSpan = idx === 0 && featured.length % 2 === 1;
       const linkedTrace = findTraceForSystem(sys.slug);
+      const flagshipHref = sys.flagship ? relUrl(`projects/${esc(sys.slug)}/`) : null;
       return `
         <article class="flagship-card ${isHeroSpan ? "hero-span" : ""}">
-          <div class="card-media" data-open-system="${esc(sys.slug)}" title="Inspect ${esc(sys.title)} architecture & telemetry">
-            <img src="${esc(sys.primaryImage)}" alt="${esc(sys.title)} empirical telemetry" loading="${idx < 2 ? "eager" : "lazy"}" />
+          ${
+            flagshipHref
+              ? `<a href="${flagshipHref}" class="card-media" title="Open ${esc(sys.title)} full production case study">`
+              : `<div class="card-media" data-open-system="${esc(sys.slug)}" title="Inspect ${esc(sys.title)} architecture & telemetry">`
+          }
+            <img src="${esc(relUrl(sys.primaryImage))}" alt="${esc(sys.title)} empirical telemetry" loading="${idx < 2 ? "eager" : "lazy"}" />
             <div class="media-badges mono">
               <span class="pill pill-dark">${sys.flagship ? `★ FLAGSHIP #${sys.flagshipRank}` : esc(sys.domainName)}</span>
               <span style="display:flex;gap:6px;">
@@ -235,7 +253,7 @@ function renderFlagships() {
                 ${sys.ci ? `<span class="pill pill-ci">✓ CI Passing</span>` : ""}
               </span>
             </div>
-          </div>
+          ${flagshipHref ? `</a>` : `</div>`}
 
           <div class="card-body">
             <div class="card-meta-row">
@@ -246,7 +264,11 @@ function renderFlagships() {
               <span class="mono" style="font-size:0.72rem;color:var(--text-faint);">${esc(sys.slug)}</span>
             </div>
 
-            <h3 class="card-title" data-open-system="${esc(sys.slug)}">${esc(sys.title)}</h3>
+            ${
+              flagshipHref
+                ? `<h3 class="card-title"><a href="${flagshipHref}">${esc(sys.title)}</a></h3>`
+                : `<h3 class="card-title" data-open-system="${esc(sys.slug)}">${esc(sys.title)}</h3>`
+            }
             <p class="card-summary">${richText(sys.summary)}</p>
 
             <div class="kpi-row mono">
@@ -263,12 +285,16 @@ function renderFlagships() {
             </div>
 
             <div class="card-actions">
-              <button type="button" class="btn btn-primary btn-sm" data-open-system="${esc(sys.slug)}">
-                Case Study &amp; Topology
-              </button>
+              ${
+                flagshipHref
+                  ? `<a href="${flagshipHref}" class="btn btn-primary btn-sm">Production Case Study →</a>
+                     <a href="${flagshipHref}business/" class="btn btn-secondary btn-sm">📈 Business Value &amp; ROI →</a>
+                     <button type="button" class="btn btn-ghost btn-sm" data-open-system="${esc(sys.slug)}">Quick Spec</button>`
+                  : `<button type="button" class="btn btn-primary btn-sm" data-open-system="${esc(sys.slug)}">Case Study &amp; Topology</button>`
+              }
               ${
                 linkedTrace
-                  ? `<button type="button" class="btn btn-secondary btn-sm" data-jump-trace="${esc(linkedTrace.id)}">Replay Trace</button>`
+                  ? `<button type="button" class="btn btn-ghost btn-sm" data-jump-trace="${esc(linkedTrace.id)}">Replay Trace</button>`
                   : ""
               }
               <a href="${esc(sys.repoUrl)}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">
@@ -403,7 +429,7 @@ function renderTraceLab() {
 }
 
 /* ==========================================================================
-   28-System Engineering Catalog & Domain Cards
+   32-System Engineering Catalog & Domain Cards
    ========================================================================== */
 
 function matchesStackFilter(sys, filter) {
@@ -435,7 +461,7 @@ function renderCatalogFilters() {
   if (!domWrap || !stackWrap) return;
 
   const domButtons = [
-    `<button type="button" class="filter-pill ${state.domainFilter === "all" ? "active" : ""}" data-dom="all">All 6 Domains (28)</button>`,
+    `<button type="button" class="filter-pill ${state.domainFilter === "all" ? "active" : ""}" data-dom="all">All 6 Domains (${state.data.systems.length})</button>`,
     ...state.data.domains.map((d) => {
       const cnt = state.data.systems.filter((s) => s.domainId === d.id).length;
       const active = state.domainFilter === d.id ? "active" : "";
@@ -539,7 +565,12 @@ function renderCatalog() {
                     ${sys.ci ? `<span style="color:var(--accent-emerald);font-weight:700;">PASS</span>` : `<span style="color:var(--text-faint);">v1.0</span>`}
                   </td>
                   <td style="white-space:nowrap;">
-                    <button type="button" class="btn btn-secondary btn-sm" style="padding:4px 9px;font-size:0.74rem;" data-open-system="${esc(sys.slug)}">Spec</button>
+                    ${
+                      sys.flagship
+                        ? `<a href="${relUrl(`projects/${esc(sys.slug)}/`)}" class="btn btn-primary btn-sm" style="padding:4px 9px;font-size:0.74rem;">Tech →</a>
+                           <a href="${relUrl(`projects/${esc(sys.slug)}/business/`)}" class="btn btn-secondary btn-sm" style="padding:4px 9px;font-size:0.74rem;">Business →</a>`
+                        : `<button type="button" class="btn btn-secondary btn-sm" style="padding:4px 9px;font-size:0.74rem;" data-open-system="${esc(sys.slug)}">Spec</button>`
+                    }
                     <a href="${esc(sys.repoUrl)}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm" style="padding:4px 9px;font-size:0.74rem;">Repo ↗</a>
                   </td>
                 </tr>
@@ -589,9 +620,12 @@ function renderCatalog() {
               </div>
 
               <div class="card-actions" style="margin-top:auto;">
-                <button type="button" class="btn btn-secondary btn-sm" style="flex:1;justify-content:center;" data-open-system="${esc(sys.slug)}">
-                  Architecture &amp; Evidence
-                </button>
+                ${
+                  sys.flagship
+                    ? `<a href="${relUrl(`projects/${esc(sys.slug)}/`)}" class="btn btn-primary btn-sm" style="flex:1;justify-content:center;">Case Study →</a>
+                       <a href="${relUrl(`projects/${esc(sys.slug)}/business/`)}" class="btn btn-secondary btn-sm" title="Business Value & ROI">📈 ROI</a>`
+                    : `<button type="button" class="btn btn-secondary btn-sm" style="flex:1;justify-content:center;" data-open-system="${esc(sys.slug)}">Architecture &amp; Evidence</button>`
+                }
                 <a href="${esc(sys.repoUrl)}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm" aria-label="Open ${esc(sys.title)} on GitHub">
                   GitHub ↗
                 </a>
@@ -687,6 +721,12 @@ function openSystemModal(slug, tab = "overview") {
           ? `<a href="${esc(sys.liveUrl)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm mono">Live Swagger API ↗</a>`
           : ""
       }
+      ${
+        sys.flagship
+          ? `<a href="${relUrl(`projects/${esc(sys.slug)}/`)}" class="btn btn-secondary btn-sm">Technical Case Study →</a>
+             <a href="${relUrl(`projects/${esc(sys.slug)}/business/`)}" class="btn btn-secondary btn-sm">📈 Business Value &amp; ROI →</a>`
+          : ""
+      }
       <a href="${esc(sys.repoUrl)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Open GitHub Repository ↗</a>
     `;
   }
@@ -747,13 +787,13 @@ async function renderCaseStudyModalBody() {
 
         <div>
           <figure class="gallery-figure">
-            <img src="${esc(sys.primaryImage)}" alt="${esc(sys.title)} telemetry" />
+            <img src="${esc(relUrl(sys.primaryImage))}" alt="${esc(sys.title)} telemetry" />
             <figcaption class="gallery-caption mono">Verified Empirical Telemetry · ${esc(sys.slug)}</figcaption>
           </figure>
           ${
             sys.liveDemoSvg
               ? `<figure class="gallery-figure" style="margin-top:14px;">
-                  <img src="${esc(sys.liveDemoSvg)}" alt="${esc(sys.title)} animated execution trace" />
+                  <img src="${esc(relUrl(sys.liveDemoSvg))}" alt="${esc(sys.title)} animated execution trace" />
                   <figcaption class="gallery-caption mono">Recorded Terminal Execution Trace</figcaption>
                  </figure>`
               : ""
@@ -807,7 +847,7 @@ async function renderCaseStudyModalBody() {
           ? `<div style="margin-bottom:20px;">
               <div class="io-label mono" style="margin-bottom:8px;">Animated Terminal Execution Trace</div>
               <figure class="gallery-figure">
-                <img src="${esc(sys.liveDemoSvg)}" alt="${esc(sys.title)} live execution trace" />
+                <img src="${esc(relUrl(sys.liveDemoSvg))}" alt="${esc(sys.title)} live execution trace" />
               </figure>
              </div>`
           : ""
@@ -818,8 +858,8 @@ async function renderCaseStudyModalBody() {
           .map(
             (img) => `
             <figure class="gallery-figure">
-              <a href="${esc(img.url)}" target="_blank" rel="noopener" title="Open full-resolution image in new tab">
-                <img src="${esc(img.url)}" alt="${esc(img.caption)}" loading="lazy" />
+              <a href="${esc(relUrl(img.url))}" target="_blank" rel="noopener" title="Open full-resolution image in new tab">
+                <img src="${esc(relUrl(img.url))}" alt="${esc(img.caption)}" loading="lazy" />
               </a>
               <figcaption class="gallery-caption mono">${esc(img.caption)} (Click for full-res ↗)</figcaption>
             </figure>
@@ -880,6 +920,49 @@ function stepModalSystem(delta) {
 function buildCommandItems(query) {
   const q = query.trim().toLowerCase();
   const items = [];
+
+  items.push({
+    type: "Navigation",
+    title: "← Back to Personal Home & Introduction",
+    sub: "/ · About Amit, What I Do, Hobbies & 7 Flagship Chooser",
+    haystack: "home about bio hobbies introduction personal".toLowerCase(),
+    action: () => {
+      window.location.href = `${ROOT}/`;
+    }
+  });
+
+  items.push({
+    type: "Blog Essay",
+    title: "Essay: Agentic SRE — Seeing What’s Going On (and Fixing It Faster)",
+    sub: "/blog/agentic-sre/ · G0–G6 Graded Response, L0–L4 Autonomy & Policy Gates",
+    haystack: "blog essay writing agentic sre observability incident oncall g0 g6 autonomy runbook".toLowerCase(),
+    action: () => {
+      window.location.href = relUrl("blog/agentic-sre/");
+    }
+  });
+
+  state.data.systems
+    .filter((s) => s.flagship)
+    .forEach((sys) => {
+      items.push({
+        type: "Flagship Tech",
+        title: `Case Study: ${sys.title}`,
+        sub: `/projects/${sys.slug}/ · ${sys.metrics.slice(0, 2).join(" · ")}`,
+        haystack: `${sys.slug} ${sys.stack.join(" ")} ${sys.summary} flagship case study architecture`.toLowerCase(),
+        action: () => {
+          window.location.href = relUrl(`projects/${sys.slug}/`);
+        }
+      });
+      items.push({
+        type: "Business ROI",
+        title: `Business Value & ROI: ${sys.title}`,
+        sub: `/projects/${sys.slug}/business/ · Feature-to-Value Matrix & Simulator`,
+        haystack: `${sys.slug} ${sys.title} business value roi finops unit economics executive impact`.toLowerCase(),
+        action: () => {
+          window.location.href = relUrl(`projects/${sys.slug}/business/`);
+        }
+      });
+    });
 
   state.data.tracks.forEach((t) => {
     items.push({
@@ -1007,8 +1090,8 @@ function bindSystemTriggers(root) {
 function bindGlobalEvents() {
   // Theme Toggle
   document.getElementById("themeToggleBtn")?.addEventListener("click", () => {
-    const cur = document.documentElement.getAttribute("data-theme") || "dark";
-    applyTheme(cur === "dark" ? "light" : "dark");
+    const cur = document.documentElement.getAttribute("data-theme") || "light";
+    applyTheme(cur === "dark" ? "light" : "dark", true);
   });
 
   // Share View / Copy Track Link
@@ -1116,7 +1199,7 @@ function bindGlobalEvents() {
 
 async function boot() {
   initTheme();
-  const res = await fetch("data/portfolio.json");
+  const res = await fetch(relUrl("data/portfolio.json"));
   state.data = await res.json();
 
   readUrlState();

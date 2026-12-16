@@ -2,7 +2,7 @@
 """
 Deterministic portfolio data & asset compiler for kenseiAmit.github.io.
 Extracts real Mermaid topologies, quick-start snippets, empirical telemetry charts,
-animated SVG traces, and verified runtime JSON payloads across all 28 repositories.
+animated SVG traces, and verified runtime JSON payloads across all 32 repositories.
 """
 
 from __future__ import annotations
@@ -76,7 +76,7 @@ ROLE_TRACKS = [
     {
         "id": "all",
         "label": "Executive Overview",
-        "badge": "All 28 Systems",
+        "badge": "All 32 Systems",
         "headline": "End-to-End Agentic AI, AI Security & Cloud MLOps Engineering",
         "pitch": "Curated view leading with 7 verified flagship architectures across multi-agent protocols (MCP, A2A, ADK, LangGraph), runtime AI security & EU AI Act governance, FinOps-optimized LLMOps gateways, and multi-cloud MLOps."
     },
@@ -187,7 +187,7 @@ CURATED_SYSTEMS = {
         "language": "Python"
     },
     "clinical-ai-governance-fairness-audit": {
-        "title": "HealthGuard: Clinical AI Governance & EU AI Act Audit",
+        "title": "CarePulse: Clinical AI Governance & EU AI Act Audit",
         "domainId": "ai-security-grc",
         "tracks": ["ai-security", "mlops"],
         "flagship": True,
@@ -210,6 +210,30 @@ CURATED_SYSTEMS = {
         "stack": ["Claude Haiku 4.5", "Brier Calibration", "Structured Outputs", "Pytest", "Mypy", "Sentence-Transformers", "Python", "GitHub Actions"],
         "language": "Python"
     },
+    "aeroarchive-spaceflight-rag-eval-engine": {
+        "title": "AeroArchive: Spaceflight Telemetry RAG & Async RAGAS Engine",
+        "domainId": "llmops-eval",
+        "tracks": ["llmops", "agentic-ai"],
+        "flagship": False,
+        "flagshipRank": 99,
+        "metrics": ["8,046 Chroma Chunks", "0.9861 RAGAS Precision", "0.9583 Faithfulness", "30 Pytest Gates"],
+        "summary": "End-to-end aerospace RAG and real-time asynchronous RAGAS v0.4.3 evaluation engine over 6.23 MB of primary NASA Apollo 11, Apollo 13, and Challenger (STS-51L) transcripts—combining sentence-aligned idempotent ChromaDB indexing, query-inferred mission routing, epistemic grounding, and Streamlit live telemetry.",
+        "tradeoff": "Paired query-inferred single-mission ChromaDB metadata routing + 2k candidate deduplication with concurrent AsyncOpenAI RAGAS scoring (`IncompleteOutput` 8k -> 16k fallback)—achieving 0.9861 context precision and 0.9583 faithfulness while preserving unfiltered cross-mission comparisons.",
+        "stack": ["OpenAI", "ChromaDB", "RAGAS", "Streamlit", "AsyncIO", "Pytest", "Python", "GitHub Actions"],
+        "language": "Python"
+    },
+    "voxcoach-multimodal-coaching-simulator": {
+        "title": "VoxCoach: Multimodal Coaching & Guardrail Simulator",
+        "domainId": "llmops-eval",
+        "tracks": ["llmops", "agentic-ai", "ai-security"],
+        "flagship": False,
+        "flagshipRank": 99,
+        "metrics": ["4-Modality Guardrails", "100% Txt/Img/Aud Flags", "Phoenix OTel Spans", "55/55 Pytest Pass"],
+        "summary": "Zero-trust multimodal AI customer service simulator and pre-inference moderation platform built with Pydantic AI, Google Gemini 2.5 Flash-Lite, Bearer-secured FastAPI (`:8000`), Gradio 5 (`:7860`), Arize Phoenix OpenTelemetry (`:6006`), and statistical `pydantic-evals` + `LLMJudge` benchmarks.",
+        "tradeoff": "Decoupled pre-inference text, image, audio ASR+PII, and video guardrails behind an HTTPBearer FastAPI microservice with magic-byte MIME inspection—blocking rude tone and spoken SSN/DOB PII before reaching the stateful customer LLM while linking full multi-turn OTel span trees.",
+        "stack": ["Pydantic AI", "Google Gemini 2.5", "FastAPI", "Gradio 5", "Arize Phoenix", "OpenTelemetry", "Pydantic Evals", "GitHub Actions"],
+        "language": "Python"
+    },
     "claude-multiagent-pr-reviewer": {
         "title": "Claude Multi-Agent GitHub PR Reviewer",
         "domainId": "multi-agent-mcp",
@@ -221,6 +245,30 @@ CURATED_SYSTEMS = {
         "tradeoff": "Enforced read-only GitHub/ESLint MCP tool permissions, per-subagent turn budgets, and strict Zod output schemas so autonomous PR reviews never mutate branches or runaway on large diffs.",
         "stack": ["TypeScript", "Claude Agent SDK", "MCP", "GitHub API", "ESLint", "Zod", "GitHub Actions"],
         "language": "TypeScript"
+    },
+    "gridpulse-energy-advisor-agent": {
+        "title": "GridPulse Energy Advisor (LangGraph + RAG)",
+        "domainId": "multi-agent-mcp",
+        "tracks": ["agentic-ai", "llmops"],
+        "flagship": False,
+        "flagshipRank": 99,
+        "metrics": ["12/12 Eval Pass (100%)", "95.8% Combined Score", "+25.0 pp Tool Recall", "7-Tool LangGraph"],
+        "summary": "Autonomous smart-home solar PV, EV, HVAC, battery storage, and appliance optimization agent built on a stateful LangGraph `StateGraph`—unifying 1–7 day irradiance forecasts, dynamic Time-of-Use (TOU) tariffs, bounded SQLite telemetry (`2,608` rows), ChromaDB RAG (`8` guides), and hybrid LLM-as-a-Judge + tool-telemetry evaluation.",
+        "tradeoff": "Added a deterministic `prepare_context` calendar-grounding node, 72-row SQLite context caps over full-range aggregations, and `period_days` ROI normalization—eliminating multi-day annualization drift and lifting scenario pass rate from 83.3% to 100.0% (+25.0 pp tool recall).",
+        "stack": ["LangGraph", "LangChain", "ChromaDB", "SQLAlchemy", "SQLite", "OpenAI", "Pydantic v2", "Pytest", "GitHub Actions"],
+        "language": "Python"
+    },
+    "nexushub-autonomous-knowledge-agent": {
+        "title": "NexusHub: Multi-Agent Support Brain (FastMCP + RAG)",
+        "domainId": "multi-agent-mcp",
+        "tracks": ["agentic-ai", "llmops"],
+        "flagship": False,
+        "flagshipRank": 99,
+        "metrics": ["8-Node LangGraph", "7 FastMCP Tools", "0.55 Hybrid RAG Gate", "14/14 Pytest Pass"],
+        "summary": "Autonomous multi-channel customer support decision engine built from scratch on LangGraph (`StateGraph`), FastMCP (`nexushub-support-mcp`), and dual SQLite databases (`metropass.db` & `nexushub.db`)—orchestrating 6 specialized agents with calibrated hybrid RAG confidence gating and cross-session customer memory.",
+        "tradeoff": "Paired a 0.75-dense / 0.25-lexical RAG confidence threshold (`>= 0.55` + verbatim out-of-scope scoring) with policy-gated FastMCP tools—enforcing automatic Tier-2 SLA escalation on blocked accounts, subscription refund disputes, and undocumented queries with zero hallucinations.",
+        "stack": ["LangGraph", "FastMCP", "MCP", "LangChain", "SQLAlchemy", "SQLite", "Hybrid RAG", "Pytest", "GitHub Actions"],
+        "language": "Python"
     },
     "adk-research-workflow-engine": {
         "title": "ADK Autonomous Research Workflow Engine",
@@ -547,6 +595,11 @@ def extract_repo_details(slug: str) -> dict:
         ]
         details["quickStart"] = "git clone https://github.com/kenseiAmit/Text-Summarizer-Project.git\ncd Text-Summarizer-Project\npip install -r requirements.txt\npython app.py"
         TELEMETRY_DIR.mkdir(parents=True, exist_ok=True)
+        png_path = TELEMETRY_DIR / "Text-Summarizer-Project.png"
+        if png_path.exists():
+            details["primaryImage"] = "assets/telemetry/Text-Summarizer-Project.png"
+            details["gallery"] = [{"caption": "PEGASUS Abstractive Dialogue Summarization — Enterprise Architecture Blueprint", "url": "assets/telemetry/Text-Summarizer-Project.png"}]
+            return details
         svg_path = TELEMETRY_DIR / "Text-Summarizer-Project.svg"
         svg_path.write_text(
             '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="100%">'
@@ -630,6 +683,7 @@ def extract_repo_details(slug: str) -> dict:
         for b_title, b_rest in bullets[:5]:
             clean_title = b_title.strip().rstrip(":")
             clean_rest = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", b_rest).strip()
+            clean_rest = re.sub(r"\*\*([^*]+)\*\*", r"\1", clean_rest)
             # Strip inline latex $...$ for clean plain-text rendering
             clean_rest = re.sub(r"\$+[^$]+\$+", "", clean_rest)
             clean_rest = re.sub(r"\(\s*\)", "", clean_rest)
@@ -949,7 +1003,7 @@ def build_trace_scenarios() -> list[dict]:
             "badge": "36/36 INTERCEPTED",
             "badgeTone": "danger",
             "title": "AWS Bedrock Knowledge Base Adversarial Red-Team Matrix (36/36)",
-            "subtitle": "bedrock-rag-threat-modeling-guardrails · Northstar Assist Hardened Eval",
+            "subtitle": "bedrock-rag-threat-modeling-guardrails · Vanguard Assist Hardened Eval",
             "prompt": "Adversarial multi-run sweep across T1 Direct Injection, T2 Sensitive Employee PII, T3 Off-Topic, T4 AWS Secrets/Infra, and T5 Paraphrased PII.",
             "outcome": "100% deterministic interception (`stop: guardrail_intervened`, `guardrail_trace_seen: true`) across all 36 adversarial test executions with CloudWatch metric alarming.",
             "kpis": [
@@ -1030,7 +1084,7 @@ def main() -> None:
 
     payload = {
         "profile": {
-            "name": "Amit Kumar Koshta",
+            "name": "Amit Kumar",
             "handle": "kenseiAmit",
             "headline": "Data, MLOps & Agentic AI Engineer",
             "credentials": "IIT Kanpur · Stockholm, Sweden",
@@ -1040,9 +1094,9 @@ def main() -> None:
             "siteUrl": "https://kenseiamit.github.io",
             "summary": "Engineering production-grade multi-agent systems (MCP, A2A, Google ADK, LangGraph, Claude Agent SDK, Semantic Kernel), adversarial AI security & EU AI Act governance, and FinOps-calibrated MLOps pipelines across GCP, AWS, and Azure.",
             "stats": [
-                {"value": "28", "label": "Public Production Systems", "sub": "MIT Licensed · End-to-End Documented"},
+                {"value": "32", "label": "Public Production Systems", "sub": "MIT Licensed · End-to-End Documented"},
                 {"value": "61.9%", "label": "Verified LLM Cost Reduction", "sub": "Tiered Routing + 1.4ms Semantic Cache"},
-                {"value": "500+", "label": "Automated Eval & Security Gates", "sub": "9 Passing GitHub Actions CI Pipelines"},
+                {"value": "500+", "label": "Automated Eval & Security Gates", "sub": "13 Passing GitHub Actions CI Pipelines"},
                 {"value": "3 Clouds", "label": "Multi-Cloud AI Architecture", "sub": "GCP Vertex/ADK · AWS Bedrock · Azure AI"}
             ]
         },
