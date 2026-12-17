@@ -2,7 +2,7 @@
 """
 Deterministic portfolio data & asset compiler for kenseiAmit.github.io.
 Extracts real Mermaid topologies, quick-start snippets, empirical telemetry charts,
-animated SVG traces, and verified runtime JSON payloads across all 32 repositories.
+animated SVG traces, and verified runtime JSON payloads across all 37 repositories.
 """
 
 from __future__ import annotations
@@ -76,7 +76,7 @@ ROLE_TRACKS = [
     {
         "id": "all",
         "label": "Executive Overview",
-        "badge": "All 32 Systems",
+        "badge": "All 37 Systems",
         "headline": "End-to-End Agentic AI, AI Security & Cloud MLOps Engineering",
         "pitch": "Curated view leading with 7 verified flagship architectures across multi-agent protocols (MCP, A2A, ADK, LangGraph), runtime AI security & EU AI Act governance, FinOps-optimized LLMOps gateways, and multi-cloud MLOps."
     },
@@ -1094,9 +1094,9 @@ def main() -> None:
             "siteUrl": "https://kenseiamit.github.io",
             "summary": "Engineering production-grade multi-agent systems (MCP, A2A, Google ADK, LangGraph, Claude Agent SDK, Semantic Kernel), adversarial AI security & EU AI Act governance, and FinOps-calibrated MLOps pipelines across GCP, AWS, and Azure.",
             "stats": [
-                {"value": "32", "label": "Public Production Systems", "sub": "MIT Licensed · End-to-End Documented"},
+                {"value": "37", "label": "Public Production Systems", "sub": "MIT Licensed · End-to-End Documented"},
                 {"value": "61.9%", "label": "Verified LLM Cost Reduction", "sub": "Tiered Routing + 1.4ms Semantic Cache"},
-                {"value": "500+", "label": "Automated Eval & Security Gates", "sub": "13 Passing GitHub Actions CI Pipelines"},
+                {"value": "500+", "label": "Automated Eval & Security Gates", "sub": "18 Passing GitHub Actions CI Pipelines"},
                 {"value": "3 Clouds", "label": "Multi-Cloud AI Architecture", "sub": "GCP Vertex/ADK · AWS Bedrock · Azure AI"}
             ]
         },
