@@ -132,7 +132,7 @@
 
         <div class="cs-kpi-card">
           <div class="cs-kpi-val mono">-56.4% VRAM</div>
-          <div class="cs-kpi-lbl">4-bit NF4 Isolated Peak</div>
+          <div class="cs-kpi-lbl">4-bit NF4 Peak VRAM</div>
           <div class="cs-kpi-sub mono">1,041.3 MB Peak (965.1 MB Wts)</div>
         </div>
         
@@ -146,7 +146,7 @@
 
         <div class="cs-kpi-card">
           <div class="cs-kpi-val mono">0.2187 R1</div>
-          <div class="cs-kpi-lbl">Lossless 3B+1B Speculative</div>
+          <div class="cs-kpi-lbl">3B+1B Speculative</div>
           <div class="cs-kpi-sub mono">24.56 tok/s @ K=3 (+4.0%)</div>
         </div>
         
@@ -156,14 +156,14 @@
         
         <div class="cs-kpi-card biz-kpi-card">
           <div class="cs-kpi-val mono">94.11 tok/s</div>
-          <div class="cs-kpi-lbl">4-GPU DeepSpeed TP Speed</div>
+          <div class="cs-kpi-lbl">4-GPU DeepSpeed TP</div>
           <div class="cs-kpi-sub mono">0.2633 s Mean · 95.34 tok/s PP</div>
         </div>
         
 
         <div class="cs-kpi-card biz-kpi-card">
           <div class="cs-kpi-val mono">-56.4%</div>
-          <div class="cs-kpi-lbl">4-bit NF4 Peak VRAM Cut</div>
+          <div class="cs-kpi-lbl">4-bit NF4 Peak VRAM</div>
           <div class="cs-kpi-sub mono">1,041.3 MB vs 2,390.3 MB</div>
         </div>
         
@@ -177,7 +177,7 @@
 
         <div class="cs-kpi-card biz-kpi-card">
           <div class="cs-kpi-val mono">~500 MB</div>
-          <div class="cs-kpi-lbl">lm_head Duplication Saved</div>
+          <div class="cs-kpi-lbl">lm_head Memory Saved</div>
           <div class="cs-kpi-sub mono">Weight-Tied Pruning Guard</div>
         </div>
         
@@ -218,8 +218,8 @@
 
       <div class="cs-toc-links">
         <a href="https://github.com/kenseiAmit/pulsewire-llm-inference-acceleration-engine" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" style="justify-content:center;">View Repository ↗</a>
-        <a href="../../../#flagships" class="btn btn-ghost btn-sm" style="justify-content:center;">← Home &amp; 7 Flagships</a>
-        <a href="../../../portfolio/" class="btn btn-ghost btn-sm" style="justify-content:center;">Full Portfolio (32) →</a>
+        <a href="../../../#flagships" class="btn btn-ghost btn-sm" style="justify-content:center;">← Home &amp; 9 Flagships</a>
+        <a href="../../../portfolio/" class="btn btn-ghost btn-sm" style="justify-content:center;">Full Portfolio (37) →</a>
       </div>
     </aside>
 
@@ -381,11 +381,21 @@
         
 
         <article class="feature-card">
-          <span class="feature-cat mono">Telemetry &amp; CLI</span>
-          <h3>Stage-Isolated Benchmark Loader &amp; CLI</h3>
-          <p>Parses <code class="inline-code">benchmark_summary.csv</code> and exposes <code class="inline-code">report</code>, <code class="inline-code">device-map</code>, and <code class="inline-code">simulate-parallel</code> CLI commands.</p>
+          <span class="feature-cat mono">Stage-Isolated Telemetry</span>
+          <h3>CSV/JSON Benchmark Loader &amp; Peak VRAM Audit</h3>
+          <p>Parses <code class="inline-code">benchmark_summary.csv</code> and enforces explicit <code class="inline-code">gc.collect()</code> + <code class="inline-code">reset_peak_memory_stats()</code> memory isolation across all 9 stages.</p>
           <div class="source-links mono">
-            <a href="https://github.com/kenseiAmit/pulsewire-llm-inference-acceleration-engine/blob/main/src/pulsewire/telemetry.py" target="_blank" rel="noopener" class="source-pill" title="View src/pulsewire/telemetry.py on GitHub"><span>📄 src/pulsewire/telemetry.py</span><span>↗</span></a><a href="https://github.com/kenseiAmit/pulsewire-llm-inference-acceleration-engine/blob/main/src/pulsewire/cli.py" target="_blank" rel="noopener" class="source-pill" title="View src/pulsewire/cli.py on GitHub"><span>📄 src/pulsewire/cli.py</span><span>↗</span></a><a href="https://github.com/kenseiAmit/pulsewire-llm-inference-acceleration-engine/blob/main/benchmarks/benchmark_summary.csv" target="_blank" rel="noopener" class="source-pill" title="View benchmarks/benchmark_summary.csv on GitHub"><span>📄 benchmarks/benchmark_summary.csv</span><span>↗</span></a>
+            <a href="https://github.com/kenseiAmit/pulsewire-llm-inference-acceleration-engine/blob/main/src/pulsewire/telemetry.py" target="_blank" rel="noopener" class="source-pill" title="View src/pulsewire/telemetry.py on GitHub"><span>📄 src/pulsewire/telemetry.py</span><span>↗</span></a><a href="https://github.com/kenseiAmit/pulsewire-llm-inference-acceleration-engine/blob/main/benchmarks/benchmark_summary.csv" target="_blank" rel="noopener" class="source-pill" title="View benchmarks/benchmark_summary.csv on GitHub"><span>📄 benchmarks/benchmark_summary.csv</span><span>↗</span></a>
+          </div>
+        </article>
+        
+
+        <article class="feature-card">
+          <span class="feature-cat mono">Diagnostic CLI</span>
+          <h3><code class="inline-code">pulsewire</code> Report, Device-Map &amp; Simulation CLI</h3>
+          <p>Exposes <code class="inline-code">report</code>, <code class="inline-code">device-map</code>, and <code class="inline-code">simulate-parallel</code> CLI subcommands for automated SLA &amp; sharding inspection.</p>
+          <div class="source-links mono">
+            <a href="https://github.com/kenseiAmit/pulsewire-llm-inference-acceleration-engine/blob/main/src/pulsewire/cli.py" target="_blank" rel="noopener" class="source-pill" title="View src/pulsewire/cli.py on GitHub"><span>📄 src/pulsewire/cli.py</span><span>↗</span></a><a href="https://github.com/kenseiAmit/pulsewire-llm-inference-acceleration-engine/blob/main/pyproject.toml" target="_blank" rel="noopener" class="source-pill" title="View pyproject.toml on GitHub"><span>📄 pyproject.toml</span><span>↗</span></a>
           </div>
         </article>
         
@@ -440,6 +450,13 @@
           <td class="adr-prod">Micro-batching (<code class="inline-code">B=16, mbs=4</code>) hides bubble stalls and scales throughput to <code class="inline-code">95.34 tok/s</code>.</td>
         </tr>
         
+
+        <tr>
+          <td class="mono" style="font-weight:700;min-width:210px;">ADR-004 · Stage-Isolated Peak VRAM vs. Cumulative Allocator Stats</td>
+          <td class="adr-anti">Measuring VRAM without freeing prior stages, polluting downstream Peak VRAM figures.</td>
+          <td class="adr-prod">Explicit <code class="inline-code">del; gc.collect(); empty_cache(); reset_peak_memory_stats()</code> isolates true single-stage footprint (<code class="inline-code">1,041.3 MB</code> NF4).</td>
+        </tr>
+        
             </tbody>
           </table>
         </div>
@@ -463,10 +480,34 @@
         <div class="gallery-grid">
           
         <figure class="gallery-figure">
-          <a href="../../../assets/telemetry/pulsewire-llm-inference-acceleration-engine.png" target="_blank" rel="noopener">
-            <img src="../../../assets/telemetry/pulsewire-llm-inference-acceleration-engine.png" alt="PulseWire — LLM Inference Acceleration &amp; Speculative Blueprint" loading="lazy" />
+          <a href="../../../assets/telemetry/charts/pulsewire-llm-inference-acceleration-engine/fig1_latency.png" target="_blank" rel="noopener">
+            <img src="../../../assets/telemetry/charts/pulsewire-llm-inference-acceleration-engine/fig1_latency.png" alt="9-Stage Mean &amp; P99 Inference Latency Comparison (N=50, Tesla T4)" loading="lazy" />
           </a>
-          <figcaption class="gallery-caption mono">PulseWire — LLM Inference Acceleration &amp; Speculative Blueprint (Full-Res ↗)</figcaption>
+          <figcaption class="gallery-caption mono">9-Stage Mean &amp; P99 Inference Latency Comparison (N=50, Tesla T4) (Full-Res ↗)</figcaption>
+        </figure>
+        
+
+        <figure class="gallery-figure">
+          <a href="../../../assets/telemetry/charts/pulsewire-llm-inference-acceleration-engine/fig2_throughput.png" target="_blank" rel="noopener">
+            <img src="../../../assets/telemetry/charts/pulsewire-llm-inference-acceleration-engine/fig2_throughput.png" alt="Token Generation Throughput Across Optimization Stages (DeepSpeed TP 94.11 tok/s)" loading="lazy" />
+          </a>
+          <figcaption class="gallery-caption mono">Token Generation Throughput Across Optimization Stages (DeepSpeed TP 94.11 tok/s) (Full-Res ↗)</figcaption>
+        </figure>
+        
+
+        <figure class="gallery-figure">
+          <a href="../../../assets/telemetry/charts/pulsewire-llm-inference-acceleration-engine/fig3_vram.png" target="_blank" rel="noopener">
+            <img src="../../../assets/telemetry/charts/pulsewire-llm-inference-acceleration-engine/fig3_vram.png" alt="Static Weight &amp; Stage-Isolated Peak VRAM Footprint (-56.4% NF4)" loading="lazy" />
+          </a>
+          <figcaption class="gallery-caption mono">Static Weight &amp; Stage-Isolated Peak VRAM Footprint (-56.4% NF4) (Full-Res ↗)</figcaption>
+        </figure>
+        
+
+        <figure class="gallery-figure">
+          <a href="../../../assets/telemetry/charts/pulsewire-llm-inference-acceleration-engine/fig4_rouge.png" target="_blank" rel="noopener">
+            <img src="../../../assets/telemetry/charts/pulsewire-llm-inference-acceleration-engine/fig4_rouge.png" alt="Headline Quality Retention Across Acceleration Stages (ROUGE-1 &amp; ROUGE-L)" loading="lazy" />
+          </a>
+          <figcaption class="gallery-caption mono">Headline Quality Retention Across Acceleration Stages (ROUGE-1 &amp; ROUGE-L) (Full-Res ↗)</figcaption>
         </figure>
         
         </div>
@@ -587,27 +628,57 @@ pulsewire simulate-parallel --mode pp --batch-size 16 --microbatches 4</pre>
               
         <tr>
           <td class="fv-col-feature">
-            <div class="fv-feat-name">GQA KV-Caching &amp; Weight-Tied Pruning Guard</div>
+            <div class="fv-feat-name">GQA KV-Caching (<code class="inline-code">use_cache=True</code>)</div>
             <div class="fv-source-list mono">
               <a href="https://github.com/kenseiAmit/pulsewire-llm-inference-acceleration-engine/blob/main/src/pulsewire/compression.py" target="_blank" rel="noopener" class="source-pill" title="Inspect src/pulsewire/compression.py on GitHub"><span>📄 compression.py</span><span>↗</span></a>
             </div>
           </td>
-          <td class="fv-col-risk">Tail latency spikes &amp; ~500 MB accidental <code class="inline-code">lm_head</code> weight duplication.</td>
+          <td class="fv-col-risk">Uncached autoregressive recomputation inflating P99 tail latency (<code class="inline-code">0.8995 s</code>).</td>
           <td class="fv-col-lever">
-            <span class="lever-pill mono lever-emerald">Latency &amp; VRAM</span>
+            <span class="lever-pill mono lever-emerald">Tail Latency SLA</span>
           </td>
-          <td class="fv-col-impact"><strong><code class="inline-code">-32.2%</code> P99 latency</strong> with zero ROUGE loss and protected shared <code class="inline-code">[128256, 2048]</code> pointers.</td>
+          <td class="fv-col-impact"><strong><code class="inline-code">-32.2%</code> P99 latency</strong> (<code class="inline-code">0.6103 s</code>) &amp; <code class="inline-code">+24.4%</code> throughput with <strong><code class="inline-code">0</code> ROUGE loss</strong>.</td>
         </tr>
         
 
         <tr>
           <td class="fv-col-feature">
-            <div class="fv-feat-name">4-GPU DeepSpeed TP &amp; Micro-Batched PP</div>
+            <div class="fv-feat-name">Weight-Tied <code class="inline-code">lm_head</code> Pruning Guard</div>
+            <div class="fv-source-list mono">
+              <a href="https://github.com/kenseiAmit/pulsewire-llm-inference-acceleration-engine/blob/main/src/pulsewire/compression.py" target="_blank" rel="noopener" class="source-pill" title="Inspect src/pulsewire/compression.py on GitHub"><span>📄 compression.py</span><span>↗</span></a>
+            </div>
+          </td>
+          <td class="fv-col-risk">Pruning <code class="inline-code">lm_head</code> alongside decoder layers, detaching shared weights &amp; leaking VRAM.</td>
+          <td class="fv-col-lever">
+            <span class="lever-pill mono lever-amber">VRAM Hygiene</span>
+          </td>
+          <td class="fv-col-impact">Preserves shared <code class="inline-code">[128256, 2048]</code> pointer, saving <strong><code class="inline-code">~500 MB</code></strong> VRAM duplication.</td>
+        </tr>
+        
+
+        <tr>
+          <td class="fv-col-feature">
+            <div class="fv-feat-name">Stage-Isolated 4-bit NF4 &amp; 8-bit INT8 PTQ</div>
+            <div class="fv-source-list mono">
+              <a href="https://github.com/kenseiAmit/pulsewire-llm-inference-acceleration-engine/blob/main/src/pulsewire/telemetry.py" target="_blank" rel="noopener" class="source-pill" title="Inspect src/pulsewire/telemetry.py on GitHub"><span>📄 telemetry.py</span><span>↗</span></a>
+            </div>
+          </td>
+          <td class="fv-col-risk">Cumulative CUDA allocator pollution masking true per-stage VRAM footprints.</td>
+          <td class="fv-col-lever">
+            <span class="lever-pill mono lever-purple">GPU Memory Density</span>
+          </td>
+          <td class="fv-col-impact">4-bit NF4 cuts isolated peak VRAM <strong><code class="inline-code">-56.4%</code></strong> (<code class="inline-code">1,041.3 MB</code>) on Tesla T4.</td>
+        </tr>
+        
+
+        <tr>
+          <td class="fv-col-feature">
+            <div class="fv-feat-name">4-GPU DeepSpeed Tensor &amp; Pipeline Parallelism</div>
             <div class="fv-source-list mono">
               <a href="https://github.com/kenseiAmit/pulsewire-llm-inference-acceleration-engine/blob/main/src/pulsewire/parallelism.py" target="_blank" rel="noopener" class="source-pill" title="Inspect src/pulsewire/parallelism.py on GitHub"><span>📄 parallelism.py</span><span>↗</span></a><a href="https://github.com/kenseiAmit/pulsewire-llm-inference-acceleration-engine/blob/main/docs/technical_report.md" target="_blank" rel="noopener" class="source-pill" title="Inspect docs/technical_report.md on GitHub"><span>📄 technical_report.md</span><span>↗</span></a>
             </div>
           </td>
-          <td class="fv-col-risk">Sequential PP stalls (<code class="inline-code">39.2 tok/s</code> @ B=1) and per-GPU VRAM bottlenecks.</td>
+          <td class="fv-col-risk">Sequential <code class="inline-code">B=1</code> pipeline hops (<code class="inline-code">39.2 tok/s</code>) &amp; single-GPU memory ceilings.</td>
           <td class="fv-col-lever">
             <span class="lever-pill mono lever-blue">Serving Throughput</span>
           </td>
@@ -624,9 +695,24 @@ pulsewire simulate-parallel --mode pp --batch-size 16 --microbatches 4</pre>
           </td>
           <td class="fv-col-risk">Quality-degrading compression in premium editorial or customer-facing tiers.</td>
           <td class="fv-col-lever">
-            <span class="lever-pill mono lever-purple">Quality-Preserving Speed</span>
+            <span class="lever-pill mono lever-cyan">Quality-Preserving Speed</span>
           </td>
-          <td class="fv-col-impact"><strong><code class="inline-code">0.2187</code> exact 3B ROUGE-1</strong> at <strong><code class="inline-code">24.56 tok/s</code></strong> (<code class="inline-code">K=3</code>).</td>
+          <td class="fv-col-impact"><strong><code class="inline-code">0.2187</code> exact 3B ROUGE-1</strong> at <strong><code class="inline-code">24.56 tok/s</code></strong> (<code class="inline-code">K=3</code>, <code class="inline-code">+4.0%</code> boost).</td>
+        </tr>
+        
+
+        <tr>
+          <td class="fv-col-feature">
+            <div class="fv-feat-name"><code class="inline-code">pulsewire</code> CLI &amp; 7-Gate CPU Offline CI</div>
+            <div class="fv-source-list mono">
+              <a href="https://github.com/kenseiAmit/pulsewire-llm-inference-acceleration-engine/blob/main/src/pulsewire/cli.py" target="_blank" rel="noopener" class="source-pill" title="Inspect src/pulsewire/cli.py on GitHub"><span>📄 cli.py</span><span>↗</span></a><a href="https://github.com/kenseiAmit/pulsewire-llm-inference-acceleration-engine/blob/main/tests/test_compression_and_parallelism.py" target="_blank" rel="noopener" class="source-pill" title="Inspect tests/test_compression_and_parallelism.py on GitHub"><span>📄 test_compression_and_parallelism.py</span><span>↗</span></a><a href="https://github.com/kenseiAmit/pulsewire-llm-inference-acceleration-engine/blob/main/.github/workflows/ci.yml" target="_blank" rel="noopener" class="source-pill" title="Inspect .github/workflows/ci.yml on GitHub"><span>📄 ci.yml</span><span>↗</span></a>
+            </div>
+          </td>
+          <td class="fv-col-risk">Broken layer sharding boundaries or weight-tying regressions in CI.</td>
+          <td class="fv-col-lever">
+            <span class="lever-pill mono lever-blue">Release Velocity</span>
+          </td>
+          <td class="fv-col-impact"><strong><code class="inline-code">7/7</code> CPU-offline pytest gates</strong> verifying invariants without requiring GPUs in CI.</td>
         </tr>
         
             </tbody>
@@ -788,6 +874,15 @@ pulsewire simulate-parallel --mode pp --batch-size 16 --microbatches 4</pre>
             <span class="stakeholder-metric mono">0.2187 Exact 3B ROUGE-1</span>
           </div>
           <p class="stakeholder-pitch">Delivers flagship 3B summary quality faster via lossless 1B speculative draft verification.</p>
+        </article>
+        
+
+        <article class="stakeholder-card">
+          <div class="stakeholder-top">
+            <span class="stakeholder-role mono">Platform Reliability Lead</span>
+            <span class="stakeholder-metric mono">7/7 CPU CI + Tiered Spec</span>
+          </div>
+          <p class="stakeholder-pitch">Separates Tier-1 <code class="inline-code">&lt;0.6s</code> Triton/TRT-LLM serving from Tier-2 speculative decoding behind CI invariant gates.</p>
         </article>
         
         </div>

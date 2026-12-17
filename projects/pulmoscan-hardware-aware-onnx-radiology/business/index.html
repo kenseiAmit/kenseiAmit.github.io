@@ -139,7 +139,7 @@
 
         <div class="cs-kpi-card">
           <div class="cs-kpi-val mono">0.828 ms</div>
-          <div class="cs-kpi-lbl">Single-Image SLA (BS=1)</div>
+          <div class="cs-kpi-lbl">BS=1 Triage Latency</div>
           <div class="cs-kpi-sub mono">27,295.79 sps Peak (BS=64)</div>
         </div>
         
@@ -163,21 +163,21 @@
 
         <div class="cs-kpi-card biz-kpi-card">
           <div class="cs-kpi-val mono">15.4x Smaller</div>
-          <div class="cs-kpi-lbl">Artifact Weight Footprint</div>
+          <div class="cs-kpi-lbl">Weight Footprint</div>
           <div class="cs-kpi-sub mono">42.64 MB FP32 -&gt; 2.77 MB FP16 ONNX</div>
         </div>
         
 
         <div class="cs-kpi-card biz-kpi-card">
           <div class="cs-kpi-val mono">0.828 ms</div>
-          <div class="cs-kpi-lbl">Single-Scan Triage Latency</div>
+          <div class="cs-kpi-lbl">BS=1 Triage Latency</div>
           <div class="cs-kpi-sub mono">3.5x Faster vs Baseline (2.91 ms)</div>
         </div>
         
 
         <div class="cs-kpi-card biz-kpi-card">
           <div class="cs-kpi-val mono">98.97%</div>
-          <div class="cs-kpi-lbl">Clinical Sensitivity Held</div>
+          <div class="cs-kpi-lbl">Clinical Sensitivity</div>
           <div class="cs-kpi-sub mono">386 TP / 4 FN (Meets &gt;98% SLA)</div>
         </div>
         
@@ -218,8 +218,8 @@
 
       <div class="cs-toc-links">
         <a href="https://github.com/kenseiAmit/pulmoscan-hardware-aware-onnx-radiology" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" style="justify-content:center;">View Repository ↗</a>
-        <a href="../../../#flagships" class="btn btn-ghost btn-sm" style="justify-content:center;">← Home &amp; 7 Flagships</a>
-        <a href="../../../portfolio/" class="btn btn-ghost btn-sm" style="justify-content:center;">Full Portfolio (32) →</a>
+        <a href="../../../#flagships" class="btn btn-ghost btn-sm" style="justify-content:center;">← Home &amp; 9 Flagships</a>
+        <a href="../../../portfolio/" class="btn btn-ghost btn-sm" style="justify-content:center;">Full Portfolio (37) →</a>
       </div>
     </aside>
 
@@ -448,6 +448,13 @@
           <td class="adr-prod">FP16 ONNX Runtime cuts <code class="inline-code">BS=1</code> latency <code class="inline-code">5.2×</code> (<code class="inline-code">4.34 ms -&gt; 0.828 ms</code>) and peaks at <code class="inline-code">27,295.79 sps</code> (<code class="inline-code">BS=64</code>).</td>
         </tr>
         
+
+        <tr>
+          <td class="mono" style="font-weight:700;min-width:210px;">ADR-004 · Dual CUDA ONNX + OpenVINO CPU Portability</td>
+          <td class="adr-anti">Hard-coding CUDA-only serving, blocking local hospital workstations without discrete GPUs.</td>
+          <td class="adr-prod">Pairs <code class="inline-code">2.77 MB</code> FP16 ONNX (<code class="inline-code">CUDAExecutionProvider</code>) with tuned OpenVINO CPU INT8 config (<code class="inline-code">96 MB</code> pool).</td>
+        </tr>
+        
             </tbody>
           </table>
         </div>
@@ -471,10 +478,26 @@
         <div class="gallery-grid">
           
         <figure class="gallery-figure">
-          <a href="../../../assets/telemetry/pulmoscan-hardware-aware-onnx-radiology.png" target="_blank" rel="noopener">
-            <img src="../../../assets/telemetry/pulmoscan-hardware-aware-onnx-radiology.png" alt="PulmoScan — Hardware-Aware Medical Vision &amp; FP16 ONNX Blueprint" loading="lazy" />
+          <a href="../../../assets/telemetry/charts/pulmoscan-hardware-aware-onnx-radiology/slas_vs_targets.png" target="_blank" rel="noopener">
+            <img src="../../../assets/telemetry/charts/pulmoscan-hardware-aware-onnx-radiology/slas_vs_targets.png" alt="Architecture Optimization Results vs 5 Production Clinical SLAs" loading="lazy" />
           </a>
-          <figcaption class="gallery-caption mono">PulmoScan — Hardware-Aware Medical Vision &amp; FP16 ONNX Blueprint (Full-Res ↗)</figcaption>
+          <figcaption class="gallery-caption mono">Architecture Optimization Results vs 5 Production Clinical SLAs (Full-Res ↗)</figcaption>
+        </figure>
+        
+
+        <figure class="gallery-figure">
+          <a href="../../../assets/telemetry/charts/pulmoscan-hardware-aware-onnx-radiology/onnx_fp16_scaling.png" target="_blank" rel="noopener">
+            <img src="../../../assets/telemetry/charts/pulmoscan-hardware-aware-onnx-radiology/onnx_fp16_scaling.png" alt="ONNX Runtime FP16 CUDA Execution Provider Latency &amp; Throughput Scaling" loading="lazy" />
+          </a>
+          <figcaption class="gallery-caption mono">ONNX Runtime FP16 CUDA Execution Provider Latency &amp; Throughput Scaling (Full-Res ↗)</figcaption>
+        </figure>
+        
+
+        <figure class="gallery-figure">
+          <a href="../../../assets/telemetry/charts/pulmoscan-hardware-aware-onnx-radiology/batch_size_analysis.png" target="_blank" rel="noopener">
+            <img src="../../../assets/telemetry/charts/pulmoscan-hardware-aware-onnx-radiology/batch_size_analysis.png" alt="Batch Size Latency, Throughput &amp; Scaling Efficiency Curves (BS=1..128)" loading="lazy" />
+          </a>
+          <figcaption class="gallery-caption mono">Batch Size Latency, Throughput &amp; Scaling Efficiency Curves (BS=1..128) (Full-Res ↗)</figcaption>
         </figure>
         
         </div>
@@ -603,37 +626,82 @@ pulmoscan sla-report</pre>
           <td class="fv-col-lever">
             <span class="lever-pill mono lever-emerald">Cloud GPU TCO</span>
           </td>
-          <td class="fv-col-impact"><strong><code class="inline-code">-98.46%</code> FLOPs</strong> and <code class="inline-code">330.5 MB -&gt; 91.2 MB</code> PyTorch peak memory.</td>
+          <td class="fv-col-impact"><strong><code class="inline-code">-98.46%</code> FLOPs</strong> (<code class="inline-code">0.0281 GFLOPs</code>) and <code class="inline-code">330.5 MB -&gt; 91.2 MB</code> PyTorch peak memory.</td>
         </tr>
         
 
         <tr>
           <td class="fv-col-feature">
-            <div class="fv-feat-name">ONNX-Safe <code class="inline-code">channels_last</code> + FP16 ONNX Runtime</div>
+            <div class="fv-feat-name">ONNX-Safe <code class="inline-code">channels_last</code> Hook</div>
+            <div class="fv-source-list mono">
+              <a href="https://github.com/kenseiAmit/pulmoscan-hardware-aware-onnx-radiology/blob/main/src/pulmoscan/architecture_optimization.py" target="_blank" rel="noopener" class="source-pill" title="Inspect src/pulmoscan/architecture_optimization.py on GitHub"><span>📄 architecture_optimization.py</span><span>↗</span></a>
+            </div>
+          </td>
+          <td class="fv-col-risk">NHWC memory layout hooks breaking static ONNX opset-17 graph export.</td>
+          <td class="fv-col-lever">
+            <span class="lever-pill mono lever-cyan">Runtime Portability</span>
+          </td>
+          <td class="fv-col-impact">Cuts <code class="inline-code">Memory Ops</code> overhead to <strong><code class="inline-code">1.5%</code></strong> while preserving clean <code class="inline-code">NCHW</code> ONNX export.</td>
+        </tr>
+        
+
+        <tr>
+          <td class="fv-col-feature">
+            <div class="fv-feat-name">FP16 ONNX Runtime (<code class="inline-code">CUDAExecutionProvider</code>)</div>
             <div class="fv-source-list mono">
               <a href="https://github.com/kenseiAmit/pulmoscan-hardware-aware-onnx-radiology/blob/main/src/pulmoscan/deployment.py" target="_blank" rel="noopener" class="source-pill" title="Inspect src/pulmoscan/deployment.py on GitHub"><span>📄 deployment.py</span><span>↗</span></a><a href="https://github.com/kenseiAmit/pulmoscan-hardware-aware-onnx-radiology/blob/main/deployment/model_repository/pulmoscan_pneumonia_prod/1/model.onnx" target="_blank" rel="noopener" class="source-pill" title="Inspect deployment/model_repository/pulmoscan_pneumonia_prod/1/model.onnx on GitHub"><span>📄 model.onnx</span><span>↗</span></a>
             </div>
           </td>
-          <td class="fv-col-risk">Eager Python dispatch breaking <code class="inline-code">&lt;3 ms</code> BS=1 latency SLAs.</td>
+          <td class="fv-col-risk">Eager PyTorch dispatch (<code class="inline-code">4.34 ms</code>) missing <code class="inline-code">&lt;3 ms</code> BS=1 clinical triage SLAs.</td>
           <td class="fv-col-lever">
             <span class="lever-pill mono lever-blue">Clinical Triage SLA</span>
           </td>
-          <td class="fv-col-impact"><strong><code class="inline-code">0.828 ms</code> (<code class="inline-code">BS=1</code>)</strong> and <strong><code class="inline-code">27,295.79 sps</code> (<code class="inline-code">BS=64</code>)</strong> on a single T4.</td>
+          <td class="fv-col-impact"><strong><code class="inline-code">0.828 ms</code> (<code class="inline-code">BS=1</code>)</strong> and <strong><code class="inline-code">27,295.79 sps</code> (<code class="inline-code">BS=64</code>)</strong> in <code class="inline-code">2.77 MB</code> / <code class="inline-code">15.25 MB</code> VRAM.</td>
         </tr>
         
 
         <tr>
           <td class="fv-col-feature">
-            <div class="fv-feat-name">OpenVINO INT8 Workstation Config + CI</div>
+            <div class="fv-feat-name">Clinical Safety Gate (<code class="inline-code">PneumoniaMNIST</code> n=624)</div>
             <div class="fv-source-list mono">
-              <a href="https://github.com/kenseiAmit/pulmoscan-hardware-aware-onnx-radiology/blob/main/deployment/openvino_hospital_config.yaml" target="_blank" rel="noopener" class="source-pill" title="Inspect deployment/openvino_hospital_config.yaml on GitHub"><span>📄 openvino_hospital_config.yaml</span><span>↗</span></a><a href="https://github.com/kenseiAmit/pulmoscan-hardware-aware-onnx-radiology/blob/main/.github/workflows/ci.yml" target="_blank" rel="noopener" class="source-pill" title="Inspect .github/workflows/ci.yml on GitHub"><span>📄 ci.yml</span><span>↗</span></a>
+              <a href="https://github.com/kenseiAmit/pulmoscan-hardware-aware-onnx-radiology/blob/main/src/pulmoscan/evaluation.py" target="_blank" rel="noopener" class="source-pill" title="Inspect src/pulmoscan/evaluation.py on GitHub"><span>📄 evaluation.py</span><span>↗</span></a><a href="https://github.com/kenseiAmit/pulmoscan-hardware-aware-onnx-radiology/blob/main/src/pulmoscan/data_loader.py" target="_blank" rel="noopener" class="source-pill" title="Inspect src/pulmoscan/data_loader.py on GitHub"><span>📄 data_loader.py</span><span>↗</span></a>
+            </div>
+          </td>
+          <td class="fv-col-risk">Aggressive model compression silently missing pediatric pneumonia cases.</td>
+          <td class="fv-col-lever">
+            <span class="lever-pill mono lever-amber">Patient Safety</span>
+          </td>
+          <td class="fv-col-impact">Holds <strong><code class="inline-code">98.97%</code> clinical sensitivity</strong> (<code class="inline-code">386 TP</code>, <code class="inline-code">4 FN</code>), exceeding the <code class="inline-code">&gt;98%</code> safety SLA.</td>
+        </tr>
+        
+
+        <tr>
+          <td class="fv-col-feature">
+            <div class="fv-feat-name">OpenVINO INT8 Hospital Workstation Config</div>
+            <div class="fv-source-list mono">
+              <a href="https://github.com/kenseiAmit/pulmoscan-hardware-aware-onnx-radiology/blob/main/deployment/openvino_hospital_config.yaml" target="_blank" rel="noopener" class="source-pill" title="Inspect deployment/openvino_hospital_config.yaml on GitHub"><span>📄 openvino_hospital_config.yaml</span><span>↗</span></a>
             </div>
           </td>
           <td class="fv-col-risk">Clinic sites lacking discrete NVIDIA GPUs blocked from automated screening.</td>
           <td class="fv-col-lever">
             <span class="lever-pill mono lever-purple">Edge Portability</span>
           </td>
-          <td class="fv-col-impact"><code class="inline-code">2.77 MB</code> ONNX + Intel CPU INT8 (<code class="inline-code">96 MB</code> pool) verified in offline CI.</td>
+          <td class="fv-col-impact">Enables local <strong>4-thread CPU INT8 inference (<code class="inline-code">96 MB</code> pool)</strong> on ward PCs.</td>
+        </tr>
+        
+
+        <tr>
+          <td class="fv-col-feature">
+            <div class="fv-feat-name"><code class="inline-code">pulmoscan</code> CLI &amp; Offline ONNX Runtime CI</div>
+            <div class="fv-source-list mono">
+              <a href="https://github.com/kenseiAmit/pulmoscan-hardware-aware-onnx-radiology/blob/main/src/pulmoscan/cli.py" target="_blank" rel="noopener" class="source-pill" title="Inspect src/pulmoscan/cli.py on GitHub"><span>📄 cli.py</span><span>↗</span></a><a href="https://github.com/kenseiAmit/pulmoscan-hardware-aware-onnx-radiology/blob/main/tests/test_onnx_deployment_and_cli.py" target="_blank" rel="noopener" class="source-pill" title="Inspect tests/test_onnx_deployment_and_cli.py on GitHub"><span>📄 test_onnx_deployment_and_cli.py</span><span>↗</span></a><a href="https://github.com/kenseiAmit/pulmoscan-hardware-aware-onnx-radiology/blob/main/.github/workflows/ci.yml" target="_blank" rel="noopener" class="source-pill" title="Inspect .github/workflows/ci.yml on GitHub"><span>📄 ci.yml</span><span>↗</span></a>
+            </div>
+          </td>
+          <td class="fv-col-risk">Regressions in FP16 ONNX finite logits or SLA telemetry going undetected.</td>
+          <td class="fv-col-lever">
+            <span class="lever-pill mono lever-blue">Release Reliability</span>
+          </td>
+          <td class="fv-col-impact">Live <code class="inline-code">onnxruntime</code> CPU inference &amp; <code class="inline-code">5/5</code> SLA audit run automatically in GitHub Actions.</td>
         </tr>
         
             </tbody>
@@ -795,6 +863,15 @@ pulmoscan sla-report</pre>
             <span class="stakeholder-metric mono">Zero-GPU Ward Option</span>
           </div>
           <p class="stakeholder-pitch">Ships pre-tuned Intel OpenVINO CPU INT8 (<code class="inline-code">96 MB</code> pool) config for local hospital workstations.</p>
+        </article>
+        
+
+        <article class="stakeholder-card">
+          <div class="stakeholder-top">
+            <span class="stakeholder-role mono">Clinical AI Quality Lead</span>
+            <span class="stakeholder-metric mono">Live ONNX CI Gate</span>
+          </div>
+          <p class="stakeholder-pitch">Validates finite <code class="inline-code">[1, 2]</code> logits, shape contracts, and 8-experiment ablation lineage on every pull request.</p>
         </article>
         
         </div>

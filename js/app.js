@@ -574,7 +574,7 @@ function renderCatalog() {
                   </td>
                   <td style="white-space:nowrap;">
                     ${
-                      sys.flagship
+                      sys.flagship || sys.hasCaseStudy
                         ? `<a href="${relUrl(`projects/${esc(sys.slug)}/`)}" class="btn btn-primary btn-sm" style="padding:4px 9px;font-size:0.74rem;">Tech →</a>
                            <a href="${relUrl(`projects/${esc(sys.slug)}/business/`)}" class="btn btn-secondary btn-sm" style="padding:4px 9px;font-size:0.74rem;">Business →</a>`
                         : `<button type="button" class="btn btn-secondary btn-sm" style="padding:4px 9px;font-size:0.74rem;" data-open-system="${esc(sys.slug)}">Spec</button>`
@@ -629,7 +629,7 @@ function renderCatalog() {
 
               <div class="card-actions" style="margin-top:auto;">
                 ${
-                  sys.flagship
+                  sys.flagship || sys.hasCaseStudy
                     ? `<a href="${relUrl(`projects/${esc(sys.slug)}/`)}" class="btn btn-primary btn-sm" style="flex:1;justify-content:center;">Case Study →</a>
                        <a href="${relUrl(`projects/${esc(sys.slug)}/business/`)}" class="btn btn-secondary btn-sm" title="Business Value & ROI">📈 ROI</a>`
                     : `<button type="button" class="btn btn-secondary btn-sm" style="flex:1;justify-content:center;" data-open-system="${esc(sys.slug)}">Architecture &amp; Evidence</button>`
@@ -730,7 +730,7 @@ function openSystemModal(slug, tab = "overview") {
           : ""
       }
       ${
-        sys.flagship
+        sys.flagship || sys.hasCaseStudy
           ? `<a href="${relUrl(`projects/${esc(sys.slug)}/`)}" class="btn btn-secondary btn-sm">Technical Case Study →</a>
              <a href="${relUrl(`projects/${esc(sys.slug)}/business/`)}" class="btn btn-secondary btn-sm">📈 Business Value &amp; ROI →</a>`
           : ""
@@ -932,7 +932,7 @@ function buildCommandItems(query) {
   items.push({
     type: "Navigation",
     title: "← Back to Personal Home & Introduction",
-    sub: "/ · About Amit, What I Do, Hobbies & 7 Flagship Chooser",
+    sub: "/ · About Amit, What I Do, Hobbies & 9 Flagship Chooser",
     haystack: "home about bio hobbies introduction personal".toLowerCase(),
     action: () => {
       window.location.href = `${ROOT}/`;

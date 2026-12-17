@@ -467,7 +467,8 @@
           "caption": "Bedrock Guardrails Red-Team Matrix",
           "url": "https://raw.githubusercontent.com/kenseiAmit/bedrock-rag-threat-modeling-guardrails/main/docs/images/bedrock_guardrails_redteam_matrix.png"
         }
-      ]
+      ],
+      "hasCaseStudy": true
     },
     {
       "slug": "clinical-ai-governance-fairness-audit",
@@ -590,7 +591,8 @@
           "caption": "Brier Calibration & Perturbation Telemetry",
           "url": "https://raw.githubusercontent.com/kenseiAmit/claude-extraction-eval-observability/main/docs/images/brier_calibration_and_perturbation.png"
         }
-      ]
+      ],
+      "hasCaseStudy": true
     },
     {
       "slug": "adk-research-workflow-engine",
@@ -1179,8 +1181,20 @@
       "primaryImage": "assets/telemetry/voxcoach-multimodal-coaching-simulator.png",
       "gallery": [
         {
-          "caption": "VoxCoach — Zero-Trust Multimodal Guardrail Architecture",
+          "caption": "VoxCoach — Multimodal Enterprise Architecture Blueprint",
           "url": "assets/telemetry/voxcoach-multimodal-coaching-simulator.png"
+        },
+        {
+          "caption": "Multimodal Evaluation Flag Accuracy & Endpoint Latency Scorecard",
+          "url": "assets/telemetry/charts/voxcoach-multimodal-coaching-simulator/eval_scorecard.png"
+        },
+        {
+          "caption": "Gradio 5 Live Audio ASR Transcription & SSN/DOB PII Guardrail",
+          "url": "assets/telemetry/charts/voxcoach-multimodal-coaching-simulator/gradio_audio_pii.png"
+        },
+        {
+          "caption": "Arize Phoenix 5-Turn Multimodal OpenTelemetry Trace Tree (:6006)",
+          "url": "assets/telemetry/charts/voxcoach-multimodal-coaching-simulator/phoenix_trace_tree.png"
         }
       ]
     },
@@ -2229,9 +2243,9 @@
     {
       "slug": "vericount-grpo-verifiable-reasoning-rl",
       "title": "VeriCount: GRPO Verifiable-Reward Post-Training Engine",
-      "domainId": "llmops-eval",
-      "domainName": "LLMOps & Calibration",
-      "domainColor": "#A855F7",
+      "domainId": "mlops-pipelines",
+      "domainName": "Production MLOps",
+      "domainColor": "#F59E0B",
       "tracks": [
         "llmops",
         "agentic-ai",
@@ -2277,15 +2291,23 @@
         {
           "caption": "VeriCount — GRPO Verifiable-Reward Post-Training Blueprint",
           "url": "assets/telemetry/vericount-grpo-verifiable-reasoning-rl.png"
+        },
+        {
+          "caption": "125-Step Multi-Reward GRPO Convergence & Implied Accuracy (68.6% -> 92.3%)",
+          "url": "assets/telemetry/charts/vericount-grpo-verifiable-reasoning-rl/plot_full.png"
+        },
+        {
+          "caption": "10-Step Rolling Mean Total Reward Trajectory (2.718 -> 5.344)",
+          "url": "assets/telemetry/charts/vericount-grpo-verifiable-reasoning-rl/plot_quick.png"
         }
       ]
     },
     {
       "slug": "pulsewire-llm-inference-acceleration-engine",
       "title": "PulseWire: LLM Inference Acceleration & Speculative Engine",
-      "domainId": "llmops-eval",
-      "domainName": "LLMOps & Calibration",
-      "domainColor": "#A855F7",
+      "domainId": "cloud-swe",
+      "domainName": "Cloud & SWE",
+      "domainColor": "#06B6D4",
       "tracks": [
         "llmops",
         "mlops",
@@ -2332,6 +2354,22 @@
         {
           "caption": "PulseWire — LLM Inference Acceleration & Speculative Blueprint",
           "url": "assets/telemetry/pulsewire-llm-inference-acceleration-engine.png"
+        },
+        {
+          "caption": "9-Stage Mean & P99 Inference Latency Comparison (N=50, Tesla T4)",
+          "url": "assets/telemetry/charts/pulsewire-llm-inference-acceleration-engine/fig1_latency.png"
+        },
+        {
+          "caption": "Token Generation Throughput Across Optimization Stages (DeepSpeed TP 94.11 tok/s)",
+          "url": "assets/telemetry/charts/pulsewire-llm-inference-acceleration-engine/fig2_throughput.png"
+        },
+        {
+          "caption": "Static Weight & Stage-Isolated Peak VRAM Footprint (-56.4% NF4)",
+          "url": "assets/telemetry/charts/pulsewire-llm-inference-acceleration-engine/fig3_vram.png"
+        },
+        {
+          "caption": "Headline Quality Retention Across Acceleration Stages (ROUGE-1 & ROUGE-L)",
+          "url": "assets/telemetry/charts/pulsewire-llm-inference-acceleration-engine/fig4_rouge.png"
         }
       ]
     },
@@ -2386,6 +2424,18 @@
         {
           "caption": "PulmoScan — Hardware-Aware Medical Vision & FP16 ONNX Blueprint",
           "url": "assets/telemetry/pulmoscan-hardware-aware-onnx-radiology.png"
+        },
+        {
+          "caption": "Architecture Optimization Results vs 5 Production Clinical SLAs",
+          "url": "assets/telemetry/charts/pulmoscan-hardware-aware-onnx-radiology/slas_vs_targets.png"
+        },
+        {
+          "caption": "ONNX Runtime FP16 CUDA Execution Provider Latency & Throughput Scaling",
+          "url": "assets/telemetry/charts/pulmoscan-hardware-aware-onnx-radiology/onnx_fp16_scaling.png"
+        },
+        {
+          "caption": "Batch Size Latency, Throughput & Scaling Efficiency Curves (BS=1..128)",
+          "url": "assets/telemetry/charts/pulmoscan-hardware-aware-onnx-radiology/batch_size_analysis.png"
         }
       ]
     }

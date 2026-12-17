@@ -125,21 +125,21 @@
         
         <div class="cs-kpi-card">
           <div class="cs-kpi-val mono">4 Modalities</div>
-          <div class="cs-kpi-lbl">Unified Moderation Coverage</div>
+          <div class="cs-kpi-lbl">4-Modality Coverage</div>
           <div class="cs-kpi-sub mono">Text · Image · Audio ASR · Video</div>
         </div>
         
 
         <div class="cs-kpi-card">
           <div class="cs-kpi-val mono">100% Flag</div>
-          <div class="cs-kpi-lbl">Txt / Img / Audio Accuracy</div>
+          <div class="cs-kpi-lbl">Txt/Img/Aud Flag Rate</div>
           <div class="cs-kpi-sub mono">evals/ Multi-Evaluator Suite</div>
         </div>
         
 
         <div class="cs-kpi-card">
           <div class="cs-kpi-val mono">55 / 55</div>
-          <div class="cs-kpi-lbl">Deterministic CI Pytest</div>
+          <div class="cs-kpi-lbl">Offline CI Pytest</div>
           <div class="cs-kpi-sub mono">TestModel + FastAPI + MIME Gates</div>
         </div>
         
@@ -163,21 +163,21 @@
 
         <div class="cs-kpi-card biz-kpi-card">
           <div class="cs-kpi-val mono">0 Bytes</div>
-          <div class="cs-kpi-lbl">Audio / Text PII Exposure</div>
+          <div class="cs-kpi-lbl">Audio &amp; Text PII Leak</div>
           <div class="cs-kpi-sub mono">Pre-Inference FastAPI Interception</div>
         </div>
         
 
         <div class="cs-kpi-card biz-kpi-card">
           <div class="cs-kpi-val mono">100% Flag</div>
-          <div class="cs-kpi-lbl">Txt / Img / Aud Eval Rate</div>
+          <div class="cs-kpi-lbl">Txt/Img/Aud Flag Rate</div>
           <div class="cs-kpi-sub mono">Verified via pydantic-evals LLMJudge</div>
         </div>
         
 
         <div class="cs-kpi-card biz-kpi-card">
           <div class="cs-kpi-val mono">55 / 55</div>
-          <div class="cs-kpi-lbl">Automated CI Safety Gates</div>
+          <div class="cs-kpi-lbl">Offline CI Safety Gates</div>
           <div class="cs-kpi-sub mono">OpenTelemetry Spans on :6006</div>
         </div>
         
@@ -218,8 +218,8 @@
 
       <div class="cs-toc-links">
         <a href="https://github.com/kenseiAmit/voxcoach-multimodal-coaching-simulator" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" style="justify-content:center;">View Repository ↗</a>
-        <a href="../../../#flagships" class="btn btn-ghost btn-sm" style="justify-content:center;">← Home &amp; 7 Flagships</a>
-        <a href="../../../portfolio/" class="btn btn-ghost btn-sm" style="justify-content:center;">Full Portfolio (32) →</a>
+        <a href="../../../#flagships" class="btn btn-ghost btn-sm" style="justify-content:center;">← Home &amp; 9 Flagships</a>
+        <a href="../../../portfolio/" class="btn btn-ghost btn-sm" style="justify-content:center;">Full Portfolio (37) →</a>
       </div>
     </aside>
 
@@ -512,6 +512,13 @@
           <td class="adr-prod">Single <code class="inline-code">AudioModerationAgent</code> pass producing transcription + PII/tone flags atomically inside one OTel span.</td>
         </tr>
         
+
+        <tr>
+          <td class="mono" style="font-weight:700;min-width:210px;">ADR-004 · Deterministic <code class="inline-code">TestModel</code> CI vs. Live API Test Dependency</td>
+          <td class="adr-anti">Requiring live Gemini API keys in GitHub Actions, causing flaky builds and secret-leak risk.</td>
+          <td class="adr-prod">Running all <code class="inline-code">55/55</code> offline CI gates via Pydantic AI <code class="inline-code">TestModel</code> + <code class="inline-code">TestClient</code> while keeping <code class="inline-code">evals/</code> for live <code class="inline-code">LLMJudge</code> sweeps.</td>
+        </tr>
+        
             </tbody>
           </table>
         </div>
@@ -535,10 +542,26 @@
         <div class="gallery-grid">
           
         <figure class="gallery-figure">
-          <a href="../../../assets/telemetry/voxcoach-multimodal-coaching-simulator.png" target="_blank" rel="noopener">
-            <img src="../../../assets/telemetry/voxcoach-multimodal-coaching-simulator.png" alt="VoxCoach — Zero-Trust Multimodal Guardrail Architecture" loading="lazy" />
+          <a href="../../../assets/telemetry/charts/voxcoach-multimodal-coaching-simulator/eval_scorecard.png" target="_blank" rel="noopener">
+            <img src="../../../assets/telemetry/charts/voxcoach-multimodal-coaching-simulator/eval_scorecard.png" alt="Multimodal Evaluation Flag Accuracy &amp; Endpoint Latency Scorecard" loading="lazy" />
           </a>
-          <figcaption class="gallery-caption mono">VoxCoach — Zero-Trust Multimodal Guardrail Architecture (Full-Res ↗)</figcaption>
+          <figcaption class="gallery-caption mono">Multimodal Evaluation Flag Accuracy &amp; Endpoint Latency Scorecard (Full-Res ↗)</figcaption>
+        </figure>
+        
+
+        <figure class="gallery-figure">
+          <a href="../../../assets/telemetry/charts/voxcoach-multimodal-coaching-simulator/gradio_audio_pii.png" target="_blank" rel="noopener">
+            <img src="../../../assets/telemetry/charts/voxcoach-multimodal-coaching-simulator/gradio_audio_pii.png" alt="Gradio 5 Live Audio ASR Transcription &amp; SSN/DOB PII Guardrail" loading="lazy" />
+          </a>
+          <figcaption class="gallery-caption mono">Gradio 5 Live Audio ASR Transcription &amp; SSN/DOB PII Guardrail (Full-Res ↗)</figcaption>
+        </figure>
+        
+
+        <figure class="gallery-figure">
+          <a href="../../../assets/telemetry/charts/voxcoach-multimodal-coaching-simulator/phoenix_trace_tree.png" target="_blank" rel="noopener">
+            <img src="../../../assets/telemetry/charts/voxcoach-multimodal-coaching-simulator/phoenix_trace_tree.png" alt="Arize Phoenix 5-Turn Multimodal OpenTelemetry Trace Tree (:6006)" loading="lazy" />
+          </a>
+          <figcaption class="gallery-caption mono">Arize Phoenix 5-Turn Multimodal OpenTelemetry Trace Tree (:6006) (Full-Res ↗)</figcaption>
         </figure>
         
         </div>
@@ -699,16 +722,61 @@ multimodal-moderation</pre>
 
         <tr>
           <td class="fv-col-feature">
-            <div class="fv-feat-name">Arize Phoenix OpenTelemetry + 55-Test CI</div>
+            <div class="fv-feat-name">Image &amp; Video Visual Privacy Moderation</div>
             <div class="fv-source-list mono">
-              <a href="https://github.com/kenseiAmit/voxcoach-multimodal-coaching-simulator/blob/main/multimodal_moderation/tracing.py" target="_blank" rel="noopener" class="source-pill" title="Inspect multimodal_moderation/tracing.py on GitHub"><span>📄 tracing.py</span><span>↗</span></a><a href="https://github.com/kenseiAmit/voxcoach-multimodal-coaching-simulator/blob/main/.github/workflows/ci.yml" target="_blank" rel="noopener" class="source-pill" title="Inspect .github/workflows/ci.yml on GitHub"><span>📄 ci.yml</span><span>↗</span></a>
+              <a href="https://github.com/kenseiAmit/voxcoach-multimodal-coaching-simulator/blob/main/multimodal_moderation/agents/image_agent.py" target="_blank" rel="noopener" class="source-pill" title="Inspect multimodal_moderation/agents/image_agent.py on GitHub"><span>📄 image_agent.py</span><span>↗</span></a><a href="https://github.com/kenseiAmit/voxcoach-multimodal-coaching-simulator/blob/main/multimodal_moderation/agents/video_agent.py" target="_blank" rel="noopener" class="source-pill" title="Inspect multimodal_moderation/agents/video_agent.py on GitHub"><span>📄 video_agent.py</span><span>↗</span></a>
             </div>
           </td>
-          <td class="fv-col-risk">Silent regressions in multimodal moderation schemas or untraceable blocked sessions.</td>
+          <td class="fv-col-risk">Faces, ID badges, or disturbing/low-quality media leaking into training simulations.</td>
           <td class="fv-col-lever">
-            <span class="lever-pill mono lever-blue">Audit &amp; Velocity</span>
+            <span class="lever-pill mono lever-purple">Multimodal Trust</span>
           </td>
-          <td class="fv-col-impact"><strong><code class="inline-code">55/55</code> offline CI gates</strong> + full multi-turn OTel span trees on <code class="inline-code">:6006</code>.</td>
+          <td class="fv-col-impact"><strong><code class="inline-code">100%</code> image flag accuracy</strong> across product photos and uploaded clips.</td>
+        </tr>
+        
+
+        <tr>
+          <td class="fv-col-feature">
+            <div class="fv-feat-name">Stateful Gemini 2.5 Customer Persona Simulator</div>
+            <div class="fv-source-list mono">
+              <a href="https://github.com/kenseiAmit/voxcoach-multimodal-coaching-simulator/blob/main/multimodal_moderation/gradio_app.py" target="_blank" rel="noopener" class="source-pill" title="Inspect multimodal_moderation/gradio_app.py on GitHub"><span>📄 gradio_app.py</span><span>↗</span></a><a href="https://github.com/kenseiAmit/voxcoach-multimodal-coaching-simulator/blob/main/multimodal_moderation/agents/customer_agent.py" target="_blank" rel="noopener" class="source-pill" title="Inspect multimodal_moderation/agents/customer_agent.py on GitHub"><span>📄 customer_agent.py</span><span>↗</span></a>
+            </div>
+          </td>
+          <td class="fv-col-risk">Senior support supervisors pulled off live queues for repetitive onboarding roleplay.</td>
+          <td class="fv-col-lever">
+            <span class="lever-pill mono lever-cyan">Onboarding Velocity</span>
+          </td>
+          <td class="fv-col-impact">Delivers <strong>24/7 realistic escalation practice</strong> with real-time moderation rationale coaching.</td>
+        </tr>
+        
+
+        <tr>
+          <td class="fv-col-feature">
+            <div class="fv-feat-name">Arize Phoenix OpenTelemetry + OpenInference</div>
+            <div class="fv-source-list mono">
+              <a href="https://github.com/kenseiAmit/voxcoach-multimodal-coaching-simulator/blob/main/multimodal_moderation/tracing.py" target="_blank" rel="noopener" class="source-pill" title="Inspect multimodal_moderation/tracing.py on GitHub"><span>📄 tracing.py</span><span>↗</span></a>
+            </div>
+          </td>
+          <td class="fv-col-risk">Untraceable blocked turns or disconnected moderation vs. LLM customer latency spans.</td>
+          <td class="fv-col-lever">
+            <span class="lever-pill mono lever-blue">Auditability</span>
+          </td>
+          <td class="fv-col-impact">Unified <code class="inline-code">conversation -&gt; chat_turn</code> trace trees on <code class="inline-code">:6006</code> for instant QA/Legal replay.</td>
+        </tr>
+        
+
+        <tr>
+          <td class="fv-col-feature">
+            <div class="fv-feat-name">55-Test Offline <code class="inline-code">TestModel</code> CI + <code class="inline-code">LLMJudge</code> Evals</div>
+            <div class="fv-source-list mono">
+              <a href="https://github.com/kenseiAmit/voxcoach-multimodal-coaching-simulator/blob/main/evals/common_evaluators.py" target="_blank" rel="noopener" class="source-pill" title="Inspect evals/common_evaluators.py on GitHub"><span>📄 common_evaluators.py</span><span>↗</span></a><a href="https://github.com/kenseiAmit/voxcoach-multimodal-coaching-simulator/blob/main/.github/workflows/ci.yml" target="_blank" rel="noopener" class="source-pill" title="Inspect .github/workflows/ci.yml on GitHub"><span>📄 ci.yml</span><span>↗</span></a>
+            </div>
+          </td>
+          <td class="fv-col-risk">Silent regressions in moderation schemas or brittle live API CI dependencies.</td>
+          <td class="fv-col-lever">
+            <span class="lever-pill mono lever-blue">Release Velocity</span>
+          </td>
+          <td class="fv-col-impact"><strong><code class="inline-code">55/55</code> offline CI gates</strong> + multi-modality <code class="inline-code">pydantic-evals</code> <code class="inline-code">LLMJudge</code> suites.</td>
         </tr>
         
             </tbody>
@@ -870,6 +938,15 @@ multimodal-moderation</pre>
             <span class="stakeholder-metric mono">Decoupled Microservice + OTel</span>
           </div>
           <p class="stakeholder-pitch">Clean <code class="inline-code">:8000</code> OpenAPI service and Phoenix OTLP traces drop into any support stack without rewriting UI code.</p>
+        </article>
+        
+
+        <article class="stakeholder-card">
+          <div class="stakeholder-top">
+            <span class="stakeholder-role mono">QA &amp; Compliance Lead</span>
+            <span class="stakeholder-metric mono">55/55 Offline CI + Phoenix</span>
+          </div>
+          <p class="stakeholder-pitch">Audits every flagged voice/image turn via linked OpenInference spans and deterministic <code class="inline-code">TestModel</code> CI regression suites.</p>
         </article>
         
         </div>

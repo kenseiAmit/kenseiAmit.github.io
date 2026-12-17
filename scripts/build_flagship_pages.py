@@ -389,7 +389,7 @@ FLAGSHIP_SPECS: dict[str, dict] = {
         "ciGates": "GitHub Actions (`ci.yml`) runs `31/31` unit & compliance tests across `test_foundation.py`, `test_risk_analyst.py`, and `test_compliance_officer.py`."
     },
     "bedrock-rag-threat-modeling-guardrails": {
-        "kicker": "FLAGSHIP #5 · CLOUD AI SECURITY, IAM & INCIDENT RESPONSE",
+        "kicker": "DEEP-DIVE CASE STUDY · CLOUD AI SECURITY, IAM & INCIDENT RESPONSE",
         "tagline": "Enterprise Security Hardening for Amazon Bedrock Knowledge Base & Claude Sonnet 4.5: STRIDE-ML, ML-BOM, Explicit-Deny IAM, AgentCore Lockdown & 36/36 Red-Team Interception",
         "hfSandboxTab": False,
         "kpis": [
@@ -562,7 +562,7 @@ FLAGSHIP_SPECS: dict[str, dict] = {
         "ciGates": "GitHub Actions (`ci.yml`) executes all `34/34` `pytest` assertions across `test_audit.py`, `test_fairness_metrics.py`, `test_kri.py`, and `test_shap_analysis.py`."
     },
     "claude-extraction-eval-observability": {
-        "kicker": "FLAGSHIP #7 · CLAUDE EVALUATION, CALIBRATION & HARNESS ENGINEERING",
+        "kicker": "DEEP-DIVE CASE STUDY · CLAUDE EVALUATION, CALIBRATION & HARNESS ENGINEERING",
         "tagline": "Three-Package Anthropic Claude Evaluation & Observability Monorepo: Sliced Brier Confidence Calibration, Cross-Field Math Gates, Timeout Envelopes & 56.8% Context Compression",
         "hfSandboxTab": False,
         "kpis": [
@@ -658,9 +658,9 @@ FLAGSHIP_SPECS: dict[str, dict] = {
         "tagline": "Zero-Trust 4-Modality Customer Service Coaching & Pre-Inference Moderation Suite (`Text`, `Image`, `Audio ASR+PII`, `Video`) Built on Pydantic AI, Gemini 2.5, FastAPI & Arize Phoenix OTel",
         "hfSandboxTab": False,
         "kpis": [
-            {"val": "4 Modalities", "lbl": "Unified Moderation Coverage", "sub": "Text · Image · Audio ASR · Video"},
-            {"val": "100% Flag", "lbl": "Txt / Img / Audio Accuracy", "sub": "evals/ Multi-Evaluator Suite"},
-            {"val": "55 / 55", "lbl": "Deterministic CI Pytest", "sub": "TestModel + FastAPI + MIME Gates"},
+            {"val": "4 Modalities", "lbl": "4-Modality Coverage", "sub": "Text · Image · Audio ASR · Video"},
+            {"val": "100% Flag", "lbl": "Txt/Img/Aud Flag Rate", "sub": "evals/ Multi-Evaluator Suite"},
+            {"val": "55 / 55", "lbl": "Offline CI Pytest", "sub": "TestModel + FastAPI + MIME Gates"},
             {"val": "Phoenix OTel", "lbl": "Session Trace Hierarchy", "sub": "conversation -> chat_turn -> Spans"}
         ],
         "readiness": [
@@ -693,7 +693,8 @@ FLAGSHIP_SPECS: dict[str, dict] = {
         "adrs": [
             {"decision": "ADR-001 · Decoupled FastAPI Guardrail Service vs. Monolithic UI", "naive": "Embedding moderation calls directly inside Gradio event callbacks—impossible for other channels to reuse.", "prod": "Independent `HTTPBearer` FastAPI microservice (`:8000`) serving Gradio, Slack, or Zendesk identically."},
             {"decision": "ADR-002 · Magic-Byte `filetype` Inspection vs. Filename Extensions", "naive": "Trusting `.mp3`/`.jpg` filenames from untrusted clients.", "prod": "Inspecting binary headers via `filetype` + `5 MB` cap prior to decoding or LLM upload."},
-            {"decision": "ADR-003 · Inline Audio ASR Inside Multimodal Schema vs. Separate STT Hop", "naive": "Chaining an external Whisper/STT service before moderation, adding latency and un-correlated traces.", "prod": "Single `AudioModerationAgent` pass producing transcription + PII/tone flags atomically inside one OTel span."}
+            {"decision": "ADR-003 · Inline Audio ASR Inside Multimodal Schema vs. Separate STT Hop", "naive": "Chaining an external Whisper/STT service before moderation, adding latency and un-correlated traces.", "prod": "Single `AudioModerationAgent` pass producing transcription + PII/tone flags atomically inside one OTel span."},
+            {"decision": "ADR-004 · Deterministic `TestModel` CI vs. Live API Test Dependency", "naive": "Requiring live Gemini API keys in GitHub Actions, causing flaky builds and secret-leak risk.", "prod": "Running all `55/55` offline CI gates via Pydantic AI `TestModel` + `TestClient` while keeping `evals/` for live `LLMJudge` sweeps."}
         ],
         "ciGates": "GitHub Actions (`ci.yml`) executes all `55/55` offline `pytest` gates across `tests/` using `TestModel`, `TestClient`, and real binary media fixtures."
     },
@@ -704,7 +705,7 @@ FLAGSHIP_SPECS: dict[str, dict] = {
         "kpis": [
             {"val": "-98.46%", "lbl": "FLOPs Reduction", "sub": "1.8192 -> 0.0281 GFLOPs"},
             {"val": "2.77 MB", "lbl": "FP16 ONNX Artifact", "sub": "15.25 MB Peak GPU VRAM"},
-            {"val": "0.828 ms", "lbl": "Single-Image SLA (BS=1)", "sub": "27,295.79 sps Peak (BS=64)"},
+            {"val": "0.828 ms", "lbl": "BS=1 Triage Latency", "sub": "27,295.79 sps Peak (BS=64)"},
             {"val": "98.97%", "lbl": "Clinical Sensitivity", "sub": "386 TP / 4 FN · 5/5 SLAs Met"}
         ],
         "readiness": [
@@ -737,7 +738,8 @@ FLAGSHIP_SPECS: dict[str, dict] = {
         "adrs": [
             {"decision": "ADR-001 · Native `64x64` Input vs. `224x224` ResNet Resizing", "naive": "Upsampling `64x64` PneumoniaMNIST images to `224x224` inside `forward()`, wasting `99.69%` of FLOPs on interpolated pixels.", "prod": "Operating natively at `64x64` cuts FLOPs `91.84%` upfront with higher throughput and minimal accuracy delta."},
             {"decision": "ADR-002 · Export-Guarded `channels_last` Hook", "naive": "Leaving `to(memory_format=torch.channels_last)` unconditional, breaking static ONNX tracing.", "prod": "Checking `torch.onnx.is_in_onnx_export()` preserves `1.5%` Memory Ops overhead on GPU while keeping ONNX `NCHW` clean."},
-            {"decision": "ADR-003 · FP16 ONNX Runtime vs. Eager PyTorch `BS=1`", "naive": "Serving Champion PyTorch eagerly (`4.34 ms` Python dispatch overhead, missing the `<3.0 ms` SLA).", "prod": "FP16 ONNX Runtime cuts `BS=1` latency `5.2×` (`4.34 ms -> 0.828 ms`) and peaks at `27,295.79 sps` (`BS=64`)."}
+            {"decision": "ADR-003 · FP16 ONNX Runtime vs. Eager PyTorch `BS=1`", "naive": "Serving Champion PyTorch eagerly (`4.34 ms` Python dispatch overhead, missing the `<3.0 ms` SLA).", "prod": "FP16 ONNX Runtime cuts `BS=1` latency `5.2×` (`4.34 ms -> 0.828 ms`) and peaks at `27,295.79 sps` (`BS=64`)."},
+            {"decision": "ADR-004 · Dual CUDA ONNX + OpenVINO CPU Portability", "naive": "Hard-coding CUDA-only serving, blocking local hospital workstations without discrete GPUs.", "prod": "Pairs `2.77 MB` FP16 ONNX (`CUDAExecutionProvider`) with tuned OpenVINO CPU INT8 config (`96 MB` pool)."}
         ],
         "ciGates": "GitHub Actions (`ci.yml`) runs all `5/5` offline `pytest` gates including live `onnxruntime` FP16 model verification."
     },
@@ -747,9 +749,9 @@ FLAGSHIP_SPECS: dict[str, dict] = {
         "hfSandboxTab": False,
         "kpis": [
             {"val": "94.11 tok/s", "lbl": "4-GPU DeepSpeed TP", "sub": "0.2633 s Mean · 95.34 tok/s PP"},
-            {"val": "-56.4% VRAM", "lbl": "4-bit NF4 Isolated Peak", "sub": "1,041.3 MB Peak (965.1 MB Wts)"},
+            {"val": "-56.4% VRAM", "lbl": "4-bit NF4 Peak VRAM", "sub": "1,041.3 MB Peak (965.1 MB Wts)"},
             {"val": "-32.2% P99", "lbl": "GQA KV-Cache Tail Cut", "sub": "0.5941 s Mean · 0 ROUGE Loss"},
-            {"val": "0.2187 R1", "lbl": "Lossless 3B+1B Speculative", "sub": "24.56 tok/s @ K=3 (+4.0%)"}
+            {"val": "0.2187 R1", "lbl": "3B+1B Speculative", "sub": "24.56 tok/s @ K=3 (+4.0%)"}
         ],
         "readiness": [
             {"pillar": "Stage-Isolated VRAM Hygiene", "status": "1,041.3 MB NF4", "detail": "Enforces `del; gc.collect(); empty_cache(); reset_peak_memory_stats()` between all 9 stages so Peak VRAM reflects true single-stage footprint."},
@@ -774,13 +776,15 @@ FLAGSHIP_SPECS: dict[str, dict] = {
             {"cat": "Compression & Pruning", "title": "Weight-Tied `lm_head` Guard & PTQ Configs", "desc": "Prunes 112 transformer linear layers while preserving `embed_tokens`/`lm_head` shared storage (~500 MB saved) and configuring INT8/NF4 PTQ.", "files": ["src/pulsewire/compression.py", "src/pulsewire/dataset.py"]},
             {"cat": "Distributed Serving", "title": "DeepSpeed 4-GPU Tensor & Pipeline Parallelism", "desc": "Builds contiguous layer device maps, validates `tp_size=4` DeepSpeed configs, and models micro-batched PP schedules (`B=16, mbs=4`).", "files": ["src/pulsewire/parallelism.py", "docs/technical_report.md"]},
             {"cat": "Speculative Decoding", "title": "Lossless `3B Target + 1B Draft` K-Sweep Engine", "desc": "Evaluates `K={3,5,8}` speculative decoding lookahead budgets preserving exact `0.2187` target ROUGE-1.", "files": ["src/pulsewire/speculative.py", "benchmarks/k_sweep.json"]},
-            {"cat": "Telemetry & CLI", "title": "Stage-Isolated Benchmark Loader & CLI", "desc": "Parses `benchmark_summary.csv` and exposes `report`, `device-map`, and `simulate-parallel` CLI commands.", "files": ["src/pulsewire/telemetry.py", "src/pulsewire/cli.py", "benchmarks/benchmark_summary.csv"]},
+            {"cat": "Stage-Isolated Telemetry", "title": "CSV/JSON Benchmark Loader & Peak VRAM Audit", "desc": "Parses `benchmark_summary.csv` and enforces explicit `gc.collect()` + `reset_peak_memory_stats()` memory isolation across all 9 stages.", "files": ["src/pulsewire/telemetry.py", "benchmarks/benchmark_summary.csv"]},
+            {"cat": "Diagnostic CLI", "title": "`pulsewire` Report, Device-Map & Simulation CLI", "desc": "Exposes `report`, `device-map`, and `simulate-parallel` CLI subcommands for automated SLA & sharding inspection.", "files": ["src/pulsewire/cli.py", "pyproject.toml"]},
             {"cat": "Continuous Verification", "title": "CPU-Offline Pytest Gates for Tensor/Weight Invariants", "desc": "Verifies weight-tying pointers, non-overlapping PP partitions, DeepSpeed TP specs, and CSV/JSON telemetry integrity.", "files": ["tests/test_compression_and_parallelism.py", "tests/test_telemetry_and_cli.py", ".github/workflows/ci.yml"]}
         ],
         "adrs": [
             {"decision": "ADR-001 · Excluding Weight-Tied `lm_head` From Pruning", "naive": "Pruning `lm_head` alongside decoder linear layers, detaching shared weights and duplicating `~500 MB` VRAM.", "prod": "Explicitly skipping `lm_head` preserves the shared `[128256, 2048]` tensor pointer."},
             {"decision": "ADR-002 · TensorRT-LLM / AWQ vs. `bitsandbytes` INT8 at `BS=1`", "naive": "Shipping `LLM.int8()` for single-stream latency SLAs on T4 (`1.9147 s` dequant overhead).", "prod": "Recommends FP16 / INT8-AWQ on TensorRT-LLM + Triton in-flight batching for Tier-1 (`<0.6s`) and `3B+1B` speculative for Tier-2."},
-            {"decision": "ADR-003 · Micro-Batched Pipeline Parallelism vs. `B=1` Sequential", "naive": "Evaluating 4-GPU PP only at `B=1` (`39.23 tok/s`), misjudging multi-stage overhead.", "prod": "Micro-batching (`B=16, mbs=4`) hides bubble stalls and scales throughput to `95.34 tok/s`."}
+            {"decision": "ADR-003 · Micro-Batched Pipeline Parallelism vs. `B=1` Sequential", "naive": "Evaluating 4-GPU PP only at `B=1` (`39.23 tok/s`), misjudging multi-stage overhead.", "prod": "Micro-batching (`B=16, mbs=4`) hides bubble stalls and scales throughput to `95.34 tok/s`."},
+            {"decision": "ADR-004 · Stage-Isolated Peak VRAM vs. Cumulative Allocator Stats", "naive": "Measuring VRAM without freeing prior stages, polluting downstream Peak VRAM figures.", "prod": "Explicit `del; gc.collect(); empty_cache(); reset_peak_memory_stats()` isolates true single-stage footprint (`1,041.3 MB` NF4)."}
         ],
         "ciGates": "GitHub Actions (`ci.yml`) executes all `7/7` offline CPU `pytest` gates across weight-tying, device-map, dataset, and CLI suites."
     },
@@ -789,9 +793,9 @@ FLAGSHIP_SPECS: dict[str, dict] = {
         "tagline": "Reinforcement Learning with Verifiable Rewards (GRPO) Post-Training Engine on Qwen2.5-3B Using Unsloth 4-bit QLoRA (`r=64`), `vLLM` Rollouts & 5 Deterministic Reward Functions (68.6% -> 92.3% Accuracy)",
         "hfSandboxTab": False,
         "kpis": [
-            {"val": "68.6 -> 92.3%", "lbl": "Implied Reasoning Acc", "sub": "+23.7 pp Over 125 GRPO Steps"},
+            {"val": "68.6 -> 92.3%", "lbl": "Reasoning Accuracy", "sub": "+23.7 pp Over 125 GRPO Steps"},
             {"val": "0.985", "lbl": "Stepwise Count Reward", "sub": "-0.155 -> +1.106 Spelling"},
-            {"val": "1.000", "lbl": "XML Format Compliance", "sub": "<reasoning> / <answer> Schema"},
+            {"val": "1.000", "lbl": "XML Schema Compliance", "sub": "<reasoning> / <answer> Schema"},
             {"val": "KL = 0.203", "lbl": "Bounded Policy Drift", "sub": "4-bit QLoRA r=64 + vLLM"}
         ],
         "readiness": [
@@ -799,6 +803,7 @@ FLAGSHIP_SPECS: dict[str, dict] = {
             {"pillar": "Sub-Word Tokenization Fix", "status": "92.3% ACCURACY", "detail": "Breaks BPE blindness on character counting (`68.6% -> 92.3%`) by rewarding explicit letter-by-letter reasoning steps (`0.985`)."},
             {"pillar": "Memory-Efficient Post-Training", "status": "QLORA r=64", "detail": "`trainer.py` + `adapter_config.json` configure 4-bit NF4 QLoRA (`r=64, alpha=64`) co-located with `vLLM` PagedAttention rollouts on a single GPU."},
             {"pillar": "Controlled Policy Divergence", "status": "KL = 0.203", "detail": "25-step windowed telemetry in `benchmarks/training_metrics_125steps.csv` confirms smooth reward convergence (`2.718 -> 5.344`) without reward hacking."},
+            {"pillar": "Strict XML Schema Enforcement", "status": "1.000 FORMAT", "detail": "Validates `<reasoning>...</reasoning><answer>...</answer>` structure on every rollout so downstream parsers never fail."},
             {"pillar": "Offline Reward & CLI CI", "status": "VERIFIED CI", "detail": "GitHub Actions validates all 5 reward functions, synthetic dataset formatting, convergence telemetry, and `vericount` CLI offline."}
         ],
         "happyPath": [
@@ -815,12 +820,15 @@ FLAGSHIP_SPECS: dict[str, dict] = {
             {"cat": "Verifiable Rewards", "title": "Five Deterministic Regex & Multiset Reward Functions", "desc": "Scores exact XML schema, final integer match, stepwise character enumeration, spelling consistency, and length discipline.", "files": ["src/vericount/rewards.py", "tests/test_rewards.py"]},
             {"cat": "GRPO + vLLM Trainer", "title": "Unsloth 4-bit QLoRA (`r=64`) GRPO Pipeline", "desc": "Wires `TRL GRPOTrainer` with `vLLM` fast rollout generation and tracked LoRA adapter hyperparameters.", "files": ["src/vericount/trainer.py", "configs/grpo_lora_adapter/adapter_config.json", "configs/grpo_lora_adapter/trainer_card.md"]},
             {"cat": "Prompt & Data Engine", "title": "XML Reasoning Prompt & Verifiable Dataset Builder", "desc": "Constructs balanced character-counting tasks with ground-truth letter multisets for deterministic reward scoring.", "files": ["src/vericount/dataset.py", "tests/test_dataset.py"]},
-            {"cat": "Convergence Telemetry", "title": "125-Step Windowed Audit & CLI", "desc": "Aggregates reward, KL divergence, and implied accuracy across training windows via `vericount audit-telemetry`.", "files": ["src/vericount/telemetry.py", "src/vericount/cli.py", "benchmarks/training_metrics_125steps.csv"]},
+            {"cat": "Convergence Telemetry", "title": "125-Step Windowed Audit Loader", "desc": "Aggregates reward trajectories, KL divergence, and implied accuracy across 25-step GRPO training windows.", "files": ["src/vericount/telemetry.py", "benchmarks/training_metrics_125steps.csv"]},
+            {"cat": "Diagnostic CLI", "title": "`vericount` Convergence Audit CLI", "desc": "Exposes `vericount audit-telemetry` to inspect reward progression and adapter configuration reproducibly.", "files": ["src/vericount/cli.py", "pyproject.toml"]},
             {"cat": "Continuous Verification", "title": "CPU-Offline Pytest Suite for Rewards & CLI", "desc": "Verifies edge-case reward scoring, XML parsing, dataset structure, and telemetry aggregation in GitHub Actions.", "files": ["tests/test_telemetry_and_cli.py", ".github/workflows/ci.yml"]}
         ],
         "adrs": [
             {"decision": "ADR-001 · GRPO Verifiable Rewards vs. PPO Critic + Neural Reward Model", "naive": "Training a separate 3B reward model + PPO value critic, doubling VRAM and introducing reward-hacking drift.", "prod": "Group Relative Policy Optimization (GRPO) scores rollouts with 5 deterministic Python verifiers—cutting VRAM and guaranteeing zero reward-model noise."},
-            {"decision": "ADR-002 · Stepwise Spelling + Count Shaper vs. Outcome-Only Reward", "naive": "Rewarding only the final number, letting BPE tokenization errors persist in `<reasoning>`.", "prod": "Combining `counting` (`0.985`) + `spelling` (`1.106`) rewards teaches explicit character-by-character verification."}
+            {"decision": "ADR-002 · Stepwise Spelling + Count Shaper vs. Outcome-Only Reward", "naive": "Rewarding only the final number, letting BPE tokenization errors persist in `<reasoning>`.", "prod": "Combining `counting` (`0.985`) + `spelling` (`1.106`) rewards teaches explicit character-by-character verification."},
+            {"decision": "ADR-003 · Co-Located 4-bit QLoRA (`r=64`) + `vLLM` PagedAttention", "naive": "Hosting FP16 policy weights and separate rollout workers across multi-GPU nodes.", "prod": "4-bit QLoRA (`r=64, alpha=64`) + `vLLM` fits rollouts and policy optimization cleanly on a single GPU."},
+            {"decision": "ADR-004 · Explicit KL Regularization & XML Tag Boundary Checks", "naive": "Allowing unbounded policy updates or free-form prose around final numeric answers.", "prod": "Maintains bounded `KL = 0.203` while enforcing `1.000` `<reasoning>/<answer>` XML schema compliance."}
         ],
         "ciGates": "GitHub Actions (`ci.yml`) runs offline `pytest` across all 5 verifiable reward functions, dataset builders, telemetry audits, and CLI subcommands."
     }
@@ -844,6 +852,21 @@ def load_font(paths: list[str], size: int):
         except Exception:
             pass
     return ImageFont.load_default()
+
+
+def _draw_og_footer(draw: ImageDraw.ImageDraw, url_text: str, url_color: str, W: int = 1200) -> None:
+    f_url_lg = load_font(["/System/Library/Fonts/SFNSMono.ttf", "/System/Library/Fonts/Menlo.ttc"], 15)
+    f_url_sm = load_font(["/System/Library/Fonts/SFNSMono.ttf", "/System/Library/Fonts/Menlo.ttc"], 13)
+    f_url_xs = load_font(["/System/Library/Fonts/SFNSMono.ttf", "/System/Library/Fonts/Menlo.ttc"], 12)
+    author = "Amit Kumar · @kenseiAmit"
+    author_w = draw.textlength(author, font=f_url_lg)
+    author_x = W - 72 - author_w
+    max_url_w = author_x - 36 - 72
+    f_url = f_url_lg
+    if draw.textlength(url_text, font=f_url) > max_url_w:
+        f_url = f_url_sm if draw.textlength(url_text, font=f_url_sm) <= max_url_w else f_url_xs
+    draw.text((72, 532), url_text, fill=url_color, font=f_url)
+    draw.text((author_x, 532), author, fill="#94A3B8", font=f_url_lg)
 
 
 def generate_project_og_card(sys_obj: dict, spec: dict) -> str:
@@ -899,8 +922,7 @@ def generate_project_og_card(sys_obj: dict, spec: dict) -> str:
         kx += 268
 
     draw.line([(72, 504), (W - 72, 504)], fill="#1E293B", width=2)
-    draw.text((72, 532), f"kenseiamit.github.io/projects/{slug}/", fill="#38BDF8", font=f_mono_sm)
-    draw.text((760, 532), "Amit Kumar · @kenseiAmit", fill="#94A3B8", font=f_mono_sm)
+    _draw_og_footer(draw, f"kenseiamit.github.io/projects/{slug}/", "#38BDF8", W)
 
     out_path = OG_DIR / f"{slug}.png"
     img.save(out_path, "PNG", optimize=True)
@@ -960,8 +982,7 @@ def generate_business_og_card(sys_obj: dict, biz: dict) -> str:
         kx += 268
 
     draw.line([(72, 504), (W - 72, 504)], fill="#1E3A3A", width=2)
-    draw.text((72, 532), f"kenseiamit.github.io/projects/{slug}/business/", fill="#34D399", font=f_mono_sm)
-    draw.text((760, 532), "Amit Kumar · @kenseiAmit", fill="#94A3B8", font=f_mono_sm)
+    _draw_og_footer(draw, f"kenseiamit.github.io/projects/{slug}/business/", "#34D399", W)
 
     out_path = OG_DIR / f"{slug}-business.png"
     img.save(out_path, "PNG", optimize=True)
@@ -1392,8 +1413,8 @@ def build_flagship_html(
 
       <div class="cs-toc-links">
         <a href="{esc(repo_url)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" style="justify-content:center;">View Repository ↗</a>
-        <a href="{root_prefix}/#flagships" class="btn btn-ghost btn-sm" style="justify-content:center;">← Home &amp; 7 Flagships</a>
-        <a href="{root_prefix}/portfolio/" class="btn btn-ghost btn-sm" style="justify-content:center;">Full Portfolio (32) →</a>
+        <a href="{root_prefix}/#flagships" class="btn btn-ghost btn-sm" style="justify-content:center;">← Home &amp; {len(all_flagships)} Flagships</a>
+        <a href="{root_prefix}/portfolio/" class="btn btn-ghost btn-sm" style="justify-content:center;">Full Portfolio (37) →</a>
       </div>
     </aside>
 
@@ -1684,14 +1705,17 @@ def main() -> None:
     for tr in data["traces"]:
         traces_by_slug.setdefault(tr["systemSlug"], tr)
 
-    for idx, sys_obj in enumerate(flagships):
+    archival = [s for s in data["systems"] if not s["flagship"] and s["slug"] in FLAGSHIP_SPECS]
+    targets = [(idx, s, True) for idx, s in enumerate(flagships)] + [(len(flagships) - 1, s, False) for s in archival]
+
+    for idx, sys_obj, is_active_flagship in targets:
         slug = sys_obj["slug"]
         assert slug in FLAGSHIP_SPECS, f"Missing flagship spec for {slug}"
         assert slug in BUSINESS_SPECS, f"Missing business spec for {slug}"
         spec = FLAGSHIP_SPECS[slug]
         biz = BUSINESS_SPECS[slug]
-        prev_sys = flagships[(idx - 1) % len(flagships)]
-        next_sys = flagships[(idx + 1) % len(flagships)]
+        prev_sys = flagships[(idx - 1) % len(flagships)] if is_active_flagship else flagships[-1]
+        next_sys = flagships[(idx + 1) % len(flagships)] if is_active_flagship else flagships[0]
 
         generate_project_og_card(sys_obj, spec)
         generate_business_og_card(sys_obj, biz)

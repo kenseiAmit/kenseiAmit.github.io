@@ -125,7 +125,7 @@
         
         <div class="cs-kpi-card">
           <div class="cs-kpi-val mono">68.6 -&gt; 92.3%</div>
-          <div class="cs-kpi-lbl">Implied Reasoning Acc</div>
+          <div class="cs-kpi-lbl">Reasoning Accuracy</div>
           <div class="cs-kpi-sub mono">+23.7 pp Over 125 GRPO Steps</div>
         </div>
         
@@ -139,7 +139,7 @@
 
         <div class="cs-kpi-card">
           <div class="cs-kpi-val mono">1.000</div>
-          <div class="cs-kpi-lbl">XML Format Compliance</div>
+          <div class="cs-kpi-lbl">XML Schema Compliance</div>
           <div class="cs-kpi-sub mono">&lt;reasoning&gt; / &lt;answer&gt; Schema</div>
         </div>
         
@@ -156,7 +156,7 @@
         
         <div class="cs-kpi-card biz-kpi-card">
           <div class="cs-kpi-val mono">68.6 -&gt; 92.3%</div>
-          <div class="cs-kpi-lbl">Verifiable Task Accuracy</div>
+          <div class="cs-kpi-lbl">Verifiable Accuracy</div>
           <div class="cs-kpi-sub mono">+23.7 pp in 125 GRPO Steps</div>
         </div>
         
@@ -170,14 +170,14 @@
 
         <div class="cs-kpi-card biz-kpi-card">
           <div class="cs-kpi-val mono">0.203 KL</div>
-          <div class="cs-kpi-lbl">Bounded Policy Stability</div>
+          <div class="cs-kpi-lbl">Bounded KL Stability</div>
           <div class="cs-kpi-sub mono">Zero Mode Collapse Verified</div>
         </div>
         
 
         <div class="cs-kpi-card biz-kpi-card">
           <div class="cs-kpi-val mono">4-bit 3B</div>
-          <div class="cs-kpi-lbl">Single-GPU Serving Size</div>
+          <div class="cs-kpi-lbl">Single-GPU Footprint</div>
           <div class="cs-kpi-sub mono">Unsloth QLoRA r=64 + vLLM</div>
         </div>
         
@@ -218,8 +218,8 @@
 
       <div class="cs-toc-links">
         <a href="https://github.com/kenseiAmit/vericount-grpo-verifiable-reasoning-rl" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" style="justify-content:center;">View Repository ↗</a>
-        <a href="../../#flagships" class="btn btn-ghost btn-sm" style="justify-content:center;">← Home &amp; 7 Flagships</a>
-        <a href="../../portfolio/" class="btn btn-ghost btn-sm" style="justify-content:center;">Full Portfolio (32) →</a>
+        <a href="../../#flagships" class="btn btn-ghost btn-sm" style="justify-content:center;">← Home &amp; 9 Flagships</a>
+        <a href="../../portfolio/" class="btn btn-ghost btn-sm" style="justify-content:center;">Full Portfolio (37) →</a>
       </div>
     </aside>
 
@@ -266,6 +266,15 @@
             <span class="readiness-status mono">✓ KL = 0.203</span>
           </div>
           <p class="readiness-detail">25-step windowed telemetry in <code class="inline-code">benchmarks/training_metrics_125steps.csv</code> confirms smooth reward convergence (<code class="inline-code">2.718 -&gt; 5.344</code>) without reward hacking.</p>
+        </div>
+        
+
+        <div class="readiness-card">
+          <div class="readiness-top">
+            <span class="readiness-pillar mono">Strict XML Schema Enforcement</span>
+            <span class="readiness-status mono">✓ 1.000 FORMAT</span>
+          </div>
+          <p class="readiness-detail">Validates <code class="inline-code">&lt;reasoning&gt;...&lt;/reasoning&gt;&lt;answer&gt;...&lt;/answer&gt;</code> structure on every rollout so downstream parsers never fail.</p>
         </div>
         
 
@@ -372,10 +381,20 @@
 
         <article class="feature-card">
           <span class="feature-cat mono">Convergence Telemetry</span>
-          <h3>125-Step Windowed Audit &amp; CLI</h3>
-          <p>Aggregates reward, KL divergence, and implied accuracy across training windows via <code class="inline-code">vericount audit-telemetry</code>.</p>
+          <h3>125-Step Windowed Audit Loader</h3>
+          <p>Aggregates reward trajectories, KL divergence, and implied accuracy across 25-step GRPO training windows.</p>
           <div class="source-links mono">
-            <a href="https://github.com/kenseiAmit/vericount-grpo-verifiable-reasoning-rl/blob/main/src/vericount/telemetry.py" target="_blank" rel="noopener" class="source-pill" title="View src/vericount/telemetry.py on GitHub"><span>📄 src/vericount/telemetry.py</span><span>↗</span></a><a href="https://github.com/kenseiAmit/vericount-grpo-verifiable-reasoning-rl/blob/main/src/vericount/cli.py" target="_blank" rel="noopener" class="source-pill" title="View src/vericount/cli.py on GitHub"><span>📄 src/vericount/cli.py</span><span>↗</span></a><a href="https://github.com/kenseiAmit/vericount-grpo-verifiable-reasoning-rl/blob/main/benchmarks/training_metrics_125steps.csv" target="_blank" rel="noopener" class="source-pill" title="View benchmarks/training_metrics_125steps.csv on GitHub"><span>📄 benchmarks/training_metrics_125steps.csv</span><span>↗</span></a>
+            <a href="https://github.com/kenseiAmit/vericount-grpo-verifiable-reasoning-rl/blob/main/src/vericount/telemetry.py" target="_blank" rel="noopener" class="source-pill" title="View src/vericount/telemetry.py on GitHub"><span>📄 src/vericount/telemetry.py</span><span>↗</span></a><a href="https://github.com/kenseiAmit/vericount-grpo-verifiable-reasoning-rl/blob/main/benchmarks/training_metrics_125steps.csv" target="_blank" rel="noopener" class="source-pill" title="View benchmarks/training_metrics_125steps.csv on GitHub"><span>📄 benchmarks/training_metrics_125steps.csv</span><span>↗</span></a>
+          </div>
+        </article>
+        
+
+        <article class="feature-card">
+          <span class="feature-cat mono">Diagnostic CLI</span>
+          <h3><code class="inline-code">vericount</code> Convergence Audit CLI</h3>
+          <p>Exposes <code class="inline-code">vericount audit-telemetry</code> to inspect reward progression and adapter configuration reproducibly.</p>
+          <div class="source-links mono">
+            <a href="https://github.com/kenseiAmit/vericount-grpo-verifiable-reasoning-rl/blob/main/src/vericount/cli.py" target="_blank" rel="noopener" class="source-pill" title="View src/vericount/cli.py on GitHub"><span>📄 src/vericount/cli.py</span><span>↗</span></a><a href="https://github.com/kenseiAmit/vericount-grpo-verifiable-reasoning-rl/blob/main/pyproject.toml" target="_blank" rel="noopener" class="source-pill" title="View pyproject.toml on GitHub"><span>📄 pyproject.toml</span><span>↗</span></a>
           </div>
         </article>
         
@@ -423,6 +442,20 @@
           <td class="adr-prod">Combining <code class="inline-code">counting</code> (<code class="inline-code">0.985</code>) + <code class="inline-code">spelling</code> (<code class="inline-code">1.106</code>) rewards teaches explicit character-by-character verification.</td>
         </tr>
         
+
+        <tr>
+          <td class="mono" style="font-weight:700;min-width:210px;">ADR-003 · Co-Located 4-bit QLoRA (<code class="inline-code">r=64</code>) + <code class="inline-code">vLLM</code> PagedAttention</td>
+          <td class="adr-anti">Hosting FP16 policy weights and separate rollout workers across multi-GPU nodes.</td>
+          <td class="adr-prod">4-bit QLoRA (<code class="inline-code">r=64, alpha=64</code>) + <code class="inline-code">vLLM</code> fits rollouts and policy optimization cleanly on a single GPU.</td>
+        </tr>
+        
+
+        <tr>
+          <td class="mono" style="font-weight:700;min-width:210px;">ADR-004 · Explicit KL Regularization &amp; XML Tag Boundary Checks</td>
+          <td class="adr-anti">Allowing unbounded policy updates or free-form prose around final numeric answers.</td>
+          <td class="adr-prod">Maintains bounded <code class="inline-code">KL = 0.203</code> while enforcing <code class="inline-code">1.000</code> <code class="inline-code">&lt;reasoning&gt;/&lt;answer&gt;</code> XML schema compliance.</td>
+        </tr>
+        
             </tbody>
           </table>
         </div>
@@ -446,10 +479,18 @@
         <div class="gallery-grid">
           
         <figure class="gallery-figure">
-          <a href="../../assets/telemetry/vericount-grpo-verifiable-reasoning-rl.png" target="_blank" rel="noopener">
-            <img src="../../assets/telemetry/vericount-grpo-verifiable-reasoning-rl.png" alt="VeriCount — GRPO Verifiable-Reward Post-Training Blueprint" loading="lazy" />
+          <a href="../../assets/telemetry/charts/vericount-grpo-verifiable-reasoning-rl/plot_full.png" target="_blank" rel="noopener">
+            <img src="../../assets/telemetry/charts/vericount-grpo-verifiable-reasoning-rl/plot_full.png" alt="125-Step Multi-Reward GRPO Convergence &amp; Implied Accuracy (68.6% -&gt; 92.3%)" loading="lazy" />
           </a>
-          <figcaption class="gallery-caption mono">VeriCount — GRPO Verifiable-Reward Post-Training Blueprint (Full-Res ↗)</figcaption>
+          <figcaption class="gallery-caption mono">125-Step Multi-Reward GRPO Convergence &amp; Implied Accuracy (68.6% -&gt; 92.3%) (Full-Res ↗)</figcaption>
+        </figure>
+        
+
+        <figure class="gallery-figure">
+          <a href="../../assets/telemetry/charts/vericount-grpo-verifiable-reasoning-rl/plot_quick.png" target="_blank" rel="noopener">
+            <img src="../../assets/telemetry/charts/vericount-grpo-verifiable-reasoning-rl/plot_quick.png" alt="10-Step Rolling Mean Total Reward Trajectory (2.718 -&gt; 5.344)" loading="lazy" />
+          </a>
+          <figcaption class="gallery-caption mono">10-Step Rolling Mean Total Reward Trajectory (2.718 -&gt; 5.344) (Full-Res ↗)</figcaption>
         </figure>
         
         </div>
@@ -575,7 +616,7 @@ vericount audit-telemetry</pre>
           </td>
           <td class="fv-col-risk">Costly neural reward model training &amp; ungrounded CoT hallucinations.</td>
           <td class="fv-col-lever">
-            <span class="lever-pill mono lever-emerald">Training &amp; Accuracy</span>
+            <span class="lever-pill mono lever-emerald">Accuracy &amp; FinOps</span>
           </td>
           <td class="fv-col-impact"><strong><code class="inline-code">+23.7 pp</code> accuracy (<code class="inline-code">68.6% -&gt; 92.3%</code>)</strong> and <strong><code class="inline-code">0.985</code> stepwise reasoning</strong>.</td>
         </tr>
@@ -583,31 +624,76 @@ vericount audit-telemetry</pre>
 
         <tr>
           <td class="fv-col-feature">
-            <div class="fv-feat-name">Unsloth 4-bit QLoRA (<code class="inline-code">r=64</code>) + <code class="inline-code">vLLM</code> GRPO</div>
+            <div class="fv-feat-name">Stepwise Spelling &amp; XML Schema Enforcers</div>
             <div class="fv-source-list mono">
-              <a href="https://github.com/kenseiAmit/vericount-grpo-verifiable-reasoning-rl/blob/main/src/vericount/trainer.py" target="_blank" rel="noopener" class="source-pill" title="Inspect src/vericount/trainer.py on GitHub"><span>📄 trainer.py</span><span>↗</span></a><a href="https://github.com/kenseiAmit/vericount-grpo-verifiable-reasoning-rl/blob/main/configs/grpo_lora_adapter/adapter_config.json" target="_blank" rel="noopener" class="source-pill" title="Inspect configs/grpo_lora_adapter/adapter_config.json on GitHub"><span>📄 adapter_config.json</span><span>↗</span></a>
+              <a href="https://github.com/kenseiAmit/vericount-grpo-verifiable-reasoning-rl/blob/main/src/vericount/rewards.py" target="_blank" rel="noopener" class="source-pill" title="Inspect src/vericount/rewards.py on GitHub"><span>📄 rewards.py</span><span>↗</span></a><a href="https://github.com/kenseiAmit/vericount-grpo-verifiable-reasoning-rl/blob/main/src/vericount/dataset.py" target="_blank" rel="noopener" class="source-pill" title="Inspect src/vericount/dataset.py on GitHub"><span>📄 dataset.py</span><span>↗</span></a>
             </div>
           </td>
-          <td class="fv-col-risk">Multi-node PPO cluster bills for domain-specific reasoning alignment.</td>
+          <td class="fv-col-risk">Sub-word BPE blindness &amp; unparseable free-form outputs breaking downstream code.</td>
           <td class="fv-col-lever">
-            <span class="lever-pill mono lever-blue">Post-Training FinOps</span>
+            <span class="lever-pill mono lever-cyan">Schema Reliability</span>
           </td>
-          <td class="fv-col-impact">Converges in <strong><code class="inline-code">125</code> steps</strong> (<code class="inline-code">KL = 0.203</code>) on single-GPU hardware.</td>
+          <td class="fv-col-impact"><strong><code class="inline-code">1.000</code> XML compliance</strong> and <code class="inline-code">-0.155 -&gt; +1.106</code> spelling consistency gain.</td>
         </tr>
         
 
         <tr>
           <td class="fv-col-feature">
-            <div class="fv-feat-name">Windowed Telemetry &amp; Offline Reward CI</div>
+            <div class="fv-feat-name">Unsloth 4-bit QLoRA (<code class="inline-code">r=64, alpha=64</code>) Config</div>
             <div class="fv-source-list mono">
-              <a href="https://github.com/kenseiAmit/vericount-grpo-verifiable-reasoning-rl/blob/main/src/vericount/telemetry.py" target="_blank" rel="noopener" class="source-pill" title="Inspect src/vericount/telemetry.py on GitHub"><span>📄 telemetry.py</span><span>↗</span></a><a href="https://github.com/kenseiAmit/vericount-grpo-verifiable-reasoning-rl/blob/main/.github/workflows/ci.yml" target="_blank" rel="noopener" class="source-pill" title="Inspect .github/workflows/ci.yml on GitHub"><span>📄 ci.yml</span><span>↗</span></a>
+              <a href="https://github.com/kenseiAmit/vericount-grpo-verifiable-reasoning-rl/blob/main/src/vericount/trainer.py" target="_blank" rel="noopener" class="source-pill" title="Inspect src/vericount/trainer.py on GitHub"><span>📄 trainer.py</span><span>↗</span></a><a href="https://github.com/kenseiAmit/vericount-grpo-verifiable-reasoning-rl/blob/main/configs/grpo_lora_adapter/adapter_config.json" target="_blank" rel="noopener" class="source-pill" title="Inspect configs/grpo_lora_adapter/adapter_config.json on GitHub"><span>📄 adapter_config.json</span><span>↗</span></a>
             </div>
           </td>
-          <td class="fv-col-risk">Silent reward-function regressions or KL blow-up during fine-tuning.</td>
+          <td class="fv-col-risk">Multi-node FP16 PPO clusters required for reasoning model alignment.</td>
           <td class="fv-col-lever">
-            <span class="lever-pill mono lever-purple">Release Reliability</span>
+            <span class="lever-pill mono lever-blue">Training Compute</span>
           </td>
-          <td class="fv-col-impact">Deterministic offline reward/dataset <code class="inline-code">pytest</code> gates on every commit.</td>
+          <td class="fv-col-impact">Converges in <strong><code class="inline-code">125</code> steps</strong> on single-GPU hardware via <code class="inline-code">4-bit</code> NF4 adapters.</td>
+        </tr>
+        
+
+        <tr>
+          <td class="fv-col-feature">
+            <div class="fv-feat-name"><code class="inline-code">vLLM</code> PagedAttention Rollout Engine</div>
+            <div class="fv-source-list mono">
+              <a href="https://github.com/kenseiAmit/vericount-grpo-verifiable-reasoning-rl/blob/main/src/vericount/trainer.py" target="_blank" rel="noopener" class="source-pill" title="Inspect src/vericount/trainer.py on GitHub"><span>📄 trainer.py</span><span>↗</span></a><a href="https://github.com/kenseiAmit/vericount-grpo-verifiable-reasoning-rl/blob/main/configs/grpo_lora_adapter/trainer_card.md" target="_blank" rel="noopener" class="source-pill" title="Inspect configs/grpo_lora_adapter/trainer_card.md on GitHub"><span>📄 trainer_card.md</span><span>↗</span></a>
+            </div>
+          </td>
+          <td class="fv-col-risk">Slow sequential PyTorch rollouts stalling GRPO group-relative sampling.</td>
+          <td class="fv-col-lever">
+            <span class="lever-pill mono lever-amber">Iteration Velocity</span>
+          </td>
+          <td class="fv-col-impact">Generates <code class="inline-code">8</code> rollouts/step co-located with <code class="inline-code">TRL GRPOTrainer</code>.</td>
+        </tr>
+        
+
+        <tr>
+          <td class="fv-col-feature">
+            <div class="fv-feat-name">Windowed 125-Step KL &amp; Reward Telemetry</div>
+            <div class="fv-source-list mono">
+              <a href="https://github.com/kenseiAmit/vericount-grpo-verifiable-reasoning-rl/blob/main/src/vericount/telemetry.py" target="_blank" rel="noopener" class="source-pill" title="Inspect src/vericount/telemetry.py on GitHub"><span>📄 telemetry.py</span><span>↗</span></a><a href="https://github.com/kenseiAmit/vericount-grpo-verifiable-reasoning-rl/blob/main/benchmarks/training_metrics_125steps.csv" target="_blank" rel="noopener" class="source-pill" title="Inspect benchmarks/training_metrics_125steps.csv on GitHub"><span>📄 training_metrics_125steps.csv</span><span>↗</span></a>
+            </div>
+          </td>
+          <td class="fv-col-risk">Unmonitored reward hacking or KL collapse during RL post-training.</td>
+          <td class="fv-col-lever">
+            <span class="lever-pill mono lever-purple">Safety Governance</span>
+          </td>
+          <td class="fv-col-impact">Verifies smooth <strong><code class="inline-code">2.718 -&gt; 5.344</code> reward</strong> at bounded <strong><code class="inline-code">KL = 0.203</code></strong>.</td>
+        </tr>
+        
+
+        <tr>
+          <td class="fv-col-feature">
+            <div class="fv-feat-name"><code class="inline-code">vericount</code> CLI &amp; Offline Reward Pytest CI</div>
+            <div class="fv-source-list mono">
+              <a href="https://github.com/kenseiAmit/vericount-grpo-verifiable-reasoning-rl/blob/main/src/vericount/cli.py" target="_blank" rel="noopener" class="source-pill" title="Inspect src/vericount/cli.py on GitHub"><span>📄 cli.py</span><span>↗</span></a><a href="https://github.com/kenseiAmit/vericount-grpo-verifiable-reasoning-rl/blob/main/tests/test_telemetry_and_cli.py" target="_blank" rel="noopener" class="source-pill" title="Inspect tests/test_telemetry_and_cli.py on GitHub"><span>📄 test_telemetry_and_cli.py</span><span>↗</span></a><a href="https://github.com/kenseiAmit/vericount-grpo-verifiable-reasoning-rl/blob/main/.github/workflows/ci.yml" target="_blank" rel="noopener" class="source-pill" title="Inspect .github/workflows/ci.yml on GitHub"><span>📄 ci.yml</span><span>↗</span></a>
+            </div>
+          </td>
+          <td class="fv-col-risk">Silent reward-function regressions or CLI breakage during experiment iteration.</td>
+          <td class="fv-col-lever">
+            <span class="lever-pill mono lever-blue">Release Velocity</span>
+          </td>
+          <td class="fv-col-impact">Runs deterministic offline reward, dataset, and telemetry assertions on every commit.</td>
         </tr>
         
             </tbody>
@@ -769,6 +855,15 @@ vericount audit-telemetry</pre>
             <span class="stakeholder-metric mono">Zero-Critic GRPO Stack</span>
           </div>
           <p class="stakeholder-pitch">Eliminates fragile neural reward models using 5 unit-tested deterministic Python verifiers.</p>
+        </article>
+        
+
+        <article class="stakeholder-card">
+          <div class="stakeholder-top">
+            <span class="stakeholder-role mono">Applied AI Compliance Lead</span>
+            <span class="stakeholder-metric mono">1.000 XML · KL=0.203</span>
+          </div>
+          <p class="stakeholder-pitch">Guarantees parseable <code class="inline-code">&lt;reasoning&gt;/&lt;answer&gt;</code> audit outputs with bounded policy divergence.</p>
         </article>
         
         </div>

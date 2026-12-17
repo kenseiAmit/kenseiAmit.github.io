@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Structured Business Value, Feature-to-ROI Traceability Matrices, Value-Chain Diagrams,
-Stakeholder Sign-Off Briefs, and Unit-Economics Simulator configs for all 7 Flagships.
+Stakeholder Sign-Off Briefs, and Unit-Economics Simulator configs for all 9 Flagships + 2 Deep-Dive Case Studies.
 Every metric is anchored to verified repository benchmarks with zero employer references.
 """
 
@@ -885,9 +885,9 @@ BUSINESS_SPECS: dict[str, dict] = {
         ),
         "bizKpis": [
             {"val": "4 Modalities", "lbl": "Unified Risk Perimeter", "sub": "Text · Image · Audio ASR · Video"},
-            {"val": "0 Bytes", "lbl": "Audio / Text PII Exposure", "sub": "Pre-Inference FastAPI Interception"},
-            {"val": "100% Flag", "lbl": "Txt / Img / Aud Eval Rate", "sub": "Verified via pydantic-evals LLMJudge"},
-            {"val": "55 / 55", "lbl": "Automated CI Safety Gates", "sub": "OpenTelemetry Spans on :6006"}
+            {"val": "0 Bytes", "lbl": "Audio & Text PII Leak", "sub": "Pre-Inference FastAPI Interception"},
+            {"val": "100% Flag", "lbl": "Txt/Img/Aud Flag Rate", "sub": "Verified via pydantic-evals LLMJudge"},
+            {"val": "55 / 55", "lbl": "Offline CI Safety Gates", "sub": "OpenTelemetry Spans on :6006"}
         ],
         "pilotTrap": {
             "title": "Why Text-Only Guardrails Fail in Modern Support & Coaching Pilots",
@@ -910,7 +910,10 @@ BUSINESS_SPECS: dict[str, dict] = {
         "featureValueMap": [
             {"feature": "Bearer-Secured 4-Modality FastAPI Guardrail API", "files": ["multimodal_moderation/fastapi_app.py"], "riskEliminated": "Channel-specific guardrail gaps leaving voice/image/video support uploads unmoderated.", "lever": "Compliance & Reuse", "leverTone": "emerald", "impact": "Single reusable guardrail service protects **Text, Image, Audio & Video** with magic-byte + `5 MB` enforcement."},
             {"feature": "Inline Audio ASR + PII Moderation Agent", "files": ["multimodal_moderation/agents/audio_agent.py", "multimodal_moderation/types/moderation_result.py"], "riskEliminated": "Spoken SSN/DOB PII escaping text-only regex filters in customer support voice notes.", "lever": "GDPR / PII Shield", "leverTone": "amber", "impact": "**`100%` audio & image flag accuracy** in `evals/` before downstream LLM invocation."},
-            {"feature": "Arize Phoenix OpenTelemetry + 55-Test CI", "files": ["multimodal_moderation/tracing.py", ".github/workflows/ci.yml"], "riskEliminated": "Silent regressions in multimodal moderation schemas or untraceable blocked sessions.", "lever": "Audit & Velocity", "leverTone": "blue", "impact": "**`55/55` offline CI gates** + full multi-turn OTel span trees on `:6006`."}
+            {"feature": "Image & Video Visual Privacy Moderation", "files": ["multimodal_moderation/agents/image_agent.py", "multimodal_moderation/agents/video_agent.py"], "riskEliminated": "Faces, ID badges, or disturbing/low-quality media leaking into training simulations.", "lever": "Multimodal Trust", "leverTone": "purple", "impact": "**`100%` image flag accuracy** across product photos and uploaded clips."},
+            {"feature": "Stateful Gemini 2.5 Customer Persona Simulator", "files": ["multimodal_moderation/gradio_app.py", "multimodal_moderation/agents/customer_agent.py"], "riskEliminated": "Senior support supervisors pulled off live queues for repetitive onboarding roleplay.", "lever": "Onboarding Velocity", "leverTone": "cyan", "impact": "Delivers **24/7 realistic escalation practice** with real-time moderation rationale coaching."},
+            {"feature": "Arize Phoenix OpenTelemetry + OpenInference", "files": ["multimodal_moderation/tracing.py"], "riskEliminated": "Untraceable blocked turns or disconnected moderation vs. LLM customer latency spans.", "lever": "Auditability", "leverTone": "blue", "impact": "Unified `conversation -> chat_turn` trace trees on `:6006` for instant QA/Legal replay."},
+            {"feature": "55-Test Offline `TestModel` CI + `LLMJudge` Evals", "files": ["evals/common_evaluators.py", ".github/workflows/ci.yml"], "riskEliminated": "Silent regressions in moderation schemas or brittle live API CI dependencies.", "lever": "Release Velocity", "leverTone": "blue", "impact": "**`55/55` offline CI gates** + multi-modality `pydantic-evals` `LLMJudge` suites."}
         ],
         "valueMermaid": """flowchart LR
   subgraph Controls["Multimodal Guardrail Controls"]
@@ -944,7 +947,8 @@ BUSINESS_SPECS: dict[str, dict] = {
         "stakeholders": [
             {"role": "VP Customer Experience", "metric": "24/7 Escalation Readiness", "pitch": "Accelerates new-hire ramp time with realistic stateful AI customer simulations instead of scheduling scarce senior leads."},
             {"role": "CISO / Data Protection Officer", "metric": "100% Audio/Image PII Block", "pitch": "Halts spoken SSNs, faces, and hostile replies in FastAPI middleware before external storage or downstream LLMs."},
-            {"role": "Head of AI Platform", "metric": "Decoupled Microservice + OTel", "pitch": "Clean `:8000` OpenAPI service and Phoenix OTLP traces drop into any support stack without rewriting UI code."}
+            {"role": "Head of AI Platform", "metric": "Decoupled Microservice + OTel", "pitch": "Clean `:8000` OpenAPI service and Phoenix OTLP traces drop into any support stack without rewriting UI code."},
+            {"role": "QA & Compliance Lead", "metric": "55/55 Offline CI + Phoenix", "pitch": "Audits every flagged voice/image turn via linked OpenInference spans and deterministic `TestModel` CI regression suites."}
         ]
     },
     "pulmoscan-hardware-aware-onnx-radiology": {
@@ -957,9 +961,9 @@ BUSINESS_SPECS: dict[str, dict] = {
         ),
         "bizKpis": [
             {"val": "21.9x Faster", "lbl": "Peak Batch Throughput", "sub": "1,245 -> 27,295.79 sps (BS=64)"},
-            {"val": "15.4x Smaller", "lbl": "Artifact Weight Footprint", "sub": "42.64 MB FP32 -> 2.77 MB FP16 ONNX"},
-            {"val": "0.828 ms", "lbl": "Single-Scan Triage Latency", "sub": "3.5x Faster vs Baseline (2.91 ms)"},
-            {"val": "98.97%", "lbl": "Clinical Sensitivity Held", "sub": "386 TP / 4 FN (Meets >98% SLA)"}
+            {"val": "15.4x Smaller", "lbl": "Weight Footprint", "sub": "42.64 MB FP32 -> 2.77 MB FP16 ONNX"},
+            {"val": "0.828 ms", "lbl": "BS=1 Triage Latency", "sub": "3.5x Faster vs Baseline (2.91 ms)"},
+            {"val": "98.97%", "lbl": "Clinical Sensitivity", "sub": "386 TP / 4 FN (Meets >98% SLA)"}
         ],
         "pilotTrap": {
             "title": "Why Off-the-Shelf Vision Baselines Fail Clinical Economics & Edge Hardware",
@@ -978,9 +982,12 @@ BUSINESS_SPECS: dict[str, dict] = {
             ]
         },
         "featureValueMap": [
-            {"feature": "Native 64×64 + Depthwise Separable CNN", "files": ["src/pulmoscan/architecture_optimization.py", "src/pulmoscan/model.py"], "riskEliminated": "99.69% FLOPs & 225.7 MB VRAM wasted on artificial 224×224 image upsampling.", "lever": "Cloud GPU TCO", "leverTone": "emerald", "impact": "**`-98.46%` FLOPs** and `330.5 MB -> 91.2 MB` PyTorch peak memory."},
-            {"feature": "ONNX-Safe `channels_last` + FP16 ONNX Runtime", "files": ["src/pulmoscan/deployment.py", "deployment/model_repository/pulmoscan_pneumonia_prod/1/model.onnx"], "riskEliminated": "Eager Python dispatch breaking `<3 ms` BS=1 latency SLAs.", "lever": "Clinical Triage SLA", "leverTone": "blue", "impact": "**`0.828 ms` (`BS=1`)** and **`27,295.79 sps` (`BS=64`)** on a single T4."},
-            {"feature": "OpenVINO INT8 Workstation Config + CI", "files": ["deployment/openvino_hospital_config.yaml", ".github/workflows/ci.yml"], "riskEliminated": "Clinic sites lacking discrete NVIDIA GPUs blocked from automated screening.", "lever": "Edge Portability", "leverTone": "purple", "impact": "`2.77 MB` ONNX + Intel CPU INT8 (`96 MB` pool) verified in offline CI."}
+            {"feature": "Native 64×64 + Depthwise Separable CNN", "files": ["src/pulmoscan/architecture_optimization.py", "src/pulmoscan/model.py"], "riskEliminated": "99.69% FLOPs & 225.7 MB VRAM wasted on artificial 224×224 image upsampling.", "lever": "Cloud GPU TCO", "leverTone": "emerald", "impact": "**`-98.46%` FLOPs** (`0.0281 GFLOPs`) and `330.5 MB -> 91.2 MB` PyTorch peak memory."},
+            {"feature": "ONNX-Safe `channels_last` Hook", "files": ["src/pulmoscan/architecture_optimization.py"], "riskEliminated": "NHWC memory layout hooks breaking static ONNX opset-17 graph export.", "lever": "Runtime Portability", "leverTone": "cyan", "impact": "Cuts `Memory Ops` overhead to **`1.5%`** while preserving clean `NCHW` ONNX export."},
+            {"feature": "FP16 ONNX Runtime (`CUDAExecutionProvider`)", "files": ["src/pulmoscan/deployment.py", "deployment/model_repository/pulmoscan_pneumonia_prod/1/model.onnx"], "riskEliminated": "Eager PyTorch dispatch (`4.34 ms`) missing `<3 ms` BS=1 clinical triage SLAs.", "lever": "Clinical Triage SLA", "leverTone": "blue", "impact": "**`0.828 ms` (`BS=1`)** and **`27,295.79 sps` (`BS=64`)** in `2.77 MB` / `15.25 MB` VRAM."},
+            {"feature": "Clinical Safety Gate (`PneumoniaMNIST` n=624)", "files": ["src/pulmoscan/evaluation.py", "src/pulmoscan/data_loader.py"], "riskEliminated": "Aggressive model compression silently missing pediatric pneumonia cases.", "lever": "Patient Safety", "leverTone": "amber", "impact": "Holds **`98.97%` clinical sensitivity** (`386 TP`, `4 FN`), exceeding the `>98%` safety SLA."},
+            {"feature": "OpenVINO INT8 Hospital Workstation Config", "files": ["deployment/openvino_hospital_config.yaml"], "riskEliminated": "Clinic sites lacking discrete NVIDIA GPUs blocked from automated screening.", "lever": "Edge Portability", "leverTone": "purple", "impact": "Enables local **4-thread CPU INT8 inference (`96 MB` pool)** on ward PCs."},
+            {"feature": "`pulmoscan` CLI & Offline ONNX Runtime CI", "files": ["src/pulmoscan/cli.py", "tests/test_onnx_deployment_and_cli.py", ".github/workflows/ci.yml"], "riskEliminated": "Regressions in FP16 ONNX finite logits or SLA telemetry going undetected.", "lever": "Release Reliability", "leverTone": "blue", "impact": "Live `onnxruntime` CPU inference & `5/5` SLA audit run automatically in GitHub Actions."}
         ],
         "valueMermaid": """flowchart LR
   subgraph Controls["Hardware-Aware Optimizations"]
@@ -1014,7 +1021,8 @@ BUSINESS_SPECS: dict[str, dict] = {
         "stakeholders": [
             {"role": "Chief Medical Information Officer", "metric": "98.97% Sensitivity · 5/5 SLAs", "pitch": "Preserves pediatric pneumonia recall (`386/390`) while delivering sub-millisecond PACS triage turnaround."},
             {"role": "VP Infrastructure / FinOps", "metric": "-98.46% FLOPs · 21.9× Speed", "pitch": "Consolidates dedicated GPU inference nodes down to a `2.77 MB` ONNX / `15.25 MB` VRAM footprint."},
-            {"role": "Hospital IT / Edge Ops", "metric": "Zero-GPU Ward Option", "pitch": "Ships pre-tuned Intel OpenVINO CPU INT8 (`96 MB` pool) config for local hospital workstations."}
+            {"role": "Hospital IT / Edge Ops", "metric": "Zero-GPU Ward Option", "pitch": "Ships pre-tuned Intel OpenVINO CPU INT8 (`96 MB` pool) config for local hospital workstations."},
+            {"role": "Clinical AI Quality Lead", "metric": "Live ONNX CI Gate", "pitch": "Validates finite `[1, 2]` logits, shape contracts, and 8-experiment ablation lineage on every pull request."}
         ]
     },
     "pulsewire-llm-inference-acceleration-engine": {
@@ -1026,10 +1034,10 @@ BUSINESS_SPECS: dict[str, dict] = {
             "to map exact latency, VRAM density, DeepSpeed Tensor Parallelism, and lossless 3B+1B speculative decoding tradeoffs."
         ),
         "bizKpis": [
-            {"val": "94.11 tok/s", "lbl": "4-GPU DeepSpeed TP Speed", "sub": "0.2633 s Mean · 95.34 tok/s PP"},
-            {"val": "-56.4%", "lbl": "4-bit NF4 Peak VRAM Cut", "sub": "1,041.3 MB vs 2,390.3 MB"},
+            {"val": "94.11 tok/s", "lbl": "4-GPU DeepSpeed TP", "sub": "0.2633 s Mean · 95.34 tok/s PP"},
+            {"val": "-56.4%", "lbl": "4-bit NF4 Peak VRAM", "sub": "1,041.3 MB vs 2,390.3 MB"},
             {"val": "-32.2%", "lbl": "KV-Cache P99 Tail Cut", "sub": "0.8995 s -> 0.6103 s (0 Loss)"},
-            {"val": "~500 MB", "lbl": "lm_head Duplication Saved", "sub": "Weight-Tied Pruning Guard"}
+            {"val": "~500 MB", "lbl": "lm_head Memory Saved", "sub": "Weight-Tied Pruning Guard"}
         ],
         "pilotTrap": {
             "title": "Why Naive Self-Hosted LLM Deployments Overprovision Expensive GPUs",
@@ -1049,9 +1057,12 @@ BUSINESS_SPECS: dict[str, dict] = {
             ]
         },
         "featureValueMap": [
-            {"feature": "GQA KV-Caching & Weight-Tied Pruning Guard", "files": ["src/pulsewire/compression.py"], "riskEliminated": "Tail latency spikes & ~500 MB accidental `lm_head` weight duplication.", "lever": "Latency & VRAM", "leverTone": "emerald", "impact": "**`-32.2%` P99 latency** with zero ROUGE loss and protected shared `[128256, 2048]` pointers."},
-            {"feature": "4-GPU DeepSpeed TP & Micro-Batched PP", "files": ["src/pulsewire/parallelism.py", "docs/technical_report.md"], "riskEliminated": "Sequential PP stalls (`39.2 tok/s` @ B=1) and per-GPU VRAM bottlenecks.", "lever": "Serving Throughput", "leverTone": "blue", "impact": "**`94.11 tok/s` (TP)** / **`95.34 tok/s` (PP B=16)** and **`-75%` per-GPU weights (`589.3 MB`)**."},
-            {"feature": "Lossless `3B+1B` Speculative K-Sweep", "files": ["src/pulsewire/speculative.py", "benchmarks/k_sweep.json"], "riskEliminated": "Quality-degrading compression in premium editorial or customer-facing tiers.", "lever": "Quality-Preserving Speed", "leverTone": "purple", "impact": "**`0.2187` exact 3B ROUGE-1** at **`24.56 tok/s`** (`K=3`)."}
+            {"feature": "GQA KV-Caching (`use_cache=True`)", "files": ["src/pulsewire/compression.py"], "riskEliminated": "Uncached autoregressive recomputation inflating P99 tail latency (`0.8995 s`).", "lever": "Tail Latency SLA", "leverTone": "emerald", "impact": "**`-32.2%` P99 latency** (`0.6103 s`) & `+24.4%` throughput with **`0` ROUGE loss**."},
+            {"feature": "Weight-Tied `lm_head` Pruning Guard", "files": ["src/pulsewire/compression.py"], "riskEliminated": "Pruning `lm_head` alongside decoder layers, detaching shared weights & leaking VRAM.", "lever": "VRAM Hygiene", "leverTone": "amber", "impact": "Preserves shared `[128256, 2048]` pointer, saving **`~500 MB`** VRAM duplication."},
+            {"feature": "Stage-Isolated 4-bit NF4 & 8-bit INT8 PTQ", "files": ["src/pulsewire/telemetry.py"], "riskEliminated": "Cumulative CUDA allocator pollution masking true per-stage VRAM footprints.", "lever": "GPU Memory Density", "leverTone": "purple", "impact": "4-bit NF4 cuts isolated peak VRAM **`-56.4%`** (`1,041.3 MB`) on Tesla T4."},
+            {"feature": "4-GPU DeepSpeed Tensor & Pipeline Parallelism", "files": ["src/pulsewire/parallelism.py", "docs/technical_report.md"], "riskEliminated": "Sequential `B=1` pipeline hops (`39.2 tok/s`) & single-GPU memory ceilings.", "lever": "Serving Throughput", "leverTone": "blue", "impact": "**`94.11 tok/s` (TP)** / **`95.34 tok/s` (PP B=16)** and **`-75%` per-GPU weights (`589.3 MB`)**."},
+            {"feature": "Lossless `3B+1B` Speculative K-Sweep", "files": ["src/pulsewire/speculative.py", "benchmarks/k_sweep.json"], "riskEliminated": "Quality-degrading compression in premium editorial or customer-facing tiers.", "lever": "Quality-Preserving Speed", "leverTone": "cyan", "impact": "**`0.2187` exact 3B ROUGE-1** at **`24.56 tok/s`** (`K=3`, `+4.0%` boost)."},
+            {"feature": "`pulsewire` CLI & 7-Gate CPU Offline CI", "files": ["src/pulsewire/cli.py", "tests/test_compression_and_parallelism.py", ".github/workflows/ci.yml"], "riskEliminated": "Broken layer sharding boundaries or weight-tying regressions in CI.", "lever": "Release Velocity", "leverTone": "blue", "impact": "**`7/7` CPU-offline pytest gates** verifying invariants without requiring GPUs in CI."}
         ],
         "valueMermaid": """flowchart LR
   subgraph Controls["9-Stage Acceleration Controls"]
@@ -1085,7 +1096,8 @@ BUSINESS_SPECS: dict[str, dict] = {
         "stakeholders": [
             {"role": "VP Infrastructure / FinOps", "metric": "2.81× Speed · -56.4% VRAM", "pitch": "Avoids premature A100 upgrades by maximizing T4/L4 throughput via DeepSpeed TP and micro-batched PP."},
             {"role": "Head of AI / ML Platform", "metric": "Empirical No-Go Guardrails", "pitch": "Prevents costly production mistakes (unstructured L1 pruning & BS=1 INT8 dequant) with reproducible T4 evidence."},
-            {"role": "Editorial / Product Lead", "metric": "0.2187 Exact 3B ROUGE-1", "pitch": "Delivers flagship 3B summary quality faster via lossless 1B speculative draft verification."}
+            {"role": "Editorial / Product Lead", "metric": "0.2187 Exact 3B ROUGE-1", "pitch": "Delivers flagship 3B summary quality faster via lossless 1B speculative draft verification."},
+            {"role": "Platform Reliability Lead", "metric": "7/7 CPU CI + Tiered Spec", "pitch": "Separates Tier-1 `<0.6s` Triton/TRT-LLM serving from Tier-2 speculative decoding behind CI invariant gates."}
         ]
     },
     "vericount-grpo-verifiable-reasoning-rl": {
@@ -1097,10 +1109,10 @@ BUSINESS_SPECS: dict[str, dict] = {
             "5 deterministic GRPO verifiable rewards lifts a compact Qwen2.5-3B model to 92.3% accuracy and 1.000 XML compliance in 125 steps."
         ),
         "bizKpis": [
-            {"val": "68.6 -> 92.3%", "lbl": "Verifiable Task Accuracy", "sub": "+23.7 pp in 125 GRPO Steps"},
+            {"val": "68.6 -> 92.3%", "lbl": "Verifiable Accuracy", "sub": "+23.7 pp in 125 GRPO Steps"},
             {"val": "1.000", "lbl": "Strict XML Schema Rate", "sub": "Zero Reward-Model Overhead"},
-            {"val": "0.203 KL", "lbl": "Bounded Policy Stability", "sub": "Zero Mode Collapse Verified"},
-            {"val": "4-bit 3B", "lbl": "Single-GPU Serving Size", "sub": "Unsloth QLoRA r=64 + vLLM"}
+            {"val": "0.203 KL", "lbl": "Bounded KL Stability", "sub": "Zero Mode Collapse Verified"},
+            {"val": "4-bit 3B", "lbl": "Single-GPU Footprint", "sub": "Unsloth QLoRA r=64 + vLLM"}
         ],
         "pilotTrap": {
             "title": "Why Frontier-Only Reasoning or Classical PPO Pilots Stall in Production",
@@ -1119,9 +1131,12 @@ BUSINESS_SPECS: dict[str, dict] = {
             ]
         },
         "featureValueMap": [
-            {"feature": "5 Deterministic Verifiable Reward Gates", "files": ["src/vericount/rewards.py", "tests/test_rewards.py"], "riskEliminated": "Costly neural reward model training & ungrounded CoT hallucinations.", "lever": "Training & Accuracy", "leverTone": "emerald", "impact": "**`+23.7 pp` accuracy (`68.6% -> 92.3%`)** and **`0.985` stepwise reasoning**."},
-            {"feature": "Unsloth 4-bit QLoRA (`r=64`) + `vLLM` GRPO", "files": ["src/vericount/trainer.py", "configs/grpo_lora_adapter/adapter_config.json"], "riskEliminated": "Multi-node PPO cluster bills for domain-specific reasoning alignment.", "lever": "Post-Training FinOps", "leverTone": "blue", "impact": "Converges in **`125` steps** (`KL = 0.203`) on single-GPU hardware."},
-            {"feature": "Windowed Telemetry & Offline Reward CI", "files": ["src/vericount/telemetry.py", ".github/workflows/ci.yml"], "riskEliminated": "Silent reward-function regressions or KL blow-up during fine-tuning.", "lever": "Release Reliability", "leverTone": "purple", "impact": "Deterministic offline reward/dataset `pytest` gates on every commit."}
+            {"feature": "5 Deterministic Verifiable Reward Gates", "files": ["src/vericount/rewards.py", "tests/test_rewards.py"], "riskEliminated": "Costly neural reward model training & ungrounded CoT hallucinations.", "lever": "Accuracy & FinOps", "leverTone": "emerald", "impact": "**`+23.7 pp` accuracy (`68.6% -> 92.3%`)** and **`0.985` stepwise reasoning**."},
+            {"feature": "Stepwise Spelling & XML Schema Enforcers", "files": ["src/vericount/rewards.py", "src/vericount/dataset.py"], "riskEliminated": "Sub-word BPE blindness & unparseable free-form outputs breaking downstream code.", "lever": "Schema Reliability", "leverTone": "cyan", "impact": "**`1.000` XML compliance** and `-0.155 -> +1.106` spelling consistency gain."},
+            {"feature": "Unsloth 4-bit QLoRA (`r=64, alpha=64`) Config", "files": ["src/vericount/trainer.py", "configs/grpo_lora_adapter/adapter_config.json"], "riskEliminated": "Multi-node FP16 PPO clusters required for reasoning model alignment.", "lever": "Training Compute", "leverTone": "blue", "impact": "Converges in **`125` steps** on single-GPU hardware via `4-bit` NF4 adapters."},
+            {"feature": "`vLLM` PagedAttention Rollout Engine", "files": ["src/vericount/trainer.py", "configs/grpo_lora_adapter/trainer_card.md"], "riskEliminated": "Slow sequential PyTorch rollouts stalling GRPO group-relative sampling.", "lever": "Iteration Velocity", "leverTone": "amber", "impact": "Generates `8` rollouts/step co-located with `TRL GRPOTrainer`."},
+            {"feature": "Windowed 125-Step KL & Reward Telemetry", "files": ["src/vericount/telemetry.py", "benchmarks/training_metrics_125steps.csv"], "riskEliminated": "Unmonitored reward hacking or KL collapse during RL post-training.", "lever": "Safety Governance", "leverTone": "purple", "impact": "Verifies smooth **`2.718 -> 5.344` reward** at bounded **`KL = 0.203`**."},
+            {"feature": "`vericount` CLI & Offline Reward Pytest CI", "files": ["src/vericount/cli.py", "tests/test_telemetry_and_cli.py", ".github/workflows/ci.yml"], "riskEliminated": "Silent reward-function regressions or CLI breakage during experiment iteration.", "lever": "Release Velocity", "leverTone": "blue", "impact": "Runs deterministic offline reward, dataset, and telemetry assertions on every commit."}
         ],
         "valueMermaid": """flowchart LR
   subgraph Controls["RLVR Post-Training Controls"]
@@ -1155,7 +1170,8 @@ BUSINESS_SPECS: dict[str, dict] = {
         "stakeholders": [
             {"role": "CTO / Head of AI", "metric": "92.3% Compact 3B Accuracy", "pitch": "Proves domain-specific RLVR closes BPE reasoning gaps on small owned models instead of locking into frontier APIs."},
             {"role": "VP Engineering / FinOps", "metric": ">90% Reasoning Token Savings", "pitch": "Replaces multi-dollar per-1k reasoning API calls with single-GPU `vLLM` PagedAttention serving."},
-            {"role": "ML Platform Lead", "metric": "Zero-Critic GRPO Stack", "pitch": "Eliminates fragile neural reward models using 5 unit-tested deterministic Python verifiers."}
+            {"role": "ML Platform Lead", "metric": "Zero-Critic GRPO Stack", "pitch": "Eliminates fragile neural reward models using 5 unit-tested deterministic Python verifiers."},
+            {"role": "Applied AI Compliance Lead", "metric": "1.000 XML · KL=0.203", "pitch": "Guarantees parseable `<reasoning>/<answer>` audit outputs with bounded policy divergence."}
         ]
     }
 }
