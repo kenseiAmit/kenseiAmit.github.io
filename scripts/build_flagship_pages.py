@@ -302,7 +302,7 @@ FLAGSHIP_SPECS: dict[str, dict] = {
         "ciGates": "GitHub Actions (`ci.yml`) validates zero-knowledge equity parsing (`test_equity.py`), LangGraph multi-turn routing suites (`5/5`), and archives full 18-scenario A2A JSON-RPC traces (`benchmarks/test_results.json`)."
     },
     "trace-aml-sar-compliance-engine": {
-        "kicker": "FLAGSHIP #4 · REGULATED FINTECH & STATUTORY COMPLIANCE",
+        "kicker": "FLAGSHIP #8 · REGULATED FINTECH & STATUTORY COMPLIANCE",
         "tagline": "Two-Stage Bank Secrecy Act (BSA) AML Investigation & FinCEN Form 111 SAR Filing Engine with Mandatory HITL Compute Gating & Cryptographic SHA-256 Audit Trails",
         "hfSandboxTab": False,
         "kpis": [
@@ -476,7 +476,7 @@ FLAGSHIP_SPECS: dict[str, dict] = {
         "ciGates": "Verified via automated edge-test harness (`scripts/06_edge_tests.py` — `36/36` adversarial blocks + benign hybrid-work pass), IAM override verification (`09_override_test.py`), and `MANIFEST.sha256` integrity."
     },
     "clinical-ai-governance-fairness-audit": {
-        "kicker": "FLAGSHIP #6 · AI GOVERNANCE, ALGORITHMIC FAIRNESS & EU AI ACT",
+        "kicker": "FLAGSHIP #9 · AI GOVERNANCE, ALGORITHMIC FAIRNESS & EU AI ACT",
         "tagline": "End-to-End Clinical ML Fairness, Mechanistic TreeSHAP Proxy Attribution, Counterfactual De-Biasing (-31.4 pp FNR Gap) & EU AI Act Annex III Compliance Portfolio",
         "hfSandboxTab": True,
         "kpis": [
@@ -652,6 +652,177 @@ FLAGSHIP_SPECS: dict[str, dict] = {
             }
         ],
         "ciGates": "GitHub Actions (`ci.yml`) runs `pytest` across all 3 packages (`45 + 25 + 34 = 104 passed`), `mypy` strict type checking (`0` errors), `ruff` linting, and perturbation scripts."
+    },
+    "voxcoach-multimodal-coaching-simulator": {
+        "kicker": "FLAGSHIP #4 · MULTIMODAL AI GUARDRAILS & OBSERVABILITY",
+        "tagline": "Zero-Trust 4-Modality Customer Service Coaching & Pre-Inference Moderation Suite (`Text`, `Image`, `Audio ASR+PII`, `Video`) Built on Pydantic AI, Gemini 2.5, FastAPI & Arize Phoenix OTel",
+        "hfSandboxTab": False,
+        "kpis": [
+            {"val": "4 Modalities", "lbl": "Unified Moderation Coverage", "sub": "Text · Image · Audio ASR · Video"},
+            {"val": "100% Flag", "lbl": "Txt / Img / Audio Accuracy", "sub": "evals/ Multi-Evaluator Suite"},
+            {"val": "55 / 55", "lbl": "Deterministic CI Pytest", "sub": "TestModel + FastAPI + MIME Gates"},
+            {"val": "Phoenix OTel", "lbl": "Session Trace Hierarchy", "sub": "conversation -> chat_turn -> Spans"}
+        ],
+        "readiness": [
+            {"pillar": "Zero-Trust Pre-Inference Gate", "status": "HTTPBEARER", "detail": "Every outbound message/media payload is inspected by `HTTPBearer`-protected FastAPI endpoints before reaching the customer LLM."},
+            {"pillar": "Binary Magic-Byte Security", "status": "FILETYPE + 5MB", "detail": "`fastapi_app.py` verifies real magic bytes (`JPEG`, `PNG`, `WebP`, `MP3`, `WAV`, `MP4`) and enforces a strict `5 MB` upload cap."},
+            {"pillar": "Typed Multimodal Schemas", "status": "PYDANTIC AI", "detail": "`moderation_result.py` binds four Gemini 2.5 Flash-Lite agents to typed schemas (`contains_pii`, `is_unfriendly`, `is_unprofessional`, inline `Audio` ASR)."},
+            {"pillar": "Decoupled Microservice Split", "status": "FASTAPI + GRADIO", "detail": "Separates Gradio 5 training UI (`:7860`) from FastAPI moderation service (`:8000`) for drop-in Slack/Zendesk/React integration."},
+            {"pillar": "OpenInference Telemetry", "status": "ARIZE PHOENIX", "detail": "`tracing.py` correlates multi-turn sessions under a persistent root `conversation` span with nested moderation and feedback spans (`:6006`)."},
+            {"pillar": "Offline CI Determinism", "status": "55/55 PASS", "detail": "12 test modules validate every agent, MIME parser, FastAPI route, and Gradio wiring offline using Pydantic AI `TestModel`."}
+        ],
+        "happyPath": [
+            "Trainee submits text + optional image/audio/video in Gradio 5 (`gr.MultimodalTextbox`); `gradio_app.py` dispatches to FastAPI (`:8000`).",
+            "`HTTPBearer` validates `USER_API_KEY`; `filetype` magic-byte inspection clears payload format and `<5 MB` size limit.",
+            "Corresponding Pydantic AI agent (`Text`, `Image`, `Audio`, or `Video`) returns typed `ModerationResult` within structured policy bounds.",
+            "Safe turns invoke stateful `customer_agent.py` and emit nested `conversation -> chat_turn -> llm_customer` OTLP spans to Arize Phoenix."
+        ],
+        "failurePath": [
+            "Spoken SSN/DOB in `audio_with_pii.mp3` is transcribed inline by `AudioModerationAgent` (`contains_pii=True`) and blocked before customer LLM sees it.",
+            "Spoofed extension or >`5 MB` binary upload fails magic-byte MIME validation deterministically at FastAPI ingress (`415`/`413`).",
+            "Hostile/unfriendly trainee text triggers `TextModerationAgent` rationale feedback in the UI sidebar with zero downstream customer exposure."
+        ],
+        "features": [
+            {"cat": "Pre-Inference API", "title": "Bearer-Secured FastAPI Moderation Microservice", "desc": "Exposes `/moderate_text`, `/moderate_image`, `/moderate_audio`, and `/moderate_video` with magic-byte MIME verification and 5 MB payload limits.", "files": ["multimodal_moderation/fastapi_app.py", "multimodal_moderation/env.py"]},
+            {"cat": "Typed Agent Contracts", "title": "Four Specialized Pydantic AI Moderation Agents", "desc": "Binds Gemini 2.5 Flash-Lite outputs to strict Pydantic models covering PII, friendliness, professionalism, media quality, and audio ASR.", "files": ["multimodal_moderation/types/moderation_result.py", "multimodal_moderation/agents/audio_agent.py", "multimodal_moderation/agents/image_agent.py"]},
+            {"cat": "Stateful Simulator", "title": "Gradio 5 Multimodal Cockpit & Customer Persona", "desc": "Manages multi-turn `gr.State` message history paired with real-time moderation feedback cards and stateful ACME customer responses.", "files": ["multimodal_moderation/gradio_app.py", "multimodal_moderation/agents/customer_agent.py"]},
+            {"cat": "Video & Text Guards", "title": "Video Face/PII & Text Professionalism Agents", "desc": "Enforces face/PII and tone checks across MP4 uploads and chat replies via unified `Pydantic AI` instructions and `BinaryContent`.", "files": ["multimodal_moderation/agents/video_agent.py", "multimodal_moderation/agents/text_agent.py"]},
+            {"cat": "Observability", "title": "Arize Phoenix OpenTelemetry + OpenInference", "desc": "Correlates all 4 modality checks and blocked turn feedback under a single root session trace on `:6006`.", "files": ["multimodal_moderation/tracing.py", "docs/metrics/evaluation_and_telemetry_summary.json"]},
+            {"cat": "Continuous Verification", "title": "55-Test Offline CI + `pydantic-evals` `LLMJudge`", "desc": "Pairs 10 multimodal `LLMJudge` scenarios (`100%` text/image/audio flag accuracy) with 55 offline `pytest` gates in GitHub Actions.", "files": ["evals/common_evaluators.py", "tests/test_fastapi_and_utils.py", ".github/workflows/ci.yml"]}
+        ],
+        "adrs": [
+            {"decision": "ADR-001 · Decoupled FastAPI Guardrail Service vs. Monolithic UI", "naive": "Embedding moderation calls directly inside Gradio event callbacks—impossible for other channels to reuse.", "prod": "Independent `HTTPBearer` FastAPI microservice (`:8000`) serving Gradio, Slack, or Zendesk identically."},
+            {"decision": "ADR-002 · Magic-Byte `filetype` Inspection vs. Filename Extensions", "naive": "Trusting `.mp3`/`.jpg` filenames from untrusted clients.", "prod": "Inspecting binary headers via `filetype` + `5 MB` cap prior to decoding or LLM upload."},
+            {"decision": "ADR-003 · Inline Audio ASR Inside Multimodal Schema vs. Separate STT Hop", "naive": "Chaining an external Whisper/STT service before moderation, adding latency and un-correlated traces.", "prod": "Single `AudioModerationAgent` pass producing transcription + PII/tone flags atomically inside one OTel span."}
+        ],
+        "ciGates": "GitHub Actions (`ci.yml`) executes all `55/55` offline `pytest` gates across `tests/` using `TestModel`, `TestClient`, and real binary media fixtures."
+    },
+    "pulmoscan-hardware-aware-onnx-radiology": {
+        "kicker": "FLAGSHIP #5 · HARDWARE-AWARE VISION & FP16 ONNX",
+        "tagline": "Hardware-Aware Pediatric Chest X-Ray Engine Cutting FLOPs 98.46% (1.819 -> 0.0281 GFLOPs) and Delivering 0.828 ms BS=1 / 27,295 sps BS=64 FP16 ONNX Runtime Inference (5/5 Clinical SLAs)",
+        "hfSandboxTab": False,
+        "kpis": [
+            {"val": "-98.46%", "lbl": "FLOPs Reduction", "sub": "1.8192 -> 0.0281 GFLOPs"},
+            {"val": "2.77 MB", "lbl": "FP16 ONNX Artifact", "sub": "15.25 MB Peak GPU VRAM"},
+            {"val": "0.828 ms", "lbl": "Single-Image SLA (BS=1)", "sub": "27,295.79 sps Peak (BS=64)"},
+            {"val": "98.97%", "lbl": "Clinical Sensitivity", "sub": "386 TP / 4 FN · 5/5 SLAs Met"}
+        ],
+        "readiness": [
+            {"pillar": "Bottleneck Elimination", "status": "-99.69% WASTED", "detail": "Profiling caught `64x64 -> 224x224` input upsampling inflating activations (`225.7 MB`); native `64x64` execution cut `91.84%` FLOPs immediately."},
+            {"pillar": "Depthwise Separable CNN", "status": "1.45M PARAMS", "detail": "`architecture_optimization.py` replaces dense `3x3` convs (`11.18M -> 1.45M` params) for an overall `98.46%` FLOP reduction."},
+            {"pillar": "ONNX-Safe NHWC Hook", "status": "1.5% MEM OPS", "detail": "`_channels_last_pre_hook` enables `channels_last` CUDA throughput while skipping under `torch.onnx.is_in_onnx_export()` to keep clean `NCHW` ONNX export."},
+            {"pillar": "FP16 ONNX Runtime", "status": "2.77 MB / 0.83ms", "detail": "Opset-17 FP16 ONNX export eliminates PyTorch eager `BS=1` dispatch (`4.34 ms -> 0.828 ms`), hitting `27,295.79 sps` at `BS=64` on T4."},
+            {"pillar": "Clinical Safety Gate", "status": "98.97% SENS", "detail": "Evaluated on all `n = 624` `PneumoniaMNIST` radiographs (`386 TP`, `4 FN` at `t=0.5`), clearing the `> 98.0%` clinical sensitivity SLA."},
+            {"pillar": "Edge + Hospital Targets", "status": "TRITON + OPENVINO", "detail": "Ships live `2.77 MB` FP16 ONNX (`CUDAExecutionProvider`) alongside `openvino_hospital_config.yaml` (`INT8` CPU workstation) and `pulmoscan` CLI."}
+        ],
+        "happyPath": [
+            "`model.py` ingests `64x64` pediatric chest radiographs directly without `224x224` upsampling.",
+            "`architecture_optimization.py` applies depthwise-separable convolutions and ONNX-safe `channels_last` layout optimization.",
+            "`deployment.py` runs FP16 `onnxruntime.InferenceSession` verification, confirming finite `[1, 2]` logits in `< 1 ms`.",
+            "`pulmoscan sla-report` verifies all 5 production SLAs (`<100 MB`, `<3 ms BS=1`, `>2,000 sps`, `<0.4 GFLOPs`, `>98%` sensitivity)."
+        ],
+        "failurePath": [
+            "Naive `224x224` upsampling triggers `330.5 MB` peak VRAM and `1,245 sps` (`1/5` SLAs met)—caught by `profiling.py` kernel traces.",
+            "Unguarded `channels_last` hooks break ONNX graph export; guarded `is_in_onnx_export()` prevents shape/layout export failures.",
+            "CI unit tests fail immediately if finite-logit verification or FP16 ONNX output shape `[B, 2]` drifts."
+        ],
+        "features": [
+            {"cat": "Root-Cause Profiling", "title": "Hardware Bottleneck & Activation Profiler", "desc": "Quantifies spatial upsampling activation bloat (`225.7 MB`), GEMM vs. `Memory Ops` share, and T4 throughput across batch sizes.", "files": ["src/pulmoscan/profiling.py", "docs/technical_report.md"]},
+            {"cat": "8-Exp Ablation Suite", "title": "Modular Architecture Transform Engine", "desc": "Implements interpolation removal, depthwise-separable convs, grouped convs, inverted residuals, parameter sharing, and `channels_last`.", "files": ["src/pulmoscan/architecture_optimization.py", "src/pulmoscan/model.py", "benchmarks/ablation_study_results.json"]},
+            {"cat": "Clinical Evaluation", "title": "PneumoniaMNIST Clinical Safety Validator", "desc": "Computes pediatric pneumonia sensitivity (`98.97%`), false negatives (`4/390`), ROC-AUC, and SLA compliance gates.", "files": ["src/pulmoscan/evaluation.py", "src/pulmoscan/data_loader.py"]},
+            {"cat": "FP16 ONNX Serving", "title": "Bundled 2.77 MB FP16 ONNX & OpenVINO Config", "desc": "Ships production `model.onnx`, CPU/CUDA ONNX Runtime verification helpers, and Intel OpenVINO hospital workstation INT8 config.", "files": ["deployment/model_repository/pulmoscan_pneumonia_prod/1/model.onnx", "deployment/openvino_hospital_config.yaml", "src/pulmoscan/deployment.py"]},
+            {"cat": "CLI & Telemetry", "title": "`pulmoscan` Diagnostic & SLA CLI", "desc": "Provides `verify-onnx`, `sla-report`, and `inspect-openvino` subcommands for automated edge validation.", "files": ["src/pulmoscan/cli.py", "benchmarks/e2e_test_results.json"]},
+            {"cat": "Continuous Verification", "title": "Offline ONNX Runtime & Transform CI", "desc": "GitHub Actions validates architectural transforms and executes live CPU inference against the bundled `2.77 MB` FP16 ONNX graph.", "files": ["tests/test_architecture_transforms.py", "tests/test_onnx_deployment_and_cli.py", ".github/workflows/ci.yml"]}
+        ],
+        "adrs": [
+            {"decision": "ADR-001 · Native `64x64` Input vs. `224x224` ResNet Resizing", "naive": "Upsampling `64x64` PneumoniaMNIST images to `224x224` inside `forward()`, wasting `99.69%` of FLOPs on interpolated pixels.", "prod": "Operating natively at `64x64` cuts FLOPs `91.84%` upfront with higher throughput and minimal accuracy delta."},
+            {"decision": "ADR-002 · Export-Guarded `channels_last` Hook", "naive": "Leaving `to(memory_format=torch.channels_last)` unconditional, breaking static ONNX tracing.", "prod": "Checking `torch.onnx.is_in_onnx_export()` preserves `1.5%` Memory Ops overhead on GPU while keeping ONNX `NCHW` clean."},
+            {"decision": "ADR-003 · FP16 ONNX Runtime vs. Eager PyTorch `BS=1`", "naive": "Serving Champion PyTorch eagerly (`4.34 ms` Python dispatch overhead, missing the `<3.0 ms` SLA).", "prod": "FP16 ONNX Runtime cuts `BS=1` latency `5.2×` (`4.34 ms -> 0.828 ms`) and peaks at `27,295.79 sps` (`BS=64`)."}
+        ],
+        "ciGates": "GitHub Actions (`ci.yml`) runs all `5/5` offline `pytest` gates including live `onnxruntime` FP16 model verification."
+    },
+    "pulsewire-llm-inference-acceleration-engine": {
+        "kicker": "FLAGSHIP #6 · GPU LLM INFERENCE & SERVING",
+        "tagline": "9-Stage Llama-3.2 (`1B` & `3B`) Acceleration Suite (`v1.1.0`): KV-Caching (-32.2% P99), lm_head-Safe L1 Pruning, 4-bit NF4 (-56.4% Peak VRAM), 4-GPU DeepSpeed TP (94.11 tok/s) & Lossless 3B+1B Speculative Decoding",
+        "hfSandboxTab": False,
+        "kpis": [
+            {"val": "94.11 tok/s", "lbl": "4-GPU DeepSpeed TP", "sub": "0.2633 s Mean · 95.34 tok/s PP"},
+            {"val": "-56.4% VRAM", "lbl": "4-bit NF4 Isolated Peak", "sub": "1,041.3 MB Peak (965.1 MB Wts)"},
+            {"val": "-32.2% P99", "lbl": "GQA KV-Cache Tail Cut", "sub": "0.5941 s Mean · 0 ROUGE Loss"},
+            {"val": "0.2187 R1", "lbl": "Lossless 3B+1B Speculative", "sub": "24.56 tok/s @ K=3 (+4.0%)"}
+        ],
+        "readiness": [
+            {"pillar": "Stage-Isolated VRAM Hygiene", "status": "1,041.3 MB NF4", "detail": "Enforces `del; gc.collect(); empty_cache(); reset_peak_memory_stats()` between all 9 stages so Peak VRAM reflects true single-stage footprint."},
+            {"pillar": "Weight-Tied Pruning Guard", "status": "LM_HEAD SAFE", "detail": "`compression.py` excludes weight-tied `lm_head` (`[128256, 2048]`) during 30% L1 pruning across 112 layers, avoiding `~500 MB` mask duplication."},
+            {"pillar": "DeepSpeed Inference TP", "status": "94.11 TOK/S", "detail": "`parallelism.py` validates DeepSpeed `tp_size=4` injection specs (`589.28 MB/GPU`, `0.2633 s` mean latency vs `0.5941 s` single-GPU)."},
+            {"pillar": "Micro-Batched Pipeline", "status": "95.34 TOK/S", "detail": "Demonstrates why `B=1` PP stalls (`39.23 tok/s`) on sequential transfers while `B=16, mbs=4` scales to `95.34 tok/s`."},
+            {"pillar": "Lossless Speculative K-Sweep", "status": "K=3 -> 24.56 T/S", "detail": "`benchmarks/k_sweep.json` sweeps `K={3,5,8}`, proving exact target `Llama-3.2-3B` quality (`0.2187` R1) with `1B` draft acceleration."},
+            {"pillar": "CPU-Offline CI Verification", "status": "7/7 PASS", "detail": "Tests weight-tying pointer safety, contiguous device maps, K-sweep schemas, and `pulsewire` CLI offline."}
+        ],
+        "happyPath": [
+            "`dataset.py` deterministically filters `209,527 -> 189,814` HuffPost pairs (`seed=42`, `N=50` split) with `MAX_NEW_TOKENS=25`.",
+            "`compression.py` applies GQA KV-caching (`-32.2%` P99), weight-tied safe L1 pruning, and `bitsandbytes` INT8/NF4 configs.",
+            "`parallelism.py` & `speculative.py` evaluate 4-GPU DeepSpeed TP/PP sharding and `3B+1B` speculative draft lookahead `K` sweeps.",
+            "`pulsewire report` and `simulate-parallel` emit verified `v1.1.0` T4 telemetry from `benchmarks/`."
+        ],
+        "failurePath": [
+            "Naive 30% L1 unstructured pruning without fine-tuning collapses `ROUGE-1` by `54.4%` (`0.1868 -> 0.0851`) with `0 ms` dense cuBLAS speedup.",
+            "Running `bitsandbytes` INT8 at `BS=1` on Turing T4 doubles latency (`1.9147 s`) from dequantization overhead—documented in production ADRs.",
+            "Tests fail if `lm_head` weight-tying pointer is broken or pipeline stage layer boundaries skip/duplicate layers."
+        ],
+        "features": [
+            {"cat": "Compression & Pruning", "title": "Weight-Tied `lm_head` Guard & PTQ Configs", "desc": "Prunes 112 transformer linear layers while preserving `embed_tokens`/`lm_head` shared storage (~500 MB saved) and configuring INT8/NF4 PTQ.", "files": ["src/pulsewire/compression.py", "src/pulsewire/dataset.py"]},
+            {"cat": "Distributed Serving", "title": "DeepSpeed 4-GPU Tensor & Pipeline Parallelism", "desc": "Builds contiguous layer device maps, validates `tp_size=4` DeepSpeed configs, and models micro-batched PP schedules (`B=16, mbs=4`).", "files": ["src/pulsewire/parallelism.py", "docs/technical_report.md"]},
+            {"cat": "Speculative Decoding", "title": "Lossless `3B Target + 1B Draft` K-Sweep Engine", "desc": "Evaluates `K={3,5,8}` speculative decoding lookahead budgets preserving exact `0.2187` target ROUGE-1.", "files": ["src/pulsewire/speculative.py", "benchmarks/k_sweep.json"]},
+            {"cat": "Telemetry & CLI", "title": "Stage-Isolated Benchmark Loader & CLI", "desc": "Parses `benchmark_summary.csv` and exposes `report`, `device-map`, and `simulate-parallel` CLI commands.", "files": ["src/pulsewire/telemetry.py", "src/pulsewire/cli.py", "benchmarks/benchmark_summary.csv"]},
+            {"cat": "Continuous Verification", "title": "CPU-Offline Pytest Gates for Tensor/Weight Invariants", "desc": "Verifies weight-tying pointers, non-overlapping PP partitions, DeepSpeed TP specs, and CSV/JSON telemetry integrity.", "files": ["tests/test_compression_and_parallelism.py", "tests/test_telemetry_and_cli.py", ".github/workflows/ci.yml"]}
+        ],
+        "adrs": [
+            {"decision": "ADR-001 · Excluding Weight-Tied `lm_head` From Pruning", "naive": "Pruning `lm_head` alongside decoder linear layers, detaching shared weights and duplicating `~500 MB` VRAM.", "prod": "Explicitly skipping `lm_head` preserves the shared `[128256, 2048]` tensor pointer."},
+            {"decision": "ADR-002 · TensorRT-LLM / AWQ vs. `bitsandbytes` INT8 at `BS=1`", "naive": "Shipping `LLM.int8()` for single-stream latency SLAs on T4 (`1.9147 s` dequant overhead).", "prod": "Recommends FP16 / INT8-AWQ on TensorRT-LLM + Triton in-flight batching for Tier-1 (`<0.6s`) and `3B+1B` speculative for Tier-2."},
+            {"decision": "ADR-003 · Micro-Batched Pipeline Parallelism vs. `B=1` Sequential", "naive": "Evaluating 4-GPU PP only at `B=1` (`39.23 tok/s`), misjudging multi-stage overhead.", "prod": "Micro-batching (`B=16, mbs=4`) hides bubble stalls and scales throughput to `95.34 tok/s`."}
+        ],
+        "ciGates": "GitHub Actions (`ci.yml`) executes all `7/7` offline CPU `pytest` gates across weight-tying, device-map, dataset, and CLI suites."
+    },
+    "vericount-grpo-verifiable-reasoning-rl": {
+        "kicker": "FLAGSHIP #7 · REASONING RL POST-TRAINING (RLVR)",
+        "tagline": "Reinforcement Learning with Verifiable Rewards (GRPO) Post-Training Engine on Qwen2.5-3B Using Unsloth 4-bit QLoRA (`r=64`), `vLLM` Rollouts & 5 Deterministic Reward Functions (68.6% -> 92.3% Accuracy)",
+        "hfSandboxTab": False,
+        "kpis": [
+            {"val": "68.6 -> 92.3%", "lbl": "Implied Reasoning Acc", "sub": "+23.7 pp Over 125 GRPO Steps"},
+            {"val": "0.985", "lbl": "Stepwise Count Reward", "sub": "-0.155 -> +1.106 Spelling"},
+            {"val": "1.000", "lbl": "XML Format Compliance", "sub": "<reasoning> / <answer> Schema"},
+            {"val": "KL = 0.203", "lbl": "Bounded Policy Drift", "sub": "4-bit QLoRA r=64 + vLLM"}
+        ],
+        "readiness": [
+            {"pillar": "Zero-Reward-Model RLVR", "status": "5 REWARD GATES", "detail": "`rewards.py` replaces expensive neural reward models with 5 deterministic regex/multiset functions (`format`, `answer`, `counting`, `spelling`, `length`)."},
+            {"pillar": "Sub-Word Tokenization Fix", "status": "92.3% ACCURACY", "detail": "Breaks BPE blindness on character counting (`68.6% -> 92.3%`) by rewarding explicit letter-by-letter reasoning steps (`0.985`)."},
+            {"pillar": "Memory-Efficient Post-Training", "status": "QLORA r=64", "detail": "`trainer.py` + `adapter_config.json` configure 4-bit NF4 QLoRA (`r=64, alpha=64`) co-located with `vLLM` PagedAttention rollouts on a single GPU."},
+            {"pillar": "Controlled Policy Divergence", "status": "KL = 0.203", "detail": "25-step windowed telemetry in `benchmarks/training_metrics_125steps.csv` confirms smooth reward convergence (`2.718 -> 5.344`) without reward hacking."},
+            {"pillar": "Offline Reward & CLI CI", "status": "VERIFIED CI", "detail": "GitHub Actions validates all 5 reward functions, synthetic dataset formatting, convergence telemetry, and `vericount` CLI offline."}
+        ],
+        "happyPath": [
+            "`dataset.py` builds deterministic character-counting & spelling prompts enforcing `<reasoning>...</reasoning><answer>...</answer>` XML tags.",
+            "`trainer.py` generates `8` candidate completions per prompt via `vLLM` using Unsloth `Qwen2.5-3B-Instruct` (`4-bit QLoRA r=64`).",
+            "`rewards.py` scores all 5 deterministic verifiable reward signals and computes group-relative advantages (GRPO) without a critic network.",
+            "`telemetry.py` & `vericount audit-telemetry` verify windowed convergence across Steps `1..125`."
+        ],
+        "failurePath": [
+            "Omitting stepwise spelling consistency (`spelling` reward) allows models to guess answers without valid intermediate character traces—caught by `-0.155 -> +1.106` curve.",
+            "Malformed XML tags or extra prose outside `<answer>` receive `0.0` format reward and fail `test_rewards.py` unit assertions."
+        ],
+        "features": [
+            {"cat": "Verifiable Rewards", "title": "Five Deterministic Regex & Multiset Reward Functions", "desc": "Scores exact XML schema, final integer match, stepwise character enumeration, spelling consistency, and length discipline.", "files": ["src/vericount/rewards.py", "tests/test_rewards.py"]},
+            {"cat": "GRPO + vLLM Trainer", "title": "Unsloth 4-bit QLoRA (`r=64`) GRPO Pipeline", "desc": "Wires `TRL GRPOTrainer` with `vLLM` fast rollout generation and tracked LoRA adapter hyperparameters.", "files": ["src/vericount/trainer.py", "configs/grpo_lora_adapter/adapter_config.json", "configs/grpo_lora_adapter/trainer_card.md"]},
+            {"cat": "Prompt & Data Engine", "title": "XML Reasoning Prompt & Verifiable Dataset Builder", "desc": "Constructs balanced character-counting tasks with ground-truth letter multisets for deterministic reward scoring.", "files": ["src/vericount/dataset.py", "tests/test_dataset.py"]},
+            {"cat": "Convergence Telemetry", "title": "125-Step Windowed Audit & CLI", "desc": "Aggregates reward, KL divergence, and implied accuracy across training windows via `vericount audit-telemetry`.", "files": ["src/vericount/telemetry.py", "src/vericount/cli.py", "benchmarks/training_metrics_125steps.csv"]},
+            {"cat": "Continuous Verification", "title": "CPU-Offline Pytest Suite for Rewards & CLI", "desc": "Verifies edge-case reward scoring, XML parsing, dataset structure, and telemetry aggregation in GitHub Actions.", "files": ["tests/test_telemetry_and_cli.py", ".github/workflows/ci.yml"]}
+        ],
+        "adrs": [
+            {"decision": "ADR-001 · GRPO Verifiable Rewards vs. PPO Critic + Neural Reward Model", "naive": "Training a separate 3B reward model + PPO value critic, doubling VRAM and introducing reward-hacking drift.", "prod": "Group Relative Policy Optimization (GRPO) scores rollouts with 5 deterministic Python verifiers—cutting VRAM and guaranteeing zero reward-model noise."},
+            {"decision": "ADR-002 · Stepwise Spelling + Count Shaper vs. Outcome-Only Reward", "naive": "Rewarding only the final number, letting BPE tokenization errors persist in `<reasoning>`.", "prod": "Combining `counting` (`0.985`) + `spelling` (`1.106`) rewards teaches explicit character-by-character verification."}
+        ],
+        "ciGates": "GitHub Actions (`ci.yml`) runs offline `pytest` across all 5 verifiable reward functions, dataset builders, telemetry audits, and CLI subcommands."
     }
 }
 

@@ -407,6 +407,126 @@ function initSimulator() {
         `Multi-Turn Harness Token Reduction: 56.8%`,
         75
       );
+    } else if (simType === "voxcoach") {
+      const agents = Number(document.getElementById("simTrainees")?.value || 400);
+      const hrs = Number(document.getElementById("simHrsSaved")?.value || 8);
+
+      const supHoursYr = agents * hrs;
+      const turnsScreenedYr = agents * 12;
+
+      renderSimCards(
+        [
+          {
+            val: `${fmtInt(supHoursYr)} hrs / yr`,
+            lbl: "Senior Supervisor Roleplay Saved",
+            sub: "24/7 Stateful Gemini 2.5 Customer Sim"
+          },
+          {
+            val: `${fmtInt(turnsScreenedYr)} turns`,
+            lbl: "4-Modality Guardrail Inspections",
+            sub: "Text · Image · Audio ASR · Video"
+          },
+          {
+            val: "0 Bytes PII",
+            lbl: "Pre-Inference Leak Exposure",
+            sub: "100% Audio/Image Flag · 55/55 CI Gates"
+          }
+        ],
+        `Multimodal Guardrail Interception: 100% (Txt / Img / Audio)`,
+        `Arize Phoenix Session Correlation: 100% (:6006)`,
+        90
+      );
+    } else if (simType === "pulmoscan") {
+      const scansMo = Number(document.getElementById("simScans")?.value || 500000);
+      const gpuRate = Number(document.getElementById("simGpuRate")?.value || 550);
+
+      const baseHoursMo = scansMo / 1245 / 3600;
+      const optHoursMo = scansMo / 27295.79 / 3600;
+      const gpuSavingsYr = Math.max(1200, (baseHoursMo - optHoursMo) * (gpuRate / 730) * 12 * 10);
+
+      renderSimCards(
+        [
+          {
+            val: "21.9x Faster",
+            lbl: "ONNX FP16 vs ResNet-18 Throughput",
+            sub: "27,295.79 sps vs 1,245 sps (BS=64)"
+          },
+          {
+            val: "2.77 MB / 0.83 ms",
+            lbl: "Deployable ONNX Footprint & BS=1",
+            sub: "-98.46% FLOPs · 15.25 MB Peak GPU"
+          },
+          {
+            val: `${fmtUsd(gpuSavingsYr)} / yr`,
+            lbl: "Compute Fleet Capacity Reclaimed",
+            sub: "98.97% Clinical Sensitivity Preserved"
+          }
+        ],
+        `FLOPs Reduction: -98.46% (1.819 -> 0.0281 GFLOPs)`,
+        `5/5 Clinical & Edge SLAs Verified`,
+        95
+      );
+    } else if (simType === "pulsewire") {
+      const tokM = Number(document.getElementById("simTokensM")?.value || 150);
+      const gpuHr = Number(document.getElementById("simGpuHr")?.value || 0.55);
+
+      const baseHrsYr = ((tokM * 1e6) / 33.54 / 3600) * 12;
+      const tpHrsYr = ((tokM * 1e6) / 94.11 / 3600) * 12;
+      const netSavedYr = Math.max(0, (baseHrsYr - tpHrsYr) * gpuHr);
+
+      renderSimCards(
+        [
+          {
+            val: `${fmtUsd(netSavedYr)} / yr`,
+            lbl: "Annual T4 Compute Cost Reduced",
+            sub: "94.11 tok/s DeepSpeed TP vs 33.54 Base"
+          },
+          {
+            val: "-56.4% VRAM",
+            lbl: "4-bit NF4 Isolated Peak Footprint",
+            sub: "1,041.3 MB Peak (589.3 MB/GPU TP)"
+          },
+          {
+            val: "0.2187 R1",
+            lbl: "Lossless Speculative 3B+1B Quality",
+            sub: "24.56 tok/s @ K=3 (+4.0% Speedup)"
+          }
+        ],
+        `DeepSpeed 4-GPU TP Speedup: 2.81x (94.11 tok/s)`,
+        `KV-Cache P99 Tail Latency Cut: -32.2%`,
+        84
+      );
+    } else if (simType === "vericount") {
+      const tasksMo = Number(document.getElementById("simTasksMo")?.value || 1000000);
+      const frontierPer1k = Number(document.getElementById("simFrontierCost")?.value || 4.5);
+
+      const frontierYr = (tasksMo / 1000) * frontierPer1k * 12;
+      const selfHostYr = (tasksMo / 1000) * 0.25 * 12;
+      const savedYr = Math.max(0, frontierYr - selfHostYr);
+      const pctCut = frontierYr > 0 ? (savedYr / frontierYr) * 100 : 0;
+
+      renderSimCards(
+        [
+          {
+            val: `${fmtUsd(savedYr)} / yr`,
+            lbl: "Reasoning API COGS Eliminated",
+            sub: `${pctCut.toFixed(1)}% Cut vs $${frontierPer1k.toFixed(2)}/1k Frontier`
+          },
+          {
+            val: "92.3% Acc",
+            lbl: "Post-GRPO Verifiable Accuracy",
+            sub: "+23.7 pp From 68.6% Qwen2.5-3B Base"
+          },
+          {
+            val: "1.000 XML",
+            lbl: "Strict Output Schema Compliance",
+            sub: "0.985 Step Count · KL = 0.203"
+          }
+        ],
+        `Self-Hosted 3B vLLM Cost: ${fmtUsd(selfHostYr)}/yr`,
+        `Frontier Reasoning API Cost: ${fmtUsd(frontierYr)}/yr`,
+        pctCut
+      );
     }
   };
 

@@ -317,6 +317,86 @@
           <div>
             <div class="fl-top mono">
               <span class="fl-rank">FLAGSHIP #4</span>
+              <span class="fl-domain">Multimodal AI Guardrails &amp; Observability</span>
+            </div>
+            <h3 class="fl-title"><a href="projects/voxcoach-multimodal-coaching-simulator/">VoxCoach: 4-Modality Coaching &amp; Guardrail Simulator</a></h3>
+            <p class="fl-desc">Zero-trust multimodal customer service simulator (Text, Image, Audio ASR+PII, Video) pairing HTTPBearer FastAPI guardrails with Pydantic AI, Gemini 2.5, Gradio 5, and Arize Phoenix OTel traces.</p>
+            <div class="fl-metrics mono">
+              <span class="fl-chip">4 Modalities · 55/55 CI</span>
+              <span class="fl-chip">100% Txt/Img/Aud Flag</span>
+              <span class="fl-chip">Phoenix OTel (:6006)</span>
+            </div>
+          </div>
+          <div class="fl-actions">
+            <a href="projects/voxcoach-multimodal-coaching-simulator/" class="btn btn-primary btn-sm">Tech Architecture →</a>
+            <a href="projects/voxcoach-multimodal-coaching-simulator/business/" class="btn btn-secondary btn-sm">Business Value &amp; ROI →</a>
+          </div>
+        </article>
+
+        <article class="flagship-row-card">
+          <div>
+            <div class="fl-top mono">
+              <span class="fl-rank">FLAGSHIP #5</span>
+              <span class="fl-domain">Hardware-Aware Medical Vision &amp; FP16 ONNX</span>
+            </div>
+            <h3 class="fl-title"><a href="projects/pulmoscan-hardware-aware-onnx-radiology/">PulmoScan: Hardware-Aware Radiology &amp; ONNX Suite</a></h3>
+            <p class="fl-desc">Eliminates 224×224 upsampling bloat, substitutes depthwise-separable convs + export-safe channels_last hooks, and compiles to a 2.77 MB FP16 ONNX model meeting 5/5 clinical SLAs.</p>
+            <div class="fl-metrics mono">
+              <span class="fl-chip">-98.46% FLOPs (2.77 MB)</span>
+              <span class="fl-chip">0.828 ms BS=1 · 27k sps</span>
+              <span class="fl-chip">98.97% Sensitivity</span>
+            </div>
+          </div>
+          <div class="fl-actions">
+            <a href="projects/pulmoscan-hardware-aware-onnx-radiology/" class="btn btn-primary btn-sm">Tech Architecture →</a>
+            <a href="projects/pulmoscan-hardware-aware-onnx-radiology/business/" class="btn btn-secondary btn-sm">Business Value &amp; ROI →</a>
+          </div>
+        </article>
+
+        <article class="flagship-row-card">
+          <div>
+            <div class="fl-top mono">
+              <span class="fl-rank">FLAGSHIP #6</span>
+              <span class="fl-domain">GPU LLM Inference &amp; Distributed Serving</span>
+            </div>
+            <h3 class="fl-title"><a href="projects/pulsewire-llm-inference-acceleration-engine/">PulseWire: Llama-3.2 Inference Acceleration Engine</a></h3>
+            <p class="fl-desc">9-stage T4 acceleration suite benchmarking GQA KV-caching, lm_head-safe L1 pruning, stage-isolated 4-bit NF4, 4-GPU DeepSpeed Tensor Parallelism, and lossless 3B+1B speculative decoding.</p>
+            <div class="fl-metrics mono">
+              <span class="fl-chip">94.11 tok/s DeepSpeed TP</span>
+              <span class="fl-chip">-56.4% NF4 Peak VRAM</span>
+              <span class="fl-chip">0.2187 R1 Speculative</span>
+            </div>
+          </div>
+          <div class="fl-actions">
+            <a href="projects/pulsewire-llm-inference-acceleration-engine/" class="btn btn-primary btn-sm">Tech Architecture →</a>
+            <a href="projects/pulsewire-llm-inference-acceleration-engine/business/" class="btn btn-secondary btn-sm">Business Value &amp; ROI →</a>
+          </div>
+        </article>
+
+        <article class="flagship-row-card">
+          <div>
+            <div class="fl-top mono">
+              <span class="fl-rank">FLAGSHIP #7</span>
+              <span class="fl-domain">Reasoning RL Post-Training (vLLM · QLoRA · GRPO)</span>
+            </div>
+            <h3 class="fl-title"><a href="projects/vericount-grpo-verifiable-reasoning-rl/">VeriCount: GRPO Verifiable-Reward Post-Training</a></h3>
+            <p class="fl-desc">Applies Unsloth 4-bit QLoRA (r=64), vLLM PagedAttention rollouts, and 5 deterministic verifiable rewards to lift Qwen2.5-3B character reasoning without a neural reward model.</p>
+            <div class="fl-metrics mono">
+              <span class="fl-chip">68.6% → 92.3% Acc</span>
+              <span class="fl-chip">1.000 XML Format</span>
+              <span class="fl-chip">KL = 0.203</span>
+            </div>
+          </div>
+          <div class="fl-actions">
+            <a href="projects/vericount-grpo-verifiable-reasoning-rl/" class="btn btn-primary btn-sm">Tech Architecture →</a>
+            <a href="projects/vericount-grpo-verifiable-reasoning-rl/business/" class="btn btn-secondary btn-sm">Business Value &amp; ROI →</a>
+          </div>
+        </article>
+
+        <article class="flagship-row-card">
+          <div>
+            <div class="fl-top mono">
+              <span class="fl-rank">FLAGSHIP #8</span>
               <span class="fl-domain">Regulated FinTech &amp; Statutory Compliance</span>
             </div>
             <h3 class="fl-title"><a href="projects/trace-aml-sar-compliance-engine/">TRACE: BSA/AML &amp; FinCEN SAR Compliance Engine</a></h3>
@@ -336,27 +416,7 @@
         <article class="flagship-row-card">
           <div>
             <div class="fl-top mono">
-              <span class="fl-rank">FLAGSHIP #5</span>
-              <span class="fl-domain">Cloud AI Security, IAM &amp; Incident Response</span>
-            </div>
-            <h3 class="fl-title"><a href="projects/bedrock-rag-threat-modeling-guardrails/">AWS Bedrock RAG Threat Modeling &amp; Guardrails</a></h3>
-            <p class="fl-desc">Enterprise security hardening for Amazon Bedrock &amp; Claude: STRIDE-ML threat matrix, SHA-256 ML-BOM, IAM Explicit-Deny lockdown, and a 15-minute CloudWatch kill-switch playbook.</p>
-            <div class="fl-metrics mono">
-              <span class="fl-chip">36/36 Red-Team Blocked</span>
-              <span class="fl-chip">IAM Explicit-Deny</span>
-              <span class="fl-chip">15-Min IR SLA</span>
-            </div>
-          </div>
-          <div class="fl-actions">
-            <a href="projects/bedrock-rag-threat-modeling-guardrails/" class="btn btn-primary btn-sm">Tech Architecture →</a>
-            <a href="projects/bedrock-rag-threat-modeling-guardrails/business/" class="btn btn-secondary btn-sm">Business Value &amp; ROI →</a>
-          </div>
-        </article>
-
-        <article class="flagship-row-card">
-          <div>
-            <div class="fl-top mono">
-              <span class="fl-rank">FLAGSHIP #6</span>
+              <span class="fl-rank">FLAGSHIP #9</span>
               <span class="fl-domain">AI Governance, Fairness &amp; EU AI Act</span>
             </div>
             <h3 class="fl-title"><a href="projects/clinical-ai-governance-fairness-audit/">CarePulse: Clinical AI Fairness &amp; EU AI Act Audit</a></h3>
@@ -370,26 +430,6 @@
           <div class="fl-actions">
             <a href="projects/clinical-ai-governance-fairness-audit/" class="btn btn-primary btn-sm">Tech Architecture →</a>
             <a href="projects/clinical-ai-governance-fairness-audit/business/" class="btn btn-secondary btn-sm">Business Value &amp; ROI →</a>
-          </div>
-        </article>
-
-        <article class="flagship-row-card">
-          <div>
-            <div class="fl-top mono">
-              <span class="fl-rank">FLAGSHIP #7</span>
-              <span class="fl-domain">Claude Evaluation, Calibration &amp; Harness FinOps</span>
-            </div>
-            <h3 class="fl-title"><a href="projects/claude-extraction-eval-observability/">Claude Extraction Eval, Calibration &amp; Harness Suite</a></h3>
-            <p class="fl-desc">Three-package monorepo catching overconfident hallucinations via sliced Brier calibration, deterministic mortgage YTD math gates, 1-call missing-source halts, and context compression.</p>
-            <div class="fl-metrics mono">
-              <span class="fl-chip">104/104 Pytests</span>
-              <span class="fl-chip">-75% Retry Waste</span>
-              <span class="fl-chip">-56.8% Context Tokens</span>
-            </div>
-          </div>
-          <div class="fl-actions">
-            <a href="projects/claude-extraction-eval-observability/" class="btn btn-primary btn-sm">Tech Architecture →</a>
-            <a href="projects/claude-extraction-eval-observability/business/" class="btn btn-secondary btn-sm">Business Value &amp; ROI →</a>
           </div>
         </article>
       </div>

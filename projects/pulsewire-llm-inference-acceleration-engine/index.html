@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseWire: LLM Inference Acceleration &amp; Speculative Engine — Production Architecture Case Study | Amit Kumar</title>
+  <meta name="description" content="9-Stage Llama-3.2 (`1B` &amp; `3B`) Acceleration Suite (`v1.1.0`): KV-Caching (-32.2% P99), lm_head-Safe L1 Pruning, 4-bit NF4 (-56.4% Peak VRAM), 4-GPU DeepSpeed TP (94.11 tok/s) &amp; Lossless 3B+1B Speculative Decoding" />
+  <meta name="author" content="Amit Kumar" />
+  <link rel="canonical" href="https://kenseiamit.github.io/projects/pulsewire-llm-inference-acceleration-engine/" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://kenseiamit.github.io/projects/pulsewire-llm-inference-acceleration-engine/" />
+  <meta property="og:title" content="PulseWire: LLM Inference Acceleration &amp; Speculative Engine — Production Architecture Case Study | Amit Kumar" />
+  <meta property="og:description" content="9-Stage Llama-3.2 (`1B` &amp; `3B`) Acceleration Suite (`v1.1.0`): KV-Caching (-32.2% P99), lm_head-Safe L1 Pruning, 4-bit NF4 (-56.4% Peak VRAM), 4-GPU DeepSpeed TP (94.11 tok/s) &amp; Lossless 3B+1B Speculative Decoding" />
+  <meta property="og:image" content="https://kenseiamit.github.io/assets/og/pulsewire-llm-inference-acceleration-engine.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="PulseWire: LLM Inference Acceleration &amp; Speculative Engine — Production Architecture Case Study | Amit Kumar" />
+  <meta name="twitter:description" content="9-Stage Llama-3.2 (`1B` &amp; `3B`) Acceleration Suite (`v1.1.0`): KV-Caching (-32.2% P99), lm_head-Safe L1 Pruning, 4-bit NF4 (-56.4% Peak VRAM), 4-GPU DeepSpeed TP (94.11 tok/s) &amp; Lossless 3B+1B Speculative Decoding" />
+  <meta name="twitter:image" content="https://kenseiamit.github.io/assets/og/pulsewire-llm-inference-acceleration-engine.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../../css/styles.css" />
+  <link rel="stylesheet" href="../../css/case-study.css" />
+</head>
+<body data-default-view="tech" data-slug="pulsewire-llm-inference-acceleration-engine" data-proj-prefix="..">
+  <header class="site-header">
+    <div class="container nav-inner">
+      <div class="cs-breadcrumb">
+        <a href="../../" class="brand" style="gap:10px;">
+          <span class="brand-mark mono" style="width:32px;height:32px;font-size:0.8rem;">AK</span>
+          <span>Home</span>
+        </a>
+        <span>/</span>
+        <a href="../../portfolio/" class="mono">portfolio</a>
+        <span>/</span>
+        <strong class="mono" style="color:var(--text-primary);">pulsewire-llm-inference-acceleration-engine</strong>
+      </div>
+
+      <div class="nav-actions">
+        <div class="cs-switcher">
+          <select id="flagshipSelect" class="cs-select mono" aria-label="Switch Flagship Case Study">
+            <option value="guarded-salesops-agent-runtime" >#1 · Guarded SalesOps Agent Runtime</option>
+<option value="rag-gateway-eval-cost-controls" >#2 · Production RAG Gateway &amp; Cost Controls</option>
+<option value="multi-agent-banking-system" >#3 · Multi-Agent Banking System (A2A + LangGraph)</option>
+<option value="voxcoach-multimodal-coaching-simulator" >#4 · VoxCoach: Multimodal Coaching &amp; Guardrail Simulator</option>
+<option value="pulmoscan-hardware-aware-onnx-radiology" >#5 · PulmoScan: Hardware-Aware Medical Vision &amp; FP16 ONNX</option>
+<option value="pulsewire-llm-inference-acceleration-engine" selected>#6 · PulseWire: LLM Inference Acceleration &amp; Speculative Engine</option>
+<option value="vericount-grpo-verifiable-reasoning-rl" >#7 · VeriCount: GRPO Verifiable-Reward Post-Training Engine</option>
+<option value="trace-aml-sar-compliance-engine" >#8 · TRACE: FinCEN AML &amp; SAR Compliance Engine</option>
+<option value="clinical-ai-governance-fairness-audit" >#9 · CarePulse: Clinical AI Governance &amp; EU AI Act Audit</option>
+          </select>
+        </div>
+        <button type="button" class="icon-btn" id="copyPageUrlBtn" title="Copy shareable link for active view">Share URL</button>
+        <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Toggle theme"><span id="themeIcon">☾</span></button>
+        <a href="https://github.com/kenseiAmit/pulsewire-llm-inference-acceleration-engine" target="_blank" rel="noopener" class="btn btn-primary btn-sm">GitHub Repo ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="cs-hero">
+    <div class="container">
+      <div class="cs-badge-row">
+        <span class="cs-rank-pill mono" data-lens-block="tech" >FLAGSHIP #6 · GPU LLM INFERENCE &amp; SERVING</span>
+        <span class="cs-rank-pill cs-rank-pill-biz mono" data-lens-block="business" hidden>BUSINESS VALUE &amp; ROI · SELF-HOSTED GPU SERVING &amp; VRAM FINOPS</span>
+        <a href="https://github.com/kenseiAmit/pulsewire-llm-inference-acceleration-engine/actions/workflows/ci.yml" target="_blank" rel="noopener" class="pill pill-ci mono">✓ GitHub Actions CI Passing ↗</a>
+        <span class="pill mono" style="background:var(--bg-subtle);border:1px solid var(--border-subtle);color:var(--text-secondary);">MIT License · Python</span>
+      </div>
+
+      <h1 class="cs-title">PulseWire: LLM Inference Acceleration &amp; Speculative Engine</h1>
+      <p class="cs-subtitle" data-lens-block="tech" >9-Stage Llama-3.2 (<code class="inline-code">1B</code> &amp; <code class="inline-code">3B</code>) Acceleration Suite (<code class="inline-code">v1.1.0</code>): KV-Caching (-32.2% P99), lm_head-Safe L1 Pruning, 4-bit NF4 (-56.4% Peak VRAM), 4-GPU DeepSpeed TP (94.11 tok/s) &amp; Lossless 3B+1B Speculative Decoding</p>
+      <p class="cs-subtitle cs-subtitle-biz" data-lens-block="business" hidden>Unlocking 94.1 tok/s Multi-GPU Serving &amp; -56.4% VRAM Density Without Breaking Weight-Tied LLMs</p>
+
+      <div class="lens-tabs-bar" role="tablist" aria-label="Case Study Perspective">
+        <button
+          type="button"
+          role="tab"
+          aria-selected="true"
+          class="lens-tab-btn active"
+          data-switch-lens="tech"
+        >
+          <span class="lens-tab-icon">⚙</span>
+          <span>
+            <strong class="lens-tab-title">Technical Architecture &amp; Code</strong>
+            <small class="lens-tab-sub mono">Topology · 6 Source-Linked Features · ADRs · Traces</small>
+          </span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected="false"
+          class="lens-tab-btn lens-tab-biz "
+          data-switch-lens="business"
+        >
+          <span class="lens-tab-icon">📈</span>
+          <span>
+            <strong class="lens-tab-title">Business Value &amp; Unit Economics</strong>
+            <small class="lens-tab-sub mono">Feature → ROI Matrix · Interactive Simulator · Exec Brief</small>
+          </span>
+        </button>
+      </div>
+
+      <div class="hero-ctas" style="margin-bottom:18px;" data-lens-block="tech" >
+        <a href="https://github.com/kenseiAmit/pulsewire-llm-inference-acceleration-engine" target="_blank" rel="noopener" class="btn btn-primary">Inspect Source Code on GitHub ↗</a>
+        
+        <button type="button" class="btn btn-secondary" data-switch-lens="business">View Business Value &amp; ROI →</button>
+        <a href="#features" class="btn btn-ghost">6 Production Features ↓</a>
+      </div>
+
+      <div class="hero-ctas" style="margin-bottom:18px;" data-lens-block="business" hidden>
+        <a href="#biz-matrix" class="btn btn-primary">Feature → Business Value Matrix ↓</a>
+        <a href="#biz-simulator" class="btn btn-secondary">Interactive ROI Simulator ↓</a>
+        
+        <button type="button" class="btn btn-ghost" data-switch-lens="tech">← Inspect Technical Architecture</button>
+      </div>
+
+      <div class="stack-row" style="margin-bottom:0;">
+        <span class="stack-chip mono">PyTorch</span><span class="stack-chip mono">Transformers</span><span class="stack-chip mono">BitsAndBytes</span><span class="stack-chip mono">DeepSpeed</span><span class="stack-chip mono">Speculative Decoding</span><span class="stack-chip mono">Tensor Parallelism</span><span class="stack-chip mono">Python</span><span class="stack-chip mono">GitHub Actions</span>
+      </div>
+
+      <div class="cs-kpi-grid" data-lens-block="tech" >
+        
+        <div class="cs-kpi-card">
+          <div class="cs-kpi-val mono">94.11 tok/s</div>
+          <div class="cs-kpi-lbl">4-GPU DeepSpeed TP</div>
+          <div class="cs-kpi-sub mono">0.2633 s Mean · 95.34 tok/s PP</div>
+        </div>
+        
+
+        <div class="cs-kpi-card">
+          <div class="cs-kpi-val mono">-56.4% VRAM</div>
+          <div class="cs-kpi-lbl">4-bit NF4 Isolated Peak</div>
+          <div class="cs-kpi-sub mono">1,041.3 MB Peak (965.1 MB Wts)</div>
+        </div>
+        
+
+        <div class="cs-kpi-card">
+          <div class="cs-kpi-val mono">-32.2% P99</div>
+          <div class="cs-kpi-lbl">GQA KV-Cache Tail Cut</div>
+          <div class="cs-kpi-sub mono">0.5941 s Mean · 0 ROUGE Loss</div>
+        </div>
+        
+
+        <div class="cs-kpi-card">
+          <div class="cs-kpi-val mono">0.2187 R1</div>
+          <div class="cs-kpi-lbl">Lossless 3B+1B Speculative</div>
+          <div class="cs-kpi-sub mono">24.56 tok/s @ K=3 (+4.0%)</div>
+        </div>
+        
+      </div>
+
+      <div class="cs-kpi-grid" data-lens-block="business" hidden>
+        
+        <div class="cs-kpi-card biz-kpi-card">
+          <div class="cs-kpi-val mono">94.11 tok/s</div>
+          <div class="cs-kpi-lbl">4-GPU DeepSpeed TP Speed</div>
+          <div class="cs-kpi-sub mono">0.2633 s Mean · 95.34 tok/s PP</div>
+        </div>
+        
+
+        <div class="cs-kpi-card biz-kpi-card">
+          <div class="cs-kpi-val mono">-56.4%</div>
+          <div class="cs-kpi-lbl">4-bit NF4 Peak VRAM Cut</div>
+          <div class="cs-kpi-sub mono">1,041.3 MB vs 2,390.3 MB</div>
+        </div>
+        
+
+        <div class="cs-kpi-card biz-kpi-card">
+          <div class="cs-kpi-val mono">-32.2%</div>
+          <div class="cs-kpi-lbl">KV-Cache P99 Tail Cut</div>
+          <div class="cs-kpi-sub mono">0.8995 s -&gt; 0.6103 s (0 Loss)</div>
+        </div>
+        
+
+        <div class="cs-kpi-card biz-kpi-card">
+          <div class="cs-kpi-val mono">~500 MB</div>
+          <div class="cs-kpi-lbl">lm_head Duplication Saved</div>
+          <div class="cs-kpi-sub mono">Weight-Tied Pruning Guard</div>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <div class="container cs-layout">
+    <aside class="cs-toc" aria-label="Case Study Sections">
+      <div class="toc-lens-mini mono">
+        <button type="button" class="toc-lens-chip active" data-switch-lens="tech">⚙ Tech</button>
+        <button type="button" class="toc-lens-chip " data-switch-lens="business">📈 Business</button>
+      </div>
+
+      <div data-lens-block="tech" >
+        <div class="cs-toc-title mono">Technical Sections</div>
+        <nav class="cs-toc-nav" data-toc-nav="tech">
+          <a href="#readiness" class="active">01 · Production Readiness</a>
+          <a href="#topology">02 · Topology &amp; Lifecycles</a>
+          <a href="#features">03 · Technical Features (6)</a>
+          <a href="#adrs">04 · Architectural Decisions</a>
+          <a href="#telemetry">05 · Telemetry &amp; Traces</a>
+          <a href="#runbook">06 · Quick Start &amp; CI Gates</a>
+        </nav>
+      </div>
+
+      <div data-lens-block="business" hidden>
+        <div class="cs-toc-title mono">Business &amp; ROI Sections</div>
+        <nav class="cs-toc-nav" data-toc-nav="business">
+          <a href="#biz-summary" class="active">01 · Executive Value Brief</a>
+          <a href="#biz-problem">02 · Pilot Trap vs. Production</a>
+          <a href="#biz-matrix">03 · Feature → Value Matrix</a>
+          <a href="#biz-flow">04 · Value-Chain Flow</a>
+          <a href="#biz-simulator">05 · Unit-Economics Simulator</a>
+          <a href="#biz-stakeholders">06 · Stakeholder Sign-Off</a>
+        </nav>
+      </div>
+
+      <div class="cs-toc-links">
+        <a href="https://github.com/kenseiAmit/pulsewire-llm-inference-acceleration-engine" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" style="justify-content:center;">View Repository ↗</a>
+        <a href="../../#flagships" class="btn btn-ghost btn-sm" style="justify-content:center;">← Home &amp; 7 Flagships</a>
+        <a href="../../portfolio/" class="btn btn-ghost btn-sm" style="justify-content:center;">Full Portfolio (32) →</a>
+      </div>
+    </aside>
+
+    <main class="cs-main" data-lens-panel="tech" >
+      <!-- 01. Production Readiness Scorecard -->
+      <section class="cs-section" id="readiness">
+        <div class="cs-sec-hdr">
+          <div class="cs-sec-kicker mono">01 · Production Engineering Scorecard</div>
+          <h2 class="cs-sec-title">Six-Pillar Production Readiness Matrix</h2>
+          <p class="cs-sec-desc">How this system enforces security, observability, fault isolation, unit economics, and automated verification beyond notebook prototypes.</p>
+        </div>
+        <div class="readiness-grid">
+          
+        <div class="readiness-card">
+          <div class="readiness-top">
+            <span class="readiness-pillar mono">Stage-Isolated VRAM Hygiene</span>
+            <span class="readiness-status mono">✓ 1,041.3 MB NF4</span>
+          </div>
+          <p class="readiness-detail">Enforces <code class="inline-code">del; gc.collect(); empty_cache(); reset_peak_memory_stats()</code> between all 9 stages so Peak VRAM reflects true single-stage footprint.</p>
+        </div>
+        
+
+        <div class="readiness-card">
+          <div class="readiness-top">
+            <span class="readiness-pillar mono">Weight-Tied Pruning Guard</span>
+            <span class="readiness-status mono">✓ LM_HEAD SAFE</span>
+          </div>
+          <p class="readiness-detail"><code class="inline-code">compression.py</code> excludes weight-tied <code class="inline-code">lm_head</code> (<code class="inline-code">[128256, 2048]</code>) during 30% L1 pruning across 112 layers, avoiding <code class="inline-code">~500 MB</code> mask duplication.</p>
+        </div>
+        
+
+        <div class="readiness-card">
+          <div class="readiness-top">
+            <span class="readiness-pillar mono">DeepSpeed Inference TP</span>
+            <span class="readiness-status mono">✓ 94.11 TOK/S</span>
+          </div>
+          <p class="readiness-detail"><code class="inline-code">parallelism.py</code> validates DeepSpeed <code class="inline-code">tp_size=4</code> injection specs (<code class="inline-code">589.28 MB/GPU</code>, <code class="inline-code">0.2633 s</code> mean latency vs <code class="inline-code">0.5941 s</code> single-GPU).</p>
+        </div>
+        
+
+        <div class="readiness-card">
+          <div class="readiness-top">
+            <span class="readiness-pillar mono">Micro-Batched Pipeline</span>
+            <span class="readiness-status mono">✓ 95.34 TOK/S</span>
+          </div>
+          <p class="readiness-detail">Demonstrates why <code class="inline-code">B=1</code> PP stalls (<code class="inline-code">39.23 tok/s</code>) on sequential transfers while <code class="inline-code">B=16, mbs=4</code> scales to <code class="inline-code">95.34 tok/s</code>.</p>
+        </div>
+        
+
+        <div class="readiness-card">
+          <div class="readiness-top">
+            <span class="readiness-pillar mono">Lossless Speculative K-Sweep</span>
+            <span class="readiness-status mono">✓ K=3 -&gt; 24.56 T/S</span>
+          </div>
+          <p class="readiness-detail"><code class="inline-code">benchmarks/k_sweep.json</code> sweeps <code class="inline-code">K={3,5,8}</code>, proving exact target <code class="inline-code">Llama-3.2-3B</code> quality (<code class="inline-code">0.2187</code> R1) with <code class="inline-code">1B</code> draft acceleration.</p>
+        </div>
+        
+
+        <div class="readiness-card">
+          <div class="readiness-top">
+            <span class="readiness-pillar mono">CPU-Offline CI Verification</span>
+            <span class="readiness-status mono">✓ 7/7 PASS</span>
+          </div>
+          <p class="readiness-detail">Tests weight-tying pointer safety, contiguous device maps, K-sweep schemas, and <code class="inline-code">pulsewire</code> CLI offline.</p>
+        </div>
+        
+        </div>
+      </section>
+
+      <!-- 02. System Architecture Topology & Lifecycles -->
+      <section class="cs-section" id="topology">
+        <div class="cs-sec-hdr">
+          <div class="cs-sec-kicker mono">02 · Architecture &amp; Control Flow</div>
+          <h2 class="cs-sec-title">System Topology &amp; Failure-Mode Lifecycles</h2>
+          <p class="cs-sec-desc">End-to-end execution graph paired with nominal request flow and adversarial / degraded fault-handling paths.</p>
+        </div>
+
+        
+        <figure class="gallery-figure" style="margin-bottom:22px;">
+          <a href="../../assets/telemetry/pulsewire-llm-inference-acceleration-engine.png" target="_blank" rel="noopener">
+            <img src="../../assets/telemetry/pulsewire-llm-inference-acceleration-engine.png" alt="PulseWire: LLM Inference Acceleration &amp; Speculative Engine Enterprise Cloud Architecture Blueprint" style="width:100%;display:block;" />
+          </a>
+          <figcaption class="gallery-caption mono">Enterprise Cloud Architecture Blueprint · pulsewire-llm-inference-acceleration-engine (Click for 2960×1760 Retina ↗)</figcaption>
+        </figure>
+        
+
+        
+        <div class="mermaid-stage" data-mermaid-src="flowchart LR
+    A[&quot;Llama-3.2-1B Baseline&lt;br/&gt;(0.7387s · 33.54 tok/s)&quot;] --&gt; B[&quot;GQA KV-Caching&lt;br/&gt;(0.5941s · -32.2% P99 · 41.71 tok/s)&quot;]
+    B --&gt; C[&quot;4-bit NF4 / 8-bit PTQ&lt;br/&gt;(1,041.3 MB -56.4% Peak VRAM)&quot;]
+    B --&gt; D[&quot;4-GPU DeepSpeed TP / PP&lt;br/&gt;(94.11 tok/s TP · 95.34 tok/s PP B=16)&quot;]
+    D --&gt; E[&quot;Speculative (3B + 1B K=3)&lt;br/&gt;(24.56 tok/s · 0.2187 ROUGE-1)&quot;]">
+          <pre class="mono" style="text-align:left;font-size:0.78rem;color:var(--text-muted);overflow:auto;">flowchart LR
+    A[&quot;Llama-3.2-1B Baseline&lt;br/&gt;(0.7387s · 33.54 tok/s)&quot;] --&gt; B[&quot;GQA KV-Caching&lt;br/&gt;(0.5941s · -32.2% P99 · 41.71 tok/s)&quot;]
+    B --&gt; C[&quot;4-bit NF4 / 8-bit PTQ&lt;br/&gt;(1,041.3 MB -56.4% Peak VRAM)&quot;]
+    B --&gt; D[&quot;4-GPU DeepSpeed TP / PP&lt;br/&gt;(94.11 tok/s TP · 95.34 tok/s PP B=16)&quot;]
+    D --&gt; E[&quot;Speculative (3B + 1B K=3)&lt;br/&gt;(24.56 tok/s · 0.2187 ROUGE-1)&quot;]</pre>
+        </div>
+        
+
+        <div class="lifecycle-grid">
+          <div class="lifecycle-box happy">
+            <h4 class="mono" style="color:var(--accent-emerald);">✓ Nominal Production Request Path</h4>
+            <ol class="lifecycle-list">
+              <li><code class="inline-code">dataset.py</code> deterministically filters <code class="inline-code">209,527 -&gt; 189,814</code> HuffPost pairs (<code class="inline-code">seed=42</code>, <code class="inline-code">N=50</code> split) with <code class="inline-code">MAX_NEW_TOKENS=25</code>.</li>
+<li><code class="inline-code">compression.py</code> applies GQA KV-caching (<code class="inline-code">-32.2%</code> P99), weight-tied safe L1 pruning, and <code class="inline-code">bitsandbytes</code> INT8/NF4 configs.</li>
+<li><code class="inline-code">parallelism.py</code> &amp; <code class="inline-code">speculative.py</code> evaluate 4-GPU DeepSpeed TP/PP sharding and <code class="inline-code">3B+1B</code> speculative draft lookahead <code class="inline-code">K</code> sweeps.</li>
+<li><code class="inline-code">pulsewire report</code> and <code class="inline-code">simulate-parallel</code> emit verified <code class="inline-code">v1.1.0</code> T4 telemetry from <code class="inline-code">benchmarks/</code>.</li>
+            </ol>
+          </div>
+          <div class="lifecycle-box adversarial">
+            <h4 class="mono" style="color:var(--accent-red);">✕ Adversarial, Policy &amp; Fault-Handling Paths</h4>
+            <ul class="lifecycle-list">
+              <li>Naive 30% L1 unstructured pruning without fine-tuning collapses <code class="inline-code">ROUGE-1</code> by <code class="inline-code">54.4%</code> (<code class="inline-code">0.1868 -&gt; 0.0851</code>) with <code class="inline-code">0 ms</code> dense cuBLAS speedup.</li>
+<li>Running <code class="inline-code">bitsandbytes</code> INT8 at <code class="inline-code">BS=1</code> on Turing T4 doubles latency (<code class="inline-code">1.9147 s</code>) from dequantization overhead—documented in production ADRs.</li>
+<li>Tests fail if <code class="inline-code">lm_head</code> weight-tying pointer is broken or pipeline stage layer boundaries skip/duplicate layers.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03. Production-Ready Technical Features -->
+      <section class="cs-section" id="features">
+        <div class="cs-sec-hdr">
+          <div class="cs-sec-kicker mono">03 · Code-Grounded Implementation</div>
+          <h2 class="cs-sec-title">Production-Ready Technical Features</h2>
+          <p class="cs-sec-desc">Every capability below links directly to the verified source module, policy configuration, or CI workflow in <code class="inline-code">kenseiAmit/pulsewire-llm-inference-acceleration-engine</code>.</p>
+        </div>
+        <div class="features-grid">
+          
+        <article class="feature-card">
+          <span class="feature-cat mono">Compression &amp; Pruning</span>
+          <h3>Weight-Tied <code class="inline-code">lm_head</code> Guard &amp; PTQ Configs</h3>
+          <p>Prunes 112 transformer linear layers while preserving <code class="inline-code">embed_tokens</code>/<code class="inline-code">lm_head</code> shared storage (~500 MB saved) and configuring INT8/NF4 PTQ.</p>
+          <div class="source-links mono">
+            <a href="https://github.com/kenseiAmit/pulsewire-llm-inference-acceleration-engine/blob/main/src/pulsewire/compression.py" target="_blank" rel="noopener" class="source-pill" title="View src/pulsewire/compression.py on GitHub"><span>📄 src/pulsewire/compression.py</span><span>↗</span></a><a href="https://github.com/kenseiAmit/pulsewire-llm-inference-acceleration-engine/blob/main/src/pulsewire/dataset.py" target="_blank" rel="noopener" class="source-pill" title="View src/pulsewire/dataset.py on GitHub"><span>📄 src/pulsewire/dataset.py</span><span>↗</span></a>
+          </div>
+        </article>
+        
+
+        <article class="feature-card">
+          <span class="feature-cat mono">Distributed Serving</span>
+          <h3>DeepSpeed 4-GPU Tensor &amp; Pipeline Parallelism</h3>
+          <p>Builds contiguous layer device maps, validates <code class="inline-code">tp_size=4</code> DeepSpeed configs, and models micro-batched PP schedules (<code class="inline-code">B=16, mbs=4</code>).</p>
+          <div class="source-links mono">
+            <a href="https://github.com/kenseiAmit/pulsewire-llm-inference-acceleration-engine/blob/main/src/pulsewire/parallelism.py" target="_blank" rel="noopener" class="source-pill" title="View src/pulsewire/parallelism.py on GitHub"><span>📄 src/pulsewire/parallelism.py</span><span>↗</span></a><a href="https://github.com/kenseiAmit/pulsewire-llm-inference-acceleration-engine/blob/main/docs/technical_report.md" target="_blank" rel="noopener" class="source-pill" title="View docs/technical_report.md on GitHub"><span>📄 docs/technical_report.md</span><span>↗</span></a>
+          </div>
+        </article>
+        
+
+        <article class="feature-card">
+          <span class="feature-cat mono">Speculative Decoding</span>
+          <h3>Lossless <code class="inline-code">3B Target + 1B Draft</code> K-Sweep Engine</h3>
+          <p>Evaluates <code class="inline-code">K={3,5,8}</code> speculative decoding lookahead budgets preserving exact <code class="inline-code">0.2187</code> target ROUGE-1.</p>
+          <div class="source-links mono">
+            <a href="https://github.com/kenseiAmit/pulsewire-llm-inference-acceleration-engine/blob/main/src/pulsewire/speculative.py" target="_blank" rel="noopener" class="source-pill" title="View src/pulsewire/speculative.py on GitHub"><span>📄 src/pulsewire/speculative.py</span><span>↗</span></a><a href="https://github.com/kenseiAmit/pulsewire-llm-inference-acceleration-engine/blob/main/benchmarks/k_sweep.json" target="_blank" rel="noopener" class="source-pill" title="View benchmarks/k_sweep.json on GitHub"><span>📄 benchmarks/k_sweep.json</span><span>↗</span></a>
+          </div>
+        </article>
+        
+
+        <article class="feature-card">
+          <span class="feature-cat mono">Telemetry &amp; CLI</span>
+          <h3>Stage-Isolated Benchmark Loader &amp; CLI</h3>
+          <p>Parses <code class="inline-code">benchmark_summary.csv</code> and exposes <code class="inline-code">report</code>, <code class="inline-code">device-map</code>, and <code class="inline-code">simulate-parallel</code> CLI commands.</p>
+          <div class="source-links mono">
+            <a href="https://github.com/kenseiAmit/pulsewire-llm-inference-acceleration-engine/blob/main/src/pulsewire/telemetry.py" target="_blank" rel="noopener" class="source-pill" title="View src/pulsewire/telemetry.py on GitHub"><span>📄 src/pulsewire/telemetry.py</span><span>↗</span></a><a href="https://github.com/kenseiAmit/pulsewire-llm-inference-acceleration-engine/blob/main/src/pulsewire/cli.py" target="_blank" rel="noopener" class="source-pill" title="View src/pulsewire/cli.py on GitHub"><span>📄 src/pulsewire/cli.py</span><span>↗</span></a><a href="https://github.com/kenseiAmit/pulsewire-llm-inference-acceleration-engine/blob/main/benchmarks/benchmark_summary.csv" target="_blank" rel="noopener" class="source-pill" title="View benchmarks/benchmark_summary.csv on GitHub"><span>📄 benchmarks/benchmark_summary.csv</span><span>↗</span></a>
+          </div>
+        </article>
+        
+
+        <article class="feature-card">
+          <span class="feature-cat mono">Continuous Verification</span>
+          <h3>CPU-Offline Pytest Gates for Tensor/Weight Invariants</h3>
+          <p>Verifies weight-tying pointers, non-overlapping PP partitions, DeepSpeed TP specs, and CSV/JSON telemetry integrity.</p>
+          <div class="source-links mono">
+            <a href="https://github.com/kenseiAmit/pulsewire-llm-inference-acceleration-engine/blob/main/tests/test_compression_and_parallelism.py" target="_blank" rel="noopener" class="source-pill" title="View tests/test_compression_and_parallelism.py on GitHub"><span>📄 tests/test_compression_and_parallelism.py</span><span>↗</span></a><a href="https://github.com/kenseiAmit/pulsewire-llm-inference-acceleration-engine/blob/main/tests/test_telemetry_and_cli.py" target="_blank" rel="noopener" class="source-pill" title="View tests/test_telemetry_and_cli.py on GitHub"><span>📄 tests/test_telemetry_and_cli.py</span><span>↗</span></a><a href="https://github.com/kenseiAmit/pulsewire-llm-inference-acceleration-engine/blob/main/.github/workflows/ci.yml" target="_blank" rel="noopener" class="source-pill" title="View .github/workflows/ci.yml on GitHub"><span>📄 .github/workflows/ci.yml</span><span>↗</span></a>
+          </div>
+        </article>
+        
+        </div>
+      </section>
+
+      <!-- 04. Architecture Decision Records -->
+      <section class="cs-section" id="adrs">
+        <div class="cs-sec-hdr">
+          <div class="cs-sec-kicker mono">04 · Engineering Trade-Offs (ADRs)</div>
+          <h2 class="cs-sec-title">Why This Architecture Over Naive Prototypes?</h2>
+          <p class="cs-sec-desc">Key architectural decisions balancing determinism, latency, cost, privacy, and operational maintainability.</p>
+        </div>
+        <div class="adr-wrap">
+          <table class="adr-table">
+            <thead>
+              <tr>
+                <th>Architectural Decision</th>
+                <th>Naive Prototype Anti-Pattern</th>
+                <th>Production Engineering Choice &amp; Outcome</th>
+              </tr>
+            </thead>
+            <tbody>
+              
+        <tr>
+          <td class="mono" style="font-weight:700;min-width:210px;">ADR-001 · Excluding Weight-Tied <code class="inline-code">lm_head</code> From Pruning</td>
+          <td class="adr-anti">Pruning <code class="inline-code">lm_head</code> alongside decoder linear layers, detaching shared weights and duplicating <code class="inline-code">~500 MB</code> VRAM.</td>
+          <td class="adr-prod">Explicitly skipping <code class="inline-code">lm_head</code> preserves the shared <code class="inline-code">[128256, 2048]</code> tensor pointer.</td>
+        </tr>
+        
+
+        <tr>
+          <td class="mono" style="font-weight:700;min-width:210px;">ADR-002 · TensorRT-LLM / AWQ vs. <code class="inline-code">bitsandbytes</code> INT8 at <code class="inline-code">BS=1</code></td>
+          <td class="adr-anti">Shipping <code class="inline-code">LLM.int8()</code> for single-stream latency SLAs on T4 (<code class="inline-code">1.9147 s</code> dequant overhead).</td>
+          <td class="adr-prod">Recommends FP16 / INT8-AWQ on TensorRT-LLM + Triton in-flight batching for Tier-1 (<code class="inline-code">&lt;0.6s</code>) and <code class="inline-code">3B+1B</code> speculative for Tier-2.</td>
+        </tr>
+        
+
+        <tr>
+          <td class="mono" style="font-weight:700;min-width:210px;">ADR-003 · Micro-Batched Pipeline Parallelism vs. <code class="inline-code">B=1</code> Sequential</td>
+          <td class="adr-anti">Evaluating 4-GPU PP only at <code class="inline-code">B=1</code> (<code class="inline-code">39.23 tok/s</code>), misjudging multi-stage overhead.</td>
+          <td class="adr-prod">Micro-batching (<code class="inline-code">B=16, mbs=4</code>) hides bubble stalls and scales throughput to <code class="inline-code">95.34 tok/s</code>.</td>
+        </tr>
+        
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 05. Empirical Telemetry & Execution Traces -->
+      <section class="cs-section" id="telemetry">
+        <div class="cs-sec-hdr">
+          <div class="cs-sec-kicker mono">05 · Verified Execution Evidence</div>
+          <h2 class="cs-sec-title">Empirical Telemetry, Dashboards &amp; Runtime Traces</h2>
+          <p class="cs-sec-desc">Recorded execution traces, benchmark sweeps, and raw repository JSON artifacts.</p>
+        </div>
+
+        
+        <figure class="gallery-figure" style="margin-bottom:20px;">
+          <img src="../../assets/demos/pulsewire-llm-inference-acceleration-engine.svg" alt="PulseWire: LLM Inference Acceleration &amp; Speculative Engine live execution trace" />
+          <figcaption class="gallery-caption mono">Recorded Terminal Execution Trace · pulsewire-llm-inference-acceleration-engine</figcaption>
+        </figure>
+        
+
+        <div class="gallery-grid">
+          
+        <figure class="gallery-figure">
+          <a href="../../assets/telemetry/pulsewire-llm-inference-acceleration-engine.png" target="_blank" rel="noopener">
+            <img src="../../assets/telemetry/pulsewire-llm-inference-acceleration-engine.png" alt="PulseWire — LLM Inference Acceleration &amp; Speculative Blueprint" loading="lazy" />
+          </a>
+          <figcaption class="gallery-caption mono">PulseWire — LLM Inference Acceleration &amp; Speculative Blueprint (Full-Res ↗)</figcaption>
+        </figure>
+        
+        </div>
+
+        
+        <div class="raw-json-panel" style="margin-top:20px;">
+          <div class="raw-json-bar mono">
+            <span>Verified Runtime Artifact · pulsewire-llm-inference-acceleration-engine · v1.1.0 Tesla T4 (N=50)</span>
+            <button type="button" class="icon-btn mono" style="height:26px;font-size:0.72rem;" data-copy-target="traceJsonPre" data-copy-label="Copied verified JSON artifact">Copy JSON</button>
+          </div>
+          <pre class="raw-json-pre mono" id="traceJsonPre" style="max-height:300px;">{
+  &quot;kv_cache_mean_s&quot;: 0.5941,
+  &quot;nf4_peak_vram_mb&quot;: 1041.3,
+  &quot;deepspeed_tp_tok_s&quot;: 94.11,
+  &quot;pp_microbatched_tok_s&quot;: 95.34,
+  &quot;speculative_k3_tok_s&quot;: 24.56,
+  &quot;speculative_rouge1&quot;: 0.2187
+}</pre>
+        </div>
+        
+      </section>
+
+      <!-- 06. Runbook, Quick Start & CI Gates -->
+      <section class="cs-section" id="runbook">
+        <div class="cs-sec-hdr">
+          <div class="cs-sec-kicker mono">06 · Reproduction &amp; Verification Gates</div>
+          <h2 class="cs-sec-title">Local Quick Start &amp; Continuous Integration</h2>
+          <p class="cs-sec-desc">GitHub Actions (<code class="inline-code">ci.yml</code>) executes all <code class="inline-code">7/7</code> offline CPU <code class="inline-code">pytest</code> gates across weight-tying, device-map, dataset, and CLI suites.</p>
+        </div>
+
+        <div class="raw-json-panel">
+          <div class="raw-json-bar mono">
+            <span>Clone, Seed &amp; Run Verification Suite</span>
+            <button type="button" class="icon-btn mono" style="height:26px;font-size:0.72rem;" data-copy-target="qsPre" data-copy-label="Copied setup commands">Copy Commands</button>
+          </div>
+          <pre class="raw-json-pre mono" id="qsPre" style="max-height:280px;">pip install -e &quot;.[dev]&quot;
+pytest -v
+pulsewire report
+pulsewire simulate-parallel --mode pp --batch-size 16 --microbatches 4</pre>
+        </div>
+
+        <nav class="cs-pager" aria-label="Flagship Case Study Pagination">
+          <a href="../pulmoscan-hardware-aware-onnx-radiology/" class="cs-pager-card">
+            <span class="cs-pager-dir mono">← Previous Flagship (#5)</span>
+            <span class="cs-pager-name">PulmoScan: Hardware-Aware Medical Vision &amp; FP16 ONNX</span>
+          </a>
+          <a href="../vericount-grpo-verifiable-reasoning-rl/" class="cs-pager-card" style="text-align:right;">
+            <span class="cs-pager-dir mono">Next Flagship (#7) →</span>
+            <span class="cs-pager-name">VeriCount: GRPO Verifiable-Reward Post-Training Engine</span>
+          </a>
+        </nav>
+      </section>
+    </main>
+
+    <main class="cs-main" data-lens-panel="business" hidden>
+      <!-- 01. Executive Value Summary -->
+      <section class="cs-section" id="biz-summary">
+        <div class="cs-sec-hdr">
+          <div class="cs-sec-kicker cs-kicker-emerald mono">01 · Executive Value Brief</div>
+          <h2 class="cs-sec-title">Commercial Thesis &amp; P&amp;L Impact</h2>
+        </div>
+        <div class="exec-brief-card">
+          <p class="exec-brief-copy">Self-hosting Llama-class models fails unit-economics review when uncached tail latencies spike, naive quantization degrades throughput, or unstructured pruning secretly duplicates 500 MB <code class="inline-code">lm_head</code> tensors. PulseWire benchmarks 9 empirical serving configurations on Tesla T4 to map exact latency, VRAM density, DeepSpeed Tensor Parallelism, and lossless 3B+1B speculative decoding tradeoffs.</p>
+          <div class="exec-proof-bar mono">
+            <span>✓ 100% Grounded in Verified Repository Benchmarks</span>
+            <span>·</span>
+            <button type="button" class="link-btn mono" data-switch-lens="tech">Inspect Underlying Code &amp; Telemetry →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02. Pilot Trap vs Production Outcome -->
+      <section class="cs-section" id="biz-problem">
+        <div class="cs-sec-hdr">
+          <div class="cs-sec-kicker cs-kicker-emerald mono">02 · Commercial Risk vs. Production Unlock</div>
+          <h2 class="cs-sec-title">Why Prototype Pilots Stall — And How This Architecture Unblocks Launch</h2>
+          <p class="cs-sec-desc">Translating engineering guardrails, determinism, and cost controls into executive deployment readiness.</p>
+        </div>
+        <div class="lifecycle-grid">
+          <div class="lifecycle-box adversarial">
+            <h4 class="mono" style="color:var(--accent-red);">✕ Why Naive Self-Hosted LLM Deployments Overprovision Expensive GPUs</h4>
+            <ul class="lifecycle-list">
+              <li>Disabling or misconfiguring KV-caching drives P99 latency up nearly 50% on autoregressive generation.</li>
+<li>Blindly pruning <code class="inline-code">lm_head</code> alongside decoder layers breaks PyTorch weight-tying and silently leaks <code class="inline-code">~500 MB</code> VRAM.</li>
+<li>Shipping <code class="inline-code">bitsandbytes</code> <code class="inline-code">LLM.int8()</code> for single-stream <code class="inline-code">BS=1</code> APIs on Turing T4 doubles latency (<code class="inline-code">1.9147 s</code>) via dequantization.</li>
+<li>Evaluating Pipeline Parallelism only at <code class="inline-code">B=1</code> misses <code class="inline-code">2.4×</code> throughput scaling unlocked by micro-batching (<code class="inline-code">B=16, mbs=4</code>).</li>
+            </ul>
+          </div>
+          <div class="lifecycle-box happy">
+            <h4 class="mono" style="color:var(--accent-emerald);">✓ Commercial Outcomes Delivered by This Architecture</h4>
+            <ul class="lifecycle-list">
+              <li>4-bit NF4 (<code class="inline-code">1,041.3 MB</code> peak VRAM) fits <code class="inline-code">Llama-3.2-1B</code> comfortably on commodity edge GPUs alongside other services.</li>
+<li>4-GPU DeepSpeed TP (<code class="inline-code">94.11 tok/s</code>, <code class="inline-code">0.2633 s</code>) and micro-batched PP (<code class="inline-code">95.34 tok/s</code>) deliver real-time editorial SLAs.</li>
+<li>Speculative decoding (<code class="inline-code">3B + 1B</code>, <code class="inline-code">K=3</code>) preserves exact <code class="inline-code">3B</code> editorial quality (<code class="inline-code">0.2187</code> ROUGE-1) with <code class="inline-code">+4.0%</code> speedup.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03. 1:1 Production Feature -> Business Value Traceability Matrix -->
+      <section class="cs-section" id="biz-matrix">
+        <div class="cs-sec-hdr">
+          <div class="cs-sec-kicker cs-kicker-emerald mono">03 · 1:1 Feature-to-Value Traceability</div>
+          <h2 class="cs-sec-title">Production Feature → Business Value Mapping</h2>
+          <p class="cs-sec-desc">Every production engineering feature in <code class="inline-code">kenseiAmit/pulsewire-llm-inference-acceleration-engine</code> mapped directly to the commercial risk it eliminates and the measurable value it delivers.</p>
+        </div>
+        <div class="adr-wrap fv-wrap">
+          <table class="adr-table fv-table">
+            <thead>
+              <tr>
+                <th>Production Engineering Feature (Source)</th>
+                <th>Business Risk / Bottleneck Eliminated</th>
+                <th>Value Lever</th>
+                <th>Quantified Business Outcome</th>
+              </tr>
+            </thead>
+            <tbody>
+              
+        <tr>
+          <td class="fv-col-feature">
+            <div class="fv-feat-name">GQA KV-Caching &amp; Weight-Tied Pruning Guard</div>
+            <div class="fv-source-list mono">
+              <a href="https://github.com/kenseiAmit/pulsewire-llm-inference-acceleration-engine/blob/main/src/pulsewire/compression.py" target="_blank" rel="noopener" class="source-pill" title="Inspect src/pulsewire/compression.py on GitHub"><span>📄 compression.py</span><span>↗</span></a>
+            </div>
+          </td>
+          <td class="fv-col-risk">Tail latency spikes &amp; ~500 MB accidental <code class="inline-code">lm_head</code> weight duplication.</td>
+          <td class="fv-col-lever">
+            <span class="lever-pill mono lever-emerald">Latency &amp; VRAM</span>
+          </td>
+          <td class="fv-col-impact"><strong><code class="inline-code">-32.2%</code> P99 latency</strong> with zero ROUGE loss and protected shared <code class="inline-code">[128256, 2048]</code> pointers.</td>
+        </tr>
+        
+
+        <tr>
+          <td class="fv-col-feature">
+            <div class="fv-feat-name">4-GPU DeepSpeed TP &amp; Micro-Batched PP</div>
+            <div class="fv-source-list mono">
+              <a href="https://github.com/kenseiAmit/pulsewire-llm-inference-acceleration-engine/blob/main/src/pulsewire/parallelism.py" target="_blank" rel="noopener" class="source-pill" title="Inspect src/pulsewire/parallelism.py on GitHub"><span>📄 parallelism.py</span><span>↗</span></a><a href="https://github.com/kenseiAmit/pulsewire-llm-inference-acceleration-engine/blob/main/docs/technical_report.md" target="_blank" rel="noopener" class="source-pill" title="Inspect docs/technical_report.md on GitHub"><span>📄 technical_report.md</span><span>↗</span></a>
+            </div>
+          </td>
+          <td class="fv-col-risk">Sequential PP stalls (<code class="inline-code">39.2 tok/s</code> @ B=1) and per-GPU VRAM bottlenecks.</td>
+          <td class="fv-col-lever">
+            <span class="lever-pill mono lever-blue">Serving Throughput</span>
+          </td>
+          <td class="fv-col-impact"><strong><code class="inline-code">94.11 tok/s</code> (TP)</strong> / <strong><code class="inline-code">95.34 tok/s</code> (PP B=16)</strong> and <strong><code class="inline-code">-75%</code> per-GPU weights (<code class="inline-code">589.3 MB</code>)</strong>.</td>
+        </tr>
+        
+
+        <tr>
+          <td class="fv-col-feature">
+            <div class="fv-feat-name">Lossless <code class="inline-code">3B+1B</code> Speculative K-Sweep</div>
+            <div class="fv-source-list mono">
+              <a href="https://github.com/kenseiAmit/pulsewire-llm-inference-acceleration-engine/blob/main/src/pulsewire/speculative.py" target="_blank" rel="noopener" class="source-pill" title="Inspect src/pulsewire/speculative.py on GitHub"><span>📄 speculative.py</span><span>↗</span></a><a href="https://github.com/kenseiAmit/pulsewire-llm-inference-acceleration-engine/blob/main/benchmarks/k_sweep.json" target="_blank" rel="noopener" class="source-pill" title="Inspect benchmarks/k_sweep.json on GitHub"><span>📄 k_sweep.json</span><span>↗</span></a>
+            </div>
+          </td>
+          <td class="fv-col-risk">Quality-degrading compression in premium editorial or customer-facing tiers.</td>
+          <td class="fv-col-lever">
+            <span class="lever-pill mono lever-purple">Quality-Preserving Speed</span>
+          </td>
+          <td class="fv-col-impact"><strong><code class="inline-code">0.2187</code> exact 3B ROUGE-1</strong> at <strong><code class="inline-code">24.56 tok/s</code></strong> (<code class="inline-code">K=3</code>).</td>
+        </tr>
+        
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 04. Value-Chain Flow Diagram -->
+      <section class="cs-section" id="biz-flow">
+        <div class="cs-sec-hdr">
+          <div class="cs-sec-kicker cs-kicker-emerald mono">04 · End-to-End Value Delivery Chain</div>
+          <h2 class="cs-sec-title">Engineering Control → Operational Mechanism → Business Outcome</h2>
+          <p class="cs-sec-desc">How architectural invariants convert directly into FinOps margin, SLA speed, and regulatory protection.</p>
+        </div>
+        <div class="mermaid-stage" data-mermaid-src="flowchart LR
+  subgraph Controls[&quot;9-Stage Acceleration Controls&quot;]
+    A1[&quot;GQA KV-Cache + lm_head Guard&quot;]
+    A2[&quot;Stage-Isolated 4-bit NF4&quot;]
+    A3[&quot;DeepSpeed TP + 3B+1B Speculative&quot;]
+  end
+  subgraph Mech[&quot;Hardware Telemetry&quot;]
+    M1[&quot;-32.2% P99 Latency (0 Loss)&quot;]
+    M2[&quot;1,041.3 MB Peak VRAM (-56.4%)&quot;]
+    M3[&quot;94.11 tok/s TP · 0.2187 R1 Spec&quot;]
+  end
+  subgraph ROI[&quot;GPU Serving Economics&quot;]
+    V1[&quot;Tighter API p99 SLAs&quot;]
+    V2[&quot;Higher Model Density per GPU&quot;]
+    V3[&quot;Zero-Quality-Loss Premium Tier&quot;]
+  end
+  A1 --&gt; M1 --&gt; V1
+  A2 --&gt; M2 --&gt; V2
+  A3 --&gt; M3 --&gt; V3">
+          <pre class="mono" style="text-align:left;font-size:0.78rem;color:var(--text-muted);overflow:auto;">flowchart LR
+  subgraph Controls[&quot;9-Stage Acceleration Controls&quot;]
+    A1[&quot;GQA KV-Cache + lm_head Guard&quot;]
+    A2[&quot;Stage-Isolated 4-bit NF4&quot;]
+    A3[&quot;DeepSpeed TP + 3B+1B Speculative&quot;]
+  end
+  subgraph Mech[&quot;Hardware Telemetry&quot;]
+    M1[&quot;-32.2% P99 Latency (0 Loss)&quot;]
+    M2[&quot;1,041.3 MB Peak VRAM (-56.4%)&quot;]
+    M3[&quot;94.11 tok/s TP · 0.2187 R1 Spec&quot;]
+  end
+  subgraph ROI[&quot;GPU Serving Economics&quot;]
+    V1[&quot;Tighter API p99 SLAs&quot;]
+    V2[&quot;Higher Model Density per GPU&quot;]
+    V3[&quot;Zero-Quality-Loss Premium Tier&quot;]
+  end
+  A1 --&gt; M1 --&gt; V1
+  A2 --&gt; M2 --&gt; V2
+  A3 --&gt; M3 --&gt; V3</pre>
+        </div>
+      </section>
+
+      <!-- 05. Interactive Unit-Economics & ROI Simulator -->
+      <section class="cs-section" id="biz-simulator">
+        <div class="cs-sec-hdr">
+          <div class="cs-sec-kicker cs-kicker-emerald mono">05 · Interactive Scale &amp; Unit-Economics Model</div>
+          <h2 class="cs-sec-title">Self-Hosted LLM Token Throughput &amp; GPU Fleet Savings Simulator</h2>
+          <p class="cs-sec-desc">Compares uncached FP16 baseline (<code class="inline-code">33.54 tok/s</code>) against KV-Cached (<code class="inline-code">41.71 tok/s</code>) and 4-GPU DeepSpeed TP (<code class="inline-code">94.11 tok/s</code>).</p>
+        </div>
+
+        <div class="sim-panel" data-sim-type="pulsewire">
+          <div class="sim-controls-grid">
+            
+        <div class="sim-control">
+          <div class="sim-control-top">
+            <label for="simTokensM" class="sim-label">Monthly Output Tokens Served (Millions)</label>
+            <span class="sim-readout mono" id="simTokensM_val" data-unit="M tok/mo">150</span>
+          </div>
+          <input
+            type="range"
+            id="simTokensM"
+            class="sim-slider"
+            min="10"
+            max="1000"
+            step="10"
+            value="150"
+          />
+          <div class="sim-range-bounds mono">
+            <span>10 M tok/mo</span>
+            <span>1,000 M tok/mo</span>
+          </div>
+        </div>
+        
+
+        <div class="sim-control">
+          <div class="sim-control-top">
+            <label for="simGpuHr" class="sim-label">GPU Hourly Cost (Tesla T4 Node)</label>
+            <span class="sim-readout mono" id="simGpuHr_val" data-unit="$/hr">0.55</span>
+          </div>
+          <input
+            type="range"
+            id="simGpuHr"
+            class="sim-slider"
+            min="0.35"
+            max="2.5"
+            step="0.05"
+            value="0.55"
+          />
+          <div class="sim-range-bounds mono">
+            <span>0.35 $/hr</span>
+            <span>2.5 $/hr</span>
+          </div>
+        </div>
+        
+          </div>
+
+          <div class="sim-results-grid" id="simOutputs"></div>
+
+          <div class="sim-comparison-bar-wrap">
+            <div class="sim-bar-labels mono">
+              <span id="simBarLeftLabel">Baseline vs. Production Comparison</span>
+              <span id="simBarRightLabel"></span>
+            </div>
+            <div class="sim-bar-track">
+              <div class="sim-bar-fill" id="simBarFill" style="width:62%;"></div>
+            </div>
+          </div>
+
+          <div class="sim-footnote">
+            <strong class="mono">Benchmark Formula Basis:</strong> Grounded in repo benchmarks (<code class="inline-code">N=50</code> T4): Baseline <code class="inline-code">33.54 tok/s</code> (<code class="inline-code">2,385.3 MB</code>), KV-Cache <code class="inline-code">41.71 tok/s</code> (<code class="inline-code">-32.2%</code> P99), NF4 <code class="inline-code">1,041.3 MB</code> peak (<code class="inline-code">-56.4%</code>), and DeepSpeed 4-GPU TP <code class="inline-code">94.11 tok/s</code> (<code class="inline-code">2.81×</code> single-stream).
+          </div>
+        </div>
+      </section>
+
+      <!-- 06. Executive Stakeholder Sign-Off Grid -->
+      <section class="cs-section" id="biz-stakeholders">
+        <div class="cs-sec-hdr">
+          <div class="cs-sec-kicker cs-kicker-emerald mono">06 · Cross-Functional Buyer Alignment</div>
+          <h2 class="cs-sec-title">Why Every Enterprise Stakeholder Signs Off</h2>
+          <p class="cs-sec-desc">How this single architecture aligns Engineering, Finance, Security, Legal/Compliance, and Business Operations.</p>
+        </div>
+
+        <div class="stakeholders-grid">
+          
+        <article class="stakeholder-card">
+          <div class="stakeholder-top">
+            <span class="stakeholder-role mono">VP Infrastructure / FinOps</span>
+            <span class="stakeholder-metric mono">2.81× Speed · -56.4% VRAM</span>
+          </div>
+          <p class="stakeholder-pitch">Avoids premature A100 upgrades by maximizing T4/L4 throughput via DeepSpeed TP and micro-batched PP.</p>
+        </article>
+        
+
+        <article class="stakeholder-card">
+          <div class="stakeholder-top">
+            <span class="stakeholder-role mono">Head of AI / ML Platform</span>
+            <span class="stakeholder-metric mono">Empirical No-Go Guardrails</span>
+          </div>
+          <p class="stakeholder-pitch">Prevents costly production mistakes (unstructured L1 pruning &amp; BS=1 INT8 dequant) with reproducible T4 evidence.</p>
+        </article>
+        
+
+        <article class="stakeholder-card">
+          <div class="stakeholder-top">
+            <span class="stakeholder-role mono">Editorial / Product Lead</span>
+            <span class="stakeholder-metric mono">0.2187 Exact 3B ROUGE-1</span>
+          </div>
+          <p class="stakeholder-pitch">Delivers flagship 3B summary quality faster via lossless 1B speculative draft verification.</p>
+        </article>
+        
+        </div>
+
+        <nav class="cs-pager" aria-label="Flagship Business Case Pagination" style="margin-top:32px;">
+          <a href="../pulmoscan-hardware-aware-onnx-radiology/business/" class="cs-pager-card">
+            <span class="cs-pager-dir mono">← Previous Business Case (#5)</span>
+            <span class="cs-pager-name">PulmoScan: Hardware-Aware Medical Vision &amp; FP16 ONNX</span>
+          </a>
+          <a href="../vericount-grpo-verifiable-reasoning-rl/business/" class="cs-pager-card" style="text-align:right;">
+            <span class="cs-pager-dir mono">Next Business Case (#7) →</span>
+            <span class="cs-pager-name">VeriCount: GRPO Verifiable-Reward Post-Training Engine</span>
+          </a>
+        </nav>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div style="font-weight:800;font-size:1.02rem;">Amit Kumar (@kenseiAmit)</div>
+        <div class="mono" style="font-size:0.78rem;color:var(--text-muted);margin-top:4px;">
+          Data, MLOps &amp; Agentic AI Engineer · IIT Kanpur · Stockholm, Sweden
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a href="../../" class="btn btn-ghost btn-sm">← Personal Home</a>
+        <a href="../../portfolio/" class="btn btn-secondary btn-sm">Full Portfolio (37 Systems) →</a>
+        <a href="https://github.com/kenseiAmit/pulsewire-llm-inference-acceleration-engine" target="_blank" rel="noopener" class="btn btn-primary btn-sm">GitHub Repository ↗</a>
+        <a href="https://www.linkedin.com/in/kenseiamit/" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">LinkedIn ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toastContainer" aria-live="polite"></div>
+  <script type="module" src="../../js/case-study.js"></script>
+</body>
+</html>

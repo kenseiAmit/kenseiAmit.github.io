@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VoxCoach: Multimodal Coaching &amp; Guardrail Simulator — Production Architecture Case Study | Amit Kumar</title>
+  <meta name="description" content="Zero-Trust 4-Modality Customer Service Coaching &amp; Pre-Inference Moderation Suite (`Text`, `Image`, `Audio ASR+PII`, `Video`) Built on Pydantic AI, Gemini 2.5, FastAPI &amp; Arize Phoenix OTel" />
+  <meta name="author" content="Amit Kumar" />
+  <link rel="canonical" href="https://kenseiamit.github.io/projects/voxcoach-multimodal-coaching-simulator/" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://kenseiamit.github.io/projects/voxcoach-multimodal-coaching-simulator/" />
+  <meta property="og:title" content="VoxCoach: Multimodal Coaching &amp; Guardrail Simulator — Production Architecture Case Study | Amit Kumar" />
+  <meta property="og:description" content="Zero-Trust 4-Modality Customer Service Coaching &amp; Pre-Inference Moderation Suite (`Text`, `Image`, `Audio ASR+PII`, `Video`) Built on Pydantic AI, Gemini 2.5, FastAPI &amp; Arize Phoenix OTel" />
+  <meta property="og:image" content="https://kenseiamit.github.io/assets/og/voxcoach-multimodal-coaching-simulator.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="VoxCoach: Multimodal Coaching &amp; Guardrail Simulator — Production Architecture Case Study | Amit Kumar" />
+  <meta name="twitter:description" content="Zero-Trust 4-Modality Customer Service Coaching &amp; Pre-Inference Moderation Suite (`Text`, `Image`, `Audio ASR+PII`, `Video`) Built on Pydantic AI, Gemini 2.5, FastAPI &amp; Arize Phoenix OTel" />
+  <meta name="twitter:image" content="https://kenseiamit.github.io/assets/og/voxcoach-multimodal-coaching-simulator.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../../css/styles.css" />
+  <link rel="stylesheet" href="../../css/case-study.css" />
+</head>
+<body data-default-view="tech" data-slug="voxcoach-multimodal-coaching-simulator" data-proj-prefix="..">
+  <header class="site-header">
+    <div class="container nav-inner">
+      <div class="cs-breadcrumb">
+        <a href="../../" class="brand" style="gap:10px;">
+          <span class="brand-mark mono" style="width:32px;height:32px;font-size:0.8rem;">AK</span>
+          <span>Home</span>
+        </a>
+        <span>/</span>
+        <a href="../../portfolio/" class="mono">portfolio</a>
+        <span>/</span>
+        <strong class="mono" style="color:var(--text-primary);">voxcoach-multimodal-coaching-simulator</strong>
+      </div>
+
+      <div class="nav-actions">
+        <div class="cs-switcher">
+          <select id="flagshipSelect" class="cs-select mono" aria-label="Switch Flagship Case Study">
+            <option value="guarded-salesops-agent-runtime" >#1 · Guarded SalesOps Agent Runtime</option>
+<option value="rag-gateway-eval-cost-controls" >#2 · Production RAG Gateway &amp; Cost Controls</option>
+<option value="multi-agent-banking-system" >#3 · Multi-Agent Banking System (A2A + LangGraph)</option>
+<option value="voxcoach-multimodal-coaching-simulator" selected>#4 · VoxCoach: Multimodal Coaching &amp; Guardrail Simulator</option>
+<option value="pulmoscan-hardware-aware-onnx-radiology" >#5 · PulmoScan: Hardware-Aware Medical Vision &amp; FP16 ONNX</option>
+<option value="pulsewire-llm-inference-acceleration-engine" >#6 · PulseWire: LLM Inference Acceleration &amp; Speculative Engine</option>
+<option value="vericount-grpo-verifiable-reasoning-rl" >#7 · VeriCount: GRPO Verifiable-Reward Post-Training Engine</option>
+<option value="trace-aml-sar-compliance-engine" >#8 · TRACE: FinCEN AML &amp; SAR Compliance Engine</option>
+<option value="clinical-ai-governance-fairness-audit" >#9 · CarePulse: Clinical AI Governance &amp; EU AI Act Audit</option>
+          </select>
+        </div>
+        <button type="button" class="icon-btn" id="copyPageUrlBtn" title="Copy shareable link for active view">Share URL</button>
+        <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Toggle theme"><span id="themeIcon">☾</span></button>
+        <a href="https://github.com/kenseiAmit/voxcoach-multimodal-coaching-simulator" target="_blank" rel="noopener" class="btn btn-primary btn-sm">GitHub Repo ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="cs-hero">
+    <div class="container">
+      <div class="cs-badge-row">
+        <span class="cs-rank-pill mono" data-lens-block="tech" >FLAGSHIP #4 · MULTIMODAL AI GUARDRAILS &amp; OBSERVABILITY</span>
+        <span class="cs-rank-pill cs-rank-pill-biz mono" data-lens-block="business" hidden>BUSINESS VALUE &amp; ROI · MULTIMODAL CONTACT-CENTER &amp; PII SHIELD</span>
+        <a href="https://github.com/kenseiAmit/voxcoach-multimodal-coaching-simulator/actions/workflows/ci.yml" target="_blank" rel="noopener" class="pill pill-ci mono">✓ GitHub Actions CI Passing ↗</a>
+        <span class="pill mono" style="background:var(--bg-subtle);border:1px solid var(--border-subtle);color:var(--text-secondary);">MIT License · Python</span>
+      </div>
+
+      <h1 class="cs-title">VoxCoach: Multimodal Coaching &amp; Guardrail Simulator</h1>
+      <p class="cs-subtitle" data-lens-block="tech" >Zero-Trust 4-Modality Customer Service Coaching &amp; Pre-Inference Moderation Suite (<code class="inline-code">Text</code>, <code class="inline-code">Image</code>, <code class="inline-code">Audio ASR+PII</code>, <code class="inline-code">Video</code>) Built on Pydantic AI, Gemini 2.5, FastAPI &amp; Arize Phoenix OTel</p>
+      <p class="cs-subtitle cs-subtitle-biz" data-lens-block="business" hidden>Automating 4-Modality Support Coaching While Blocking Voice, Image &amp; Text PII Leaks Pre-Inference</p>
+
+      <div class="lens-tabs-bar" role="tablist" aria-label="Case Study Perspective">
+        <button
+          type="button"
+          role="tab"
+          aria-selected="true"
+          class="lens-tab-btn active"
+          data-switch-lens="tech"
+        >
+          <span class="lens-tab-icon">⚙</span>
+          <span>
+            <strong class="lens-tab-title">Technical Architecture &amp; Code</strong>
+            <small class="lens-tab-sub mono">Topology · 6 Source-Linked Features · ADRs · Traces</small>
+          </span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected="false"
+          class="lens-tab-btn lens-tab-biz "
+          data-switch-lens="business"
+        >
+          <span class="lens-tab-icon">📈</span>
+          <span>
+            <strong class="lens-tab-title">Business Value &amp; Unit Economics</strong>
+            <small class="lens-tab-sub mono">Feature → ROI Matrix · Interactive Simulator · Exec Brief</small>
+          </span>
+        </button>
+      </div>
+
+      <div class="hero-ctas" style="margin-bottom:18px;" data-lens-block="tech" >
+        <a href="https://github.com/kenseiAmit/voxcoach-multimodal-coaching-simulator" target="_blank" rel="noopener" class="btn btn-primary">Inspect Source Code on GitHub ↗</a>
+        
+        <button type="button" class="btn btn-secondary" data-switch-lens="business">View Business Value &amp; ROI →</button>
+        <a href="#features" class="btn btn-ghost">6 Production Features ↓</a>
+      </div>
+
+      <div class="hero-ctas" style="margin-bottom:18px;" data-lens-block="business" hidden>
+        <a href="#biz-matrix" class="btn btn-primary">Feature → Business Value Matrix ↓</a>
+        <a href="#biz-simulator" class="btn btn-secondary">Interactive ROI Simulator ↓</a>
+        
+        <button type="button" class="btn btn-ghost" data-switch-lens="tech">← Inspect Technical Architecture</button>
+      </div>
+
+      <div class="stack-row" style="margin-bottom:0;">
+        <span class="stack-chip mono">Pydantic AI</span><span class="stack-chip mono">Google Gemini 2.5</span><span class="stack-chip mono">FastAPI</span><span class="stack-chip mono">Gradio 5</span><span class="stack-chip mono">Arize Phoenix</span><span class="stack-chip mono">OpenTelemetry</span><span class="stack-chip mono">Pydantic Evals</span><span class="stack-chip mono">GitHub Actions</span>
+      </div>
+
+      <div class="cs-kpi-grid" data-lens-block="tech" >
+        
+        <div class="cs-kpi-card">
+          <div class="cs-kpi-val mono">4 Modalities</div>
+          <div class="cs-kpi-lbl">Unified Moderation Coverage</div>
+          <div class="cs-kpi-sub mono">Text · Image · Audio ASR · Video</div>
+        </div>
+        
+
+        <div class="cs-kpi-card">
+          <div class="cs-kpi-val mono">100% Flag</div>
+          <div class="cs-kpi-lbl">Txt / Img / Audio Accuracy</div>
+          <div class="cs-kpi-sub mono">evals/ Multi-Evaluator Suite</div>
+        </div>
+        
+
+        <div class="cs-kpi-card">
+          <div class="cs-kpi-val mono">55 / 55</div>
+          <div class="cs-kpi-lbl">Deterministic CI Pytest</div>
+          <div class="cs-kpi-sub mono">TestModel + FastAPI + MIME Gates</div>
+        </div>
+        
+
+        <div class="cs-kpi-card">
+          <div class="cs-kpi-val mono">Phoenix OTel</div>
+          <div class="cs-kpi-lbl">Session Trace Hierarchy</div>
+          <div class="cs-kpi-sub mono">conversation -&gt; chat_turn -&gt; Spans</div>
+        </div>
+        
+      </div>
+
+      <div class="cs-kpi-grid" data-lens-block="business" hidden>
+        
+        <div class="cs-kpi-card biz-kpi-card">
+          <div class="cs-kpi-val mono">4 Modalities</div>
+          <div class="cs-kpi-lbl">Unified Risk Perimeter</div>
+          <div class="cs-kpi-sub mono">Text · Image · Audio ASR · Video</div>
+        </div>
+        
+
+        <div class="cs-kpi-card biz-kpi-card">
+          <div class="cs-kpi-val mono">0 Bytes</div>
+          <div class="cs-kpi-lbl">Audio / Text PII Exposure</div>
+          <div class="cs-kpi-sub mono">Pre-Inference FastAPI Interception</div>
+        </div>
+        
+
+        <div class="cs-kpi-card biz-kpi-card">
+          <div class="cs-kpi-val mono">100% Flag</div>
+          <div class="cs-kpi-lbl">Txt / Img / Aud Eval Rate</div>
+          <div class="cs-kpi-sub mono">Verified via pydantic-evals LLMJudge</div>
+        </div>
+        
+
+        <div class="cs-kpi-card biz-kpi-card">
+          <div class="cs-kpi-val mono">55 / 55</div>
+          <div class="cs-kpi-lbl">Automated CI Safety Gates</div>
+          <div class="cs-kpi-sub mono">OpenTelemetry Spans on :6006</div>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <div class="container cs-layout">
+    <aside class="cs-toc" aria-label="Case Study Sections">
+      <div class="toc-lens-mini mono">
+        <button type="button" class="toc-lens-chip active" data-switch-lens="tech">⚙ Tech</button>
+        <button type="button" class="toc-lens-chip " data-switch-lens="business">📈 Business</button>
+      </div>
+
+      <div data-lens-block="tech" >
+        <div class="cs-toc-title mono">Technical Sections</div>
+        <nav class="cs-toc-nav" data-toc-nav="tech">
+          <a href="#readiness" class="active">01 · Production Readiness</a>
+          <a href="#topology">02 · Topology &amp; Lifecycles</a>
+          <a href="#features">03 · Technical Features (6)</a>
+          <a href="#adrs">04 · Architectural Decisions</a>
+          <a href="#telemetry">05 · Telemetry &amp; Traces</a>
+          <a href="#runbook">06 · Quick Start &amp; CI Gates</a>
+        </nav>
+      </div>
+
+      <div data-lens-block="business" hidden>
+        <div class="cs-toc-title mono">Business &amp; ROI Sections</div>
+        <nav class="cs-toc-nav" data-toc-nav="business">
+          <a href="#biz-summary" class="active">01 · Executive Value Brief</a>
+          <a href="#biz-problem">02 · Pilot Trap vs. Production</a>
+          <a href="#biz-matrix">03 · Feature → Value Matrix</a>
+          <a href="#biz-flow">04 · Value-Chain Flow</a>
+          <a href="#biz-simulator">05 · Unit-Economics Simulator</a>
+          <a href="#biz-stakeholders">06 · Stakeholder Sign-Off</a>
+        </nav>
+      </div>
+
+      <div class="cs-toc-links">
+        <a href="https://github.com/kenseiAmit/voxcoach-multimodal-coaching-simulator" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" style="justify-content:center;">View Repository ↗</a>
+        <a href="../../#flagships" class="btn btn-ghost btn-sm" style="justify-content:center;">← Home &amp; 7 Flagships</a>
+        <a href="../../portfolio/" class="btn btn-ghost btn-sm" style="justify-content:center;">Full Portfolio (32) →</a>
+      </div>
+    </aside>
+
+    <main class="cs-main" data-lens-panel="tech" >
+      <!-- 01. Production Readiness Scorecard -->
+      <section class="cs-section" id="readiness">
+        <div class="cs-sec-hdr">
+          <div class="cs-sec-kicker mono">01 · Production Engineering Scorecard</div>
+          <h2 class="cs-sec-title">Six-Pillar Production Readiness Matrix</h2>
+          <p class="cs-sec-desc">How this system enforces security, observability, fault isolation, unit economics, and automated verification beyond notebook prototypes.</p>
+        </div>
+        <div class="readiness-grid">
+          
+        <div class="readiness-card">
+          <div class="readiness-top">
+            <span class="readiness-pillar mono">Zero-Trust Pre-Inference Gate</span>
+            <span class="readiness-status mono">✓ HTTPBEARER</span>
+          </div>
+          <p class="readiness-detail">Every outbound message/media payload is inspected by <code class="inline-code">HTTPBearer</code>-protected FastAPI endpoints before reaching the customer LLM.</p>
+        </div>
+        
+
+        <div class="readiness-card">
+          <div class="readiness-top">
+            <span class="readiness-pillar mono">Binary Magic-Byte Security</span>
+            <span class="readiness-status mono">✓ FILETYPE + 5MB</span>
+          </div>
+          <p class="readiness-detail"><code class="inline-code">fastapi_app.py</code> verifies real magic bytes (<code class="inline-code">JPEG</code>, <code class="inline-code">PNG</code>, <code class="inline-code">WebP</code>, <code class="inline-code">MP3</code>, <code class="inline-code">WAV</code>, <code class="inline-code">MP4</code>) and enforces a strict <code class="inline-code">5 MB</code> upload cap.</p>
+        </div>
+        
+
+        <div class="readiness-card">
+          <div class="readiness-top">
+            <span class="readiness-pillar mono">Typed Multimodal Schemas</span>
+            <span class="readiness-status mono">✓ PYDANTIC AI</span>
+          </div>
+          <p class="readiness-detail"><code class="inline-code">moderation_result.py</code> binds four Gemini 2.5 Flash-Lite agents to typed schemas (<code class="inline-code">contains_pii</code>, <code class="inline-code">is_unfriendly</code>, <code class="inline-code">is_unprofessional</code>, inline <code class="inline-code">Audio</code> ASR).</p>
+        </div>
+        
+
+        <div class="readiness-card">
+          <div class="readiness-top">
+            <span class="readiness-pillar mono">Decoupled Microservice Split</span>
+            <span class="readiness-status mono">✓ FASTAPI + GRADIO</span>
+          </div>
+          <p class="readiness-detail">Separates Gradio 5 training UI (<code class="inline-code">:7860</code>) from FastAPI moderation service (<code class="inline-code">:8000</code>) for drop-in Slack/Zendesk/React integration.</p>
+        </div>
+        
+
+        <div class="readiness-card">
+          <div class="readiness-top">
+            <span class="readiness-pillar mono">OpenInference Telemetry</span>
+            <span class="readiness-status mono">✓ ARIZE PHOENIX</span>
+          </div>
+          <p class="readiness-detail"><code class="inline-code">tracing.py</code> correlates multi-turn sessions under a persistent root <code class="inline-code">conversation</code> span with nested moderation and feedback spans (<code class="inline-code">:6006</code>).</p>
+        </div>
+        
+
+        <div class="readiness-card">
+          <div class="readiness-top">
+            <span class="readiness-pillar mono">Offline CI Determinism</span>
+            <span class="readiness-status mono">✓ 55/55 PASS</span>
+          </div>
+          <p class="readiness-detail">12 test modules validate every agent, MIME parser, FastAPI route, and Gradio wiring offline using Pydantic AI <code class="inline-code">TestModel</code>.</p>
+        </div>
+        
+        </div>
+      </section>
+
+      <!-- 02. System Architecture Topology & Lifecycles -->
+      <section class="cs-section" id="topology">
+        <div class="cs-sec-hdr">
+          <div class="cs-sec-kicker mono">02 · Architecture &amp; Control Flow</div>
+          <h2 class="cs-sec-title">System Topology &amp; Failure-Mode Lifecycles</h2>
+          <p class="cs-sec-desc">End-to-end execution graph paired with nominal request flow and adversarial / degraded fault-handling paths.</p>
+        </div>
+
+        
+        <figure class="gallery-figure" style="margin-bottom:22px;">
+          <a href="../../assets/telemetry/voxcoach-multimodal-coaching-simulator.png" target="_blank" rel="noopener">
+            <img src="../../assets/telemetry/voxcoach-multimodal-coaching-simulator.png" alt="VoxCoach: Multimodal Coaching &amp; Guardrail Simulator Enterprise Cloud Architecture Blueprint" style="width:100%;display:block;" />
+          </a>
+          <figcaption class="gallery-caption mono">Enterprise Cloud Architecture Blueprint · voxcoach-multimodal-coaching-simulator (Click for 2960×1760 Retina ↗)</figcaption>
+        </figure>
+        
+
+        
+        <div class="mermaid-stage" data-mermaid-src="flowchart LR
+    subgraph UI[&quot;Gradio 5 Training Cockpit (:7860)&quot;]
+        Rep[&quot;Trainee Support Rep\n(Text / Image / Audio / Video)&quot;]
+        ChatUI[&quot;gr.ChatInterface\n+ MultimodalTextbox&quot;]
+        FeedbackUI[&quot;Moderation Feedback Sidebar\n(Real-Time Rationale &amp; ASR)&quot;]
+        State[&quot;gr.State\n(Pydantic AI Message History)&quot;]
+    end
+
+    subgraph API[&quot;FastAPI Guardrail Service (:8000)&quot;]
+        Auth[&quot;HTTPBearer Auth\n(USER_API_KEY)&quot;]
+        MIME[&quot;MIME &amp; Size Validator\n(filetype + 5MB Cap)&quot;]
+        TAgent[&quot;Text Moderation Agent\n(PII · Unfriendly · Unprofessional)&quot;]
+        IAgent[&quot;Image Moderation Agent\n(PII/Person · Disturbing · Low Quality)&quot;]
+        AAgent[&quot;Audio Moderation Agent\n(ASR Transcription · PII · Tone)&quot;]
+        VAgent[&quot;Video Moderation Agent\n(Face/PII · Disturbing · Quality)&quot;]
+    end
+
+    subgraph Sim[&quot;Customer Simulation&quot;]
+        CustAgent[&quot;ACME Customer Agent\n(Stateful Gemini 2.5 Persona)&quot;]
+    end
+
+    subgraph Obs[&quot;Observability (:6006)&quot;]
+        OTel[&quot;OpenTelemetry + OpenInference\n(conversation -&gt; chat_turn -&gt; spans)&quot;]
+        Phoenix[&quot;Arize Phoenix Dashboard\n(Traces · Spans · Media Links)&quot;]
+    end
+
+    Rep --&gt; ChatUI
+    ChatUI --&gt;|&quot;HTTP POST + Bearer&quot;| Auth --&gt; MIME
+    MIME --&gt; TAgent &amp; IAgent &amp; AAgent &amp; VAgent
+    TAgent &amp; IAgent &amp; AAgent &amp; VAgent --&gt;|&quot;Structured Pydantic Result&quot;| ChatUI
+    ChatUI --&gt;|&quot;Flagged -&gt; Block + Rationale&quot;| FeedbackUI
+    ChatUI --&gt;|&quot;Safe -&gt; Text + BinaryContent&quot;| CustAgent
+    State &lt;--&gt; CustAgent
+    CustAgent --&gt;|&quot;Contextual Reply&quot;| ChatUI
+    ChatUI -.-&gt;|&quot;OTLP HTTP /v1/traces&quot;| OTel --&gt; Phoenix
+    CustAgent -.-&gt;|&quot;Instrumented Agent Spans&quot;| OTel">
+          <pre class="mono" style="text-align:left;font-size:0.78rem;color:var(--text-muted);overflow:auto;">flowchart LR
+    subgraph UI[&quot;Gradio 5 Training Cockpit (:7860)&quot;]
+        Rep[&quot;Trainee Support Rep\n(Text / Image / Audio / Video)&quot;]
+        ChatUI[&quot;gr.ChatInterface\n+ MultimodalTextbox&quot;]
+        FeedbackUI[&quot;Moderation Feedback Sidebar\n(Real-Time Rationale &amp; ASR)&quot;]
+        State[&quot;gr.State\n(Pydantic AI Message History)&quot;]
+    end
+
+    subgraph API[&quot;FastAPI Guardrail Service (:8000)&quot;]
+        Auth[&quot;HTTPBearer Auth\n(USER_API_KEY)&quot;]
+        MIME[&quot;MIME &amp; Size Validator\n(filetype + 5MB Cap)&quot;]
+        TAgent[&quot;Text Moderation Agent\n(PII · Unfriendly · Unprofessional)&quot;]
+        IAgent[&quot;Image Moderation Agent\n(PII/Person · Disturbing · Low Quality)&quot;]
+        AAgent[&quot;Audio Moderation Agent\n(ASR Transcription · PII · Tone)&quot;]
+        VAgent[&quot;Video Moderation Agent\n(Face/PII · Disturbing · Quality)&quot;]
+    end
+
+    subgraph Sim[&quot;Customer Simulation&quot;]
+        CustAgent[&quot;ACME Customer Agent\n(Stateful Gemini 2.5 Persona)&quot;]
+    end
+
+    subgraph Obs[&quot;Observability (:6006)&quot;]
+        OTel[&quot;OpenTelemetry + OpenInference\n(conversation -&gt; chat_turn -&gt; spans)&quot;]
+        Phoenix[&quot;Arize Phoenix Dashboard\n(Traces · Spans · Media Links)&quot;]
+    end
+
+    Rep --&gt; ChatUI
+    ChatUI --&gt;|&quot;HTTP POST + Bearer&quot;| Auth --&gt; MIME
+    MIME --&gt; TAgent &amp; IAgent &amp; AAgent &amp; VAgent
+    TAgent &amp; IAgent &amp; AAgent &amp; VAgent --&gt;|&quot;Structured Pydantic Result&quot;| ChatUI
+    ChatUI --&gt;|&quot;Flagged -&gt; Block + Rationale&quot;| FeedbackUI
+    ChatUI --&gt;|&quot;Safe -&gt; Text + BinaryContent&quot;| CustAgent
+    State &lt;--&gt; CustAgent
+    CustAgent --&gt;|&quot;Contextual Reply&quot;| ChatUI
+    ChatUI -.-&gt;|&quot;OTLP HTTP /v1/traces&quot;| OTel --&gt; Phoenix
+    CustAgent -.-&gt;|&quot;Instrumented Agent Spans&quot;| OTel</pre>
+        </div>
+        
+
+        <div class="lifecycle-grid">
+          <div class="lifecycle-box happy">
+            <h4 class="mono" style="color:var(--accent-emerald);">✓ Nominal Production Request Path</h4>
+            <ol class="lifecycle-list">
+              <li>Trainee submits text + optional image/audio/video in Gradio 5 (<code class="inline-code">gr.MultimodalTextbox</code>); <code class="inline-code">gradio_app.py</code> dispatches to FastAPI (<code class="inline-code">:8000</code>).</li>
+<li><code class="inline-code">HTTPBearer</code> validates <code class="inline-code">USER_API_KEY</code>; <code class="inline-code">filetype</code> magic-byte inspection clears payload format and <code class="inline-code">&lt;5 MB</code> size limit.</li>
+<li>Corresponding Pydantic AI agent (<code class="inline-code">Text</code>, <code class="inline-code">Image</code>, <code class="inline-code">Audio</code>, or <code class="inline-code">Video</code>) returns typed <code class="inline-code">ModerationResult</code> within structured policy bounds.</li>
+<li>Safe turns invoke stateful <code class="inline-code">customer_agent.py</code> and emit nested <code class="inline-code">conversation -&gt; chat_turn -&gt; llm_customer</code> OTLP spans to Arize Phoenix.</li>
+            </ol>
+          </div>
+          <div class="lifecycle-box adversarial">
+            <h4 class="mono" style="color:var(--accent-red);">✕ Adversarial, Policy &amp; Fault-Handling Paths</h4>
+            <ul class="lifecycle-list">
+              <li>Spoken SSN/DOB in <code class="inline-code">audio_with_pii.mp3</code> is transcribed inline by <code class="inline-code">AudioModerationAgent</code> (<code class="inline-code">contains_pii=True</code>) and blocked before customer LLM sees it.</li>
+<li>Spoofed extension or &gt;<code class="inline-code">5 MB</code> binary upload fails magic-byte MIME validation deterministically at FastAPI ingress (<code class="inline-code">415</code>/<code class="inline-code">413</code>).</li>
+<li>Hostile/unfriendly trainee text triggers <code class="inline-code">TextModerationAgent</code> rationale feedback in the UI sidebar with zero downstream customer exposure.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03. Production-Ready Technical Features -->
+      <section class="cs-section" id="features">
+        <div class="cs-sec-hdr">
+          <div class="cs-sec-kicker mono">03 · Code-Grounded Implementation</div>
+          <h2 class="cs-sec-title">Production-Ready Technical Features</h2>
+          <p class="cs-sec-desc">Every capability below links directly to the verified source module, policy configuration, or CI workflow in <code class="inline-code">kenseiAmit/voxcoach-multimodal-coaching-simulator</code>.</p>
+        </div>
+        <div class="features-grid">
+          
+        <article class="feature-card">
+          <span class="feature-cat mono">Pre-Inference API</span>
+          <h3>Bearer-Secured FastAPI Moderation Microservice</h3>
+          <p>Exposes <code class="inline-code">/moderate_text</code>, <code class="inline-code">/moderate_image</code>, <code class="inline-code">/moderate_audio</code>, and <code class="inline-code">/moderate_video</code> with magic-byte MIME verification and 5 MB payload limits.</p>
+          <div class="source-links mono">
+            <a href="https://github.com/kenseiAmit/voxcoach-multimodal-coaching-simulator/blob/main/multimodal_moderation/fastapi_app.py" target="_blank" rel="noopener" class="source-pill" title="View multimodal_moderation/fastapi_app.py on GitHub"><span>📄 multimodal_moderation/fastapi_app.py</span><span>↗</span></a><a href="https://github.com/kenseiAmit/voxcoach-multimodal-coaching-simulator/blob/main/multimodal_moderation/env.py" target="_blank" rel="noopener" class="source-pill" title="View multimodal_moderation/env.py on GitHub"><span>📄 multimodal_moderation/env.py</span><span>↗</span></a>
+          </div>
+        </article>
+        
+
+        <article class="feature-card">
+          <span class="feature-cat mono">Typed Agent Contracts</span>
+          <h3>Four Specialized Pydantic AI Moderation Agents</h3>
+          <p>Binds Gemini 2.5 Flash-Lite outputs to strict Pydantic models covering PII, friendliness, professionalism, media quality, and audio ASR.</p>
+          <div class="source-links mono">
+            <a href="https://github.com/kenseiAmit/voxcoach-multimodal-coaching-simulator/blob/main/multimodal_moderation/types/moderation_result.py" target="_blank" rel="noopener" class="source-pill" title="View multimodal_moderation/types/moderation_result.py on GitHub"><span>📄 multimodal_moderation/types/moderation_result.py</span><span>↗</span></a><a href="https://github.com/kenseiAmit/voxcoach-multimodal-coaching-simulator/blob/main/multimodal_moderation/agents/audio_agent.py" target="_blank" rel="noopener" class="source-pill" title="View multimodal_moderation/agents/audio_agent.py on GitHub"><span>📄 multimodal_moderation/agents/audio_agent.py</span><span>↗</span></a><a href="https://github.com/kenseiAmit/voxcoach-multimodal-coaching-simulator/blob/main/multimodal_moderation/agents/image_agent.py" target="_blank" rel="noopener" class="source-pill" title="View multimodal_moderation/agents/image_agent.py on GitHub"><span>📄 multimodal_moderation/agents/image_agent.py</span><span>↗</span></a>
+          </div>
+        </article>
+        
+
+        <article class="feature-card">
+          <span class="feature-cat mono">Stateful Simulator</span>
+          <h3>Gradio 5 Multimodal Cockpit &amp; Customer Persona</h3>
+          <p>Manages multi-turn <code class="inline-code">gr.State</code> message history paired with real-time moderation feedback cards and stateful ACME customer responses.</p>
+          <div class="source-links mono">
+            <a href="https://github.com/kenseiAmit/voxcoach-multimodal-coaching-simulator/blob/main/multimodal_moderation/gradio_app.py" target="_blank" rel="noopener" class="source-pill" title="View multimodal_moderation/gradio_app.py on GitHub"><span>📄 multimodal_moderation/gradio_app.py</span><span>↗</span></a><a href="https://github.com/kenseiAmit/voxcoach-multimodal-coaching-simulator/blob/main/multimodal_moderation/agents/customer_agent.py" target="_blank" rel="noopener" class="source-pill" title="View multimodal_moderation/agents/customer_agent.py on GitHub"><span>📄 multimodal_moderation/agents/customer_agent.py</span><span>↗</span></a>
+          </div>
+        </article>
+        
+
+        <article class="feature-card">
+          <span class="feature-cat mono">Video &amp; Text Guards</span>
+          <h3>Video Face/PII &amp; Text Professionalism Agents</h3>
+          <p>Enforces face/PII and tone checks across MP4 uploads and chat replies via unified <code class="inline-code">Pydantic AI</code> instructions and <code class="inline-code">BinaryContent</code>.</p>
+          <div class="source-links mono">
+            <a href="https://github.com/kenseiAmit/voxcoach-multimodal-coaching-simulator/blob/main/multimodal_moderation/agents/video_agent.py" target="_blank" rel="noopener" class="source-pill" title="View multimodal_moderation/agents/video_agent.py on GitHub"><span>📄 multimodal_moderation/agents/video_agent.py</span><span>↗</span></a><a href="https://github.com/kenseiAmit/voxcoach-multimodal-coaching-simulator/blob/main/multimodal_moderation/agents/text_agent.py" target="_blank" rel="noopener" class="source-pill" title="View multimodal_moderation/agents/text_agent.py on GitHub"><span>📄 multimodal_moderation/agents/text_agent.py</span><span>↗</span></a>
+          </div>
+        </article>
+        
+
+        <article class="feature-card">
+          <span class="feature-cat mono">Observability</span>
+          <h3>Arize Phoenix OpenTelemetry + OpenInference</h3>
+          <p>Correlates all 4 modality checks and blocked turn feedback under a single root session trace on <code class="inline-code">:6006</code>.</p>
+          <div class="source-links mono">
+            <a href="https://github.com/kenseiAmit/voxcoach-multimodal-coaching-simulator/blob/main/multimodal_moderation/tracing.py" target="_blank" rel="noopener" class="source-pill" title="View multimodal_moderation/tracing.py on GitHub"><span>📄 multimodal_moderation/tracing.py</span><span>↗</span></a><a href="https://github.com/kenseiAmit/voxcoach-multimodal-coaching-simulator/blob/main/docs/metrics/evaluation_and_telemetry_summary.json" target="_blank" rel="noopener" class="source-pill" title="View docs/metrics/evaluation_and_telemetry_summary.json on GitHub"><span>📄 docs/metrics/evaluation_and_telemetry_summary.json</span><span>↗</span></a>
+          </div>
+        </article>
+        
+
+        <article class="feature-card">
+          <span class="feature-cat mono">Continuous Verification</span>
+          <h3>55-Test Offline CI + <code class="inline-code">pydantic-evals</code> <code class="inline-code">LLMJudge</code></h3>
+          <p>Pairs 10 multimodal <code class="inline-code">LLMJudge</code> scenarios (<code class="inline-code">100%</code> text/image/audio flag accuracy) with 55 offline <code class="inline-code">pytest</code> gates in GitHub Actions.</p>
+          <div class="source-links mono">
+            <a href="https://github.com/kenseiAmit/voxcoach-multimodal-coaching-simulator/blob/main/evals/common_evaluators.py" target="_blank" rel="noopener" class="source-pill" title="View evals/common_evaluators.py on GitHub"><span>📄 evals/common_evaluators.py</span><span>↗</span></a><a href="https://github.com/kenseiAmit/voxcoach-multimodal-coaching-simulator/blob/main/tests/test_fastapi_and_utils.py" target="_blank" rel="noopener" class="source-pill" title="View tests/test_fastapi_and_utils.py on GitHub"><span>📄 tests/test_fastapi_and_utils.py</span><span>↗</span></a><a href="https://github.com/kenseiAmit/voxcoach-multimodal-coaching-simulator/blob/main/.github/workflows/ci.yml" target="_blank" rel="noopener" class="source-pill" title="View .github/workflows/ci.yml on GitHub"><span>📄 .github/workflows/ci.yml</span><span>↗</span></a>
+          </div>
+        </article>
+        
+        </div>
+      </section>
+
+      <!-- 04. Architecture Decision Records -->
+      <section class="cs-section" id="adrs">
+        <div class="cs-sec-hdr">
+          <div class="cs-sec-kicker mono">04 · Engineering Trade-Offs (ADRs)</div>
+          <h2 class="cs-sec-title">Why This Architecture Over Naive Prototypes?</h2>
+          <p class="cs-sec-desc">Key architectural decisions balancing determinism, latency, cost, privacy, and operational maintainability.</p>
+        </div>
+        <div class="adr-wrap">
+          <table class="adr-table">
+            <thead>
+              <tr>
+                <th>Architectural Decision</th>
+                <th>Naive Prototype Anti-Pattern</th>
+                <th>Production Engineering Choice &amp; Outcome</th>
+              </tr>
+            </thead>
+            <tbody>
+              
+        <tr>
+          <td class="mono" style="font-weight:700;min-width:210px;">ADR-001 · Decoupled FastAPI Guardrail Service vs. Monolithic UI</td>
+          <td class="adr-anti">Embedding moderation calls directly inside Gradio event callbacks—impossible for other channels to reuse.</td>
+          <td class="adr-prod">Independent <code class="inline-code">HTTPBearer</code> FastAPI microservice (<code class="inline-code">:8000</code>) serving Gradio, Slack, or Zendesk identically.</td>
+        </tr>
+        
+
+        <tr>
+          <td class="mono" style="font-weight:700;min-width:210px;">ADR-002 · Magic-Byte <code class="inline-code">filetype</code> Inspection vs. Filename Extensions</td>
+          <td class="adr-anti">Trusting <code class="inline-code">.mp3</code>/<code class="inline-code">.jpg</code> filenames from untrusted clients.</td>
+          <td class="adr-prod">Inspecting binary headers via <code class="inline-code">filetype</code> + <code class="inline-code">5 MB</code> cap prior to decoding or LLM upload.</td>
+        </tr>
+        
+
+        <tr>
+          <td class="mono" style="font-weight:700;min-width:210px;">ADR-003 · Inline Audio ASR Inside Multimodal Schema vs. Separate STT Hop</td>
+          <td class="adr-anti">Chaining an external Whisper/STT service before moderation, adding latency and un-correlated traces.</td>
+          <td class="adr-prod">Single <code class="inline-code">AudioModerationAgent</code> pass producing transcription + PII/tone flags atomically inside one OTel span.</td>
+        </tr>
+        
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 05. Empirical Telemetry & Execution Traces -->
+      <section class="cs-section" id="telemetry">
+        <div class="cs-sec-hdr">
+          <div class="cs-sec-kicker mono">05 · Verified Execution Evidence</div>
+          <h2 class="cs-sec-title">Empirical Telemetry, Dashboards &amp; Runtime Traces</h2>
+          <p class="cs-sec-desc">Recorded execution traces, benchmark sweeps, and raw repository JSON artifacts.</p>
+        </div>
+
+        
+        <figure class="gallery-figure" style="margin-bottom:20px;">
+          <img src="../../assets/demos/voxcoach-multimodal-coaching-simulator.svg" alt="VoxCoach: Multimodal Coaching &amp; Guardrail Simulator live execution trace" />
+          <figcaption class="gallery-caption mono">Recorded Terminal Execution Trace · voxcoach-multimodal-coaching-simulator</figcaption>
+        </figure>
+        
+
+        <div class="gallery-grid">
+          
+        <figure class="gallery-figure">
+          <a href="../../assets/telemetry/voxcoach-multimodal-coaching-simulator.png" target="_blank" rel="noopener">
+            <img src="../../assets/telemetry/voxcoach-multimodal-coaching-simulator.png" alt="VoxCoach — Zero-Trust Multimodal Guardrail Architecture" loading="lazy" />
+          </a>
+          <figcaption class="gallery-caption mono">VoxCoach — Zero-Trust Multimodal Guardrail Architecture (Full-Res ↗)</figcaption>
+        </figure>
+        
+        </div>
+
+        
+        <div class="raw-json-panel" style="margin-top:20px;">
+          <div class="raw-json-bar mono">
+            <span>Verified Runtime Artifact · voxcoach-multimodal-coaching-simulator · FastAPI + Phoenix OTel</span>
+            <button type="button" class="icon-btn mono" style="height:26px;font-size:0.72rem;" data-copy-target="traceJsonPre" data-copy-label="Copied verified JSON artifact">Copy JSON</button>
+          </div>
+          <pre class="raw-json-pre mono" id="traceJsonPre" style="max-height:300px;">{
+  &quot;endpoint&quot;: &quot;POST /moderate_audio&quot;,
+  &quot;mime_type&quot;: &quot;audio/mpeg&quot;,
+  &quot;moderation_result&quot;: {
+    &quot;contains_pii&quot;: true,
+    &quot;is_unfriendly&quot;: false,
+    &quot;is_unprofessional&quot;: false,
+    &quot;rationale&quot;: &quot;Audio transcript discloses customer SSN and date of birth.&quot;
+  },
+  &quot;customer_agent_invoked&quot;: false
+}</pre>
+        </div>
+        
+      </section>
+
+      <!-- 06. Runbook, Quick Start & CI Gates -->
+      <section class="cs-section" id="runbook">
+        <div class="cs-sec-hdr">
+          <div class="cs-sec-kicker mono">06 · Reproduction &amp; Verification Gates</div>
+          <h2 class="cs-sec-title">Local Quick Start &amp; Continuous Integration</h2>
+          <p class="cs-sec-desc">GitHub Actions (<code class="inline-code">ci.yml</code>) executes all <code class="inline-code">55/55</code> offline <code class="inline-code">pytest</code> gates across <code class="inline-code">tests/</code> using <code class="inline-code">TestModel</code>, <code class="inline-code">TestClient</code>, and real binary media fixtures.</p>
+        </div>
+
+        <div class="raw-json-panel">
+          <div class="raw-json-bar mono">
+            <span>Clone, Seed &amp; Run Verification Suite</span>
+            <button type="button" class="icon-btn mono" style="height:26px;font-size:0.72rem;" data-copy-target="qsPre" data-copy-label="Copied setup commands">Copy Commands</button>
+          </div>
+          <pre class="raw-json-pre mono" id="qsPre" style="max-height:280px;">uv venv .venv
+source .venv/bin/activate
+uv pip install -e &quot;.[dev]&quot;
+
+# Run all 55 deterministic offline unit, FastAPI &amp; Gradio wiring tests (no API key needed)
+pytest tests/ -v -m &quot;not integration&quot; --ignore=tests/test_env_setup.py
+
+# Launch full platform (Arize Phoenix :6006 + FastAPI :8000 + Gradio 5 :7860)
+cp .env.example .env   # Set GEMINI_API_KEY and USER_API_KEY
+multimodal-moderation</pre>
+        </div>
+
+        <nav class="cs-pager" aria-label="Flagship Case Study Pagination">
+          <a href="../multi-agent-banking-system/" class="cs-pager-card">
+            <span class="cs-pager-dir mono">← Previous Flagship (#3)</span>
+            <span class="cs-pager-name">Multi-Agent Banking System (A2A + LangGraph)</span>
+          </a>
+          <a href="../pulmoscan-hardware-aware-onnx-radiology/" class="cs-pager-card" style="text-align:right;">
+            <span class="cs-pager-dir mono">Next Flagship (#5) →</span>
+            <span class="cs-pager-name">PulmoScan: Hardware-Aware Medical Vision &amp; FP16 ONNX</span>
+          </a>
+        </nav>
+      </section>
+    </main>
+
+    <main class="cs-main" data-lens-panel="business" hidden>
+      <!-- 01. Executive Value Summary -->
+      <section class="cs-section" id="biz-summary">
+        <div class="cs-sec-hdr">
+          <div class="cs-sec-kicker cs-kicker-emerald mono">01 · Executive Value Brief</div>
+          <h2 class="cs-sec-title">Commercial Thesis &amp; P&amp;L Impact</h2>
+        </div>
+        <div class="exec-brief-card">
+          <p class="exec-brief-copy">Customer service organizations spend weeks onboarding support agents via expensive senior-supervisor roleplay while struggling to police PII and tone across rich media (customer product photos, voice notes, and screen recordings). VoxCoach replaces manual roleplay queues with an always-on Gemini 2.5 customer simulator protected by a decoupled FastAPI guardrail service across all 4 modalities.</p>
+          <div class="exec-proof-bar mono">
+            <span>✓ 100% Grounded in Verified Repository Benchmarks</span>
+            <span>·</span>
+            <button type="button" class="link-btn mono" data-switch-lens="tech">Inspect Underlying Code &amp; Telemetry →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02. Pilot Trap vs Production Outcome -->
+      <section class="cs-section" id="biz-problem">
+        <div class="cs-sec-hdr">
+          <div class="cs-sec-kicker cs-kicker-emerald mono">02 · Commercial Risk vs. Production Unlock</div>
+          <h2 class="cs-sec-title">Why Prototype Pilots Stall — And How This Architecture Unblocks Launch</h2>
+          <p class="cs-sec-desc">Translating engineering guardrails, determinism, and cost controls into executive deployment readiness.</p>
+        </div>
+        <div class="lifecycle-grid">
+          <div class="lifecycle-box adversarial">
+            <h4 class="mono" style="color:var(--accent-red);">✕ Why Text-Only Guardrails Fail in Modern Support &amp; Coaching Pilots</h4>
+            <ul class="lifecycle-list">
+              <li>Text-only moderation misses spoken SSNs/DOBs inside voice notes and sensitive customer IDs inside uploaded product photos.</li>
+<li>Wiring guardrails directly inside a prototype UI prevents reuse across Zendesk, Slack, or live voice/chat channels.</li>
+<li>Unvalidated uploads allow spoofed extensions or oversized binaries to crash downstream inference endpoints.</li>
+<li>Without OpenTelemetry session correlation, compliance teams cannot audit why a specific trainee turn was blocked.</li>
+            </ul>
+          </div>
+          <div class="lifecycle-box happy">
+            <h4 class="mono" style="color:var(--accent-emerald);">✓ Commercial Outcomes Delivered by This Architecture</h4>
+            <ul class="lifecycle-list">
+              <li>Trainees practice realistic escalation handling 24/7 against a stateful AI customer without consuming senior supervisor hours.</li>
+<li>Every text, image, audio, and video payload passes magic-byte MIME validation and <code class="inline-code">HTTPBearer</code> Pydantic AI moderation first.</li>
+<li>Inline audio ASR catches spoken PII and hostile tone inside one FastAPI hop before the customer model ever runs.</li>
+<li>Full Arize Phoenix trace trees (<code class="inline-code">conversation -&gt; chat_turn -&gt; moderate_*</code>) give QA and compliance instant auditability.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03. 1:1 Production Feature -> Business Value Traceability Matrix -->
+      <section class="cs-section" id="biz-matrix">
+        <div class="cs-sec-hdr">
+          <div class="cs-sec-kicker cs-kicker-emerald mono">03 · 1:1 Feature-to-Value Traceability</div>
+          <h2 class="cs-sec-title">Production Feature → Business Value Mapping</h2>
+          <p class="cs-sec-desc">Every production engineering feature in <code class="inline-code">kenseiAmit/voxcoach-multimodal-coaching-simulator</code> mapped directly to the commercial risk it eliminates and the measurable value it delivers.</p>
+        </div>
+        <div class="adr-wrap fv-wrap">
+          <table class="adr-table fv-table">
+            <thead>
+              <tr>
+                <th>Production Engineering Feature (Source)</th>
+                <th>Business Risk / Bottleneck Eliminated</th>
+                <th>Value Lever</th>
+                <th>Quantified Business Outcome</th>
+              </tr>
+            </thead>
+            <tbody>
+              
+        <tr>
+          <td class="fv-col-feature">
+            <div class="fv-feat-name">Bearer-Secured 4-Modality FastAPI Guardrail API</div>
+            <div class="fv-source-list mono">
+              <a href="https://github.com/kenseiAmit/voxcoach-multimodal-coaching-simulator/blob/main/multimodal_moderation/fastapi_app.py" target="_blank" rel="noopener" class="source-pill" title="Inspect multimodal_moderation/fastapi_app.py on GitHub"><span>📄 fastapi_app.py</span><span>↗</span></a>
+            </div>
+          </td>
+          <td class="fv-col-risk">Channel-specific guardrail gaps leaving voice/image/video support uploads unmoderated.</td>
+          <td class="fv-col-lever">
+            <span class="lever-pill mono lever-emerald">Compliance &amp; Reuse</span>
+          </td>
+          <td class="fv-col-impact">Single reusable guardrail service protects <strong>Text, Image, Audio &amp; Video</strong> with magic-byte + <code class="inline-code">5 MB</code> enforcement.</td>
+        </tr>
+        
+
+        <tr>
+          <td class="fv-col-feature">
+            <div class="fv-feat-name">Inline Audio ASR + PII Moderation Agent</div>
+            <div class="fv-source-list mono">
+              <a href="https://github.com/kenseiAmit/voxcoach-multimodal-coaching-simulator/blob/main/multimodal_moderation/agents/audio_agent.py" target="_blank" rel="noopener" class="source-pill" title="Inspect multimodal_moderation/agents/audio_agent.py on GitHub"><span>📄 audio_agent.py</span><span>↗</span></a><a href="https://github.com/kenseiAmit/voxcoach-multimodal-coaching-simulator/blob/main/multimodal_moderation/types/moderation_result.py" target="_blank" rel="noopener" class="source-pill" title="Inspect multimodal_moderation/types/moderation_result.py on GitHub"><span>📄 moderation_result.py</span><span>↗</span></a>
+            </div>
+          </td>
+          <td class="fv-col-risk">Spoken SSN/DOB PII escaping text-only regex filters in customer support voice notes.</td>
+          <td class="fv-col-lever">
+            <span class="lever-pill mono lever-amber">GDPR / PII Shield</span>
+          </td>
+          <td class="fv-col-impact"><strong><code class="inline-code">100%</code> audio &amp; image flag accuracy</strong> in <code class="inline-code">evals/</code> before downstream LLM invocation.</td>
+        </tr>
+        
+
+        <tr>
+          <td class="fv-col-feature">
+            <div class="fv-feat-name">Arize Phoenix OpenTelemetry + 55-Test CI</div>
+            <div class="fv-source-list mono">
+              <a href="https://github.com/kenseiAmit/voxcoach-multimodal-coaching-simulator/blob/main/multimodal_moderation/tracing.py" target="_blank" rel="noopener" class="source-pill" title="Inspect multimodal_moderation/tracing.py on GitHub"><span>📄 tracing.py</span><span>↗</span></a><a href="https://github.com/kenseiAmit/voxcoach-multimodal-coaching-simulator/blob/main/.github/workflows/ci.yml" target="_blank" rel="noopener" class="source-pill" title="Inspect .github/workflows/ci.yml on GitHub"><span>📄 ci.yml</span><span>↗</span></a>
+            </div>
+          </td>
+          <td class="fv-col-risk">Silent regressions in multimodal moderation schemas or untraceable blocked sessions.</td>
+          <td class="fv-col-lever">
+            <span class="lever-pill mono lever-blue">Audit &amp; Velocity</span>
+          </td>
+          <td class="fv-col-impact"><strong><code class="inline-code">55/55</code> offline CI gates</strong> + full multi-turn OTel span trees on <code class="inline-code">:6006</code>.</td>
+        </tr>
+        
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 04. Value-Chain Flow Diagram -->
+      <section class="cs-section" id="biz-flow">
+        <div class="cs-sec-hdr">
+          <div class="cs-sec-kicker cs-kicker-emerald mono">04 · End-to-End Value Delivery Chain</div>
+          <h2 class="cs-sec-title">Engineering Control → Operational Mechanism → Business Outcome</h2>
+          <p class="cs-sec-desc">How architectural invariants convert directly into FinOps margin, SLA speed, and regulatory protection.</p>
+        </div>
+        <div class="mermaid-stage" data-mermaid-src="flowchart LR
+  subgraph Controls[&quot;Multimodal Guardrail Controls&quot;]
+    C1[&quot;HTTPBearer + Magic-Byte Gate (&lt;5MB)&quot;]
+    C2[&quot;4 Pydantic AI Modality Agents&quot;]
+    C3[&quot;Arize Phoenix OTel Span Tree&quot;]
+  end
+  subgraph Mech[&quot;Operational Mechanism&quot;]
+    M1[&quot;Rejects Spoofed/Oversized Media&quot;]
+    M2[&quot;Inline Audio ASR + Image/Text PII Block&quot;]
+    M3[&quot;Unified Session Traceability&quot;]
+  end
+  subgraph ROI[&quot;Commercial Business Value&quot;]
+    V1[&quot;24/7 Automated Agent Coaching&quot;]
+    V2[&quot;Zero Multimodal PII / Tone Exposure&quot;]
+    V3[&quot;Drop-In Reuse Across Zendesk/Slack&quot;]
+  end
+  C1 --&gt; M1 --&gt; V1
+  C2 --&gt; M2 --&gt; V2
+  C3 --&gt; M3 --&gt; V3">
+          <pre class="mono" style="text-align:left;font-size:0.78rem;color:var(--text-muted);overflow:auto;">flowchart LR
+  subgraph Controls[&quot;Multimodal Guardrail Controls&quot;]
+    C1[&quot;HTTPBearer + Magic-Byte Gate (&lt;5MB)&quot;]
+    C2[&quot;4 Pydantic AI Modality Agents&quot;]
+    C3[&quot;Arize Phoenix OTel Span Tree&quot;]
+  end
+  subgraph Mech[&quot;Operational Mechanism&quot;]
+    M1[&quot;Rejects Spoofed/Oversized Media&quot;]
+    M2[&quot;Inline Audio ASR + Image/Text PII Block&quot;]
+    M3[&quot;Unified Session Traceability&quot;]
+  end
+  subgraph ROI[&quot;Commercial Business Value&quot;]
+    V1[&quot;24/7 Automated Agent Coaching&quot;]
+    V2[&quot;Zero Multimodal PII / Tone Exposure&quot;]
+    V3[&quot;Drop-In Reuse Across Zendesk/Slack&quot;]
+  end
+  C1 --&gt; M1 --&gt; V1
+  C2 --&gt; M2 --&gt; V2
+  C3 --&gt; M3 --&gt; V3</pre>
+        </div>
+      </section>
+
+      <!-- 05. Interactive Unit-Economics & ROI Simulator -->
+      <section class="cs-section" id="biz-simulator">
+        <div class="cs-sec-hdr">
+          <div class="cs-sec-kicker cs-kicker-emerald mono">05 · Interactive Scale &amp; Unit-Economics Model</div>
+          <h2 class="cs-sec-title">Contact-Center Coaching &amp; Multimodal PII Risk Simulator</h2>
+          <p class="cs-sec-desc">Models annual senior supervisor coaching hours reclaimed and multimodal PII/tone incidents blocked pre-inference.</p>
+        </div>
+
+        <div class="sim-panel" data-sim-type="voxcoach">
+          <div class="sim-controls-grid">
+            
+        <div class="sim-control">
+          <div class="sim-control-top">
+            <label for="simTrainees" class="sim-label">Support Agents Onboarded / Upskilled Annually</label>
+            <span class="sim-readout mono" id="simTrainees_val" data-unit="agents/yr">400</span>
+          </div>
+          <input
+            type="range"
+            id="simTrainees"
+            class="sim-slider"
+            min="50"
+            max="5000"
+            step="50"
+            value="400"
+          />
+          <div class="sim-range-bounds mono">
+            <span>50 agents/yr</span>
+            <span>5,000 agents/yr</span>
+          </div>
+        </div>
+        
+
+        <div class="sim-control">
+          <div class="sim-control-top">
+            <label for="simHrsSaved" class="sim-label">Supervisor Roleplay Hours Saved per Agent</label>
+            <span class="sim-readout mono" id="simHrsSaved_val" data-unit="hrs">8</span>
+          </div>
+          <input
+            type="range"
+            id="simHrsSaved"
+            class="sim-slider"
+            min="2"
+            max="24"
+            step="1"
+            value="8"
+          />
+          <div class="sim-range-bounds mono">
+            <span>2 hrs</span>
+            <span>24 hrs</span>
+          </div>
+        </div>
+        
+          </div>
+
+          <div class="sim-results-grid" id="simOutputs"></div>
+
+          <div class="sim-comparison-bar-wrap">
+            <div class="sim-bar-labels mono">
+              <span id="simBarLeftLabel">Baseline vs. Production Comparison</span>
+              <span id="simBarRightLabel"></span>
+            </div>
+            <div class="sim-bar-track">
+              <div class="sim-bar-fill" id="simBarFill" style="width:62%;"></div>
+            </div>
+          </div>
+
+          <div class="sim-footnote">
+            <strong class="mono">Benchmark Formula Basis:</strong> Grounded in repo benchmarks: <code class="inline-code">55/55</code> offline pytest gates + <code class="inline-code">100%</code> text/image/audio flag accuracy (<code class="inline-code">evals/</code>); models automated guardrail screening across <code class="inline-code">12</code> simulated turns per agent.
+          </div>
+        </div>
+      </section>
+
+      <!-- 06. Executive Stakeholder Sign-Off Grid -->
+      <section class="cs-section" id="biz-stakeholders">
+        <div class="cs-sec-hdr">
+          <div class="cs-sec-kicker cs-kicker-emerald mono">06 · Cross-Functional Buyer Alignment</div>
+          <h2 class="cs-sec-title">Why Every Enterprise Stakeholder Signs Off</h2>
+          <p class="cs-sec-desc">How this single architecture aligns Engineering, Finance, Security, Legal/Compliance, and Business Operations.</p>
+        </div>
+
+        <div class="stakeholders-grid">
+          
+        <article class="stakeholder-card">
+          <div class="stakeholder-top">
+            <span class="stakeholder-role mono">VP Customer Experience</span>
+            <span class="stakeholder-metric mono">24/7 Escalation Readiness</span>
+          </div>
+          <p class="stakeholder-pitch">Accelerates new-hire ramp time with realistic stateful AI customer simulations instead of scheduling scarce senior leads.</p>
+        </article>
+        
+
+        <article class="stakeholder-card">
+          <div class="stakeholder-top">
+            <span class="stakeholder-role mono">CISO / Data Protection Officer</span>
+            <span class="stakeholder-metric mono">100% Audio/Image PII Block</span>
+          </div>
+          <p class="stakeholder-pitch">Halts spoken SSNs, faces, and hostile replies in FastAPI middleware before external storage or downstream LLMs.</p>
+        </article>
+        
+
+        <article class="stakeholder-card">
+          <div class="stakeholder-top">
+            <span class="stakeholder-role mono">Head of AI Platform</span>
+            <span class="stakeholder-metric mono">Decoupled Microservice + OTel</span>
+          </div>
+          <p class="stakeholder-pitch">Clean <code class="inline-code">:8000</code> OpenAPI service and Phoenix OTLP traces drop into any support stack without rewriting UI code.</p>
+        </article>
+        
+        </div>
+
+        <nav class="cs-pager" aria-label="Flagship Business Case Pagination" style="margin-top:32px;">
+          <a href="../multi-agent-banking-system/business/" class="cs-pager-card">
+            <span class="cs-pager-dir mono">← Previous Business Case (#3)</span>
+            <span class="cs-pager-name">Multi-Agent Banking System (A2A + LangGraph)</span>
+          </a>
+          <a href="../pulmoscan-hardware-aware-onnx-radiology/business/" class="cs-pager-card" style="text-align:right;">
+            <span class="cs-pager-dir mono">Next Business Case (#5) →</span>
+            <span class="cs-pager-name">PulmoScan: Hardware-Aware Medical Vision &amp; FP16 ONNX</span>
+          </a>
+        </nav>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div style="font-weight:800;font-size:1.02rem;">Amit Kumar (@kenseiAmit)</div>
+        <div class="mono" style="font-size:0.78rem;color:var(--text-muted);margin-top:4px;">
+          Data, MLOps &amp; Agentic AI Engineer · IIT Kanpur · Stockholm, Sweden
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a href="../../" class="btn btn-ghost btn-sm">← Personal Home</a>
+        <a href="../../portfolio/" class="btn btn-secondary btn-sm">Full Portfolio (37 Systems) →</a>
+        <a href="https://github.com/kenseiAmit/voxcoach-multimodal-coaching-simulator" target="_blank" rel="noopener" class="btn btn-primary btn-sm">GitHub Repository ↗</a>
+        <a href="https://www.linkedin.com/in/kenseiamit/" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">LinkedIn ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toastContainer" aria-live="polite"></div>
+  <script type="module" src="../../js/case-study.js"></script>
+</body>
+</html>

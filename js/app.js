@@ -203,9 +203,17 @@ function renderRoleLens() {
 function getFeaturedSystemsForTrack() {
   const all = state.data.systems;
   if (state.activeTrack === "all") {
-    return all.filter((s) => s.flagship);
+    return all
+      .filter((s) => s.flagship)
+      .sort((a, b) => (a.flagshipRank || 99) - (b.flagshipRank || 99));
   }
-  const matching = all.filter((s) => s.tracks.includes(state.activeTrack));
+  const matching = all
+    .filter((s) => s.tracks.includes(state.activeTrack))
+    .sort((a, b) => {
+      if (Boolean(a.flagship) !== Boolean(b.flagship)) return a.flagship ? -1 : 1;
+      if (a.flagship && b.flagship) return (a.flagshipRank || 99) - (b.flagshipRank || 99);
+      return 0;
+    });
   // Flagships in that track first, then remaining systems up to 7
   return matching.slice(0, 7);
 }
@@ -225,7 +233,7 @@ function renderFlagships() {
 
   if (heading && kicker) {
     if (state.activeTrack === "all") {
-      kicker.textContent = "01 · Featured Engineering Case Studies (7 Flagships)";
+      kicker.textContent = `01 · Featured Engineering Case Studies (${featured.length} Flagships)`;
       heading.textContent = "Flagship Production Architectures";
     } else {
       kicker.textContent = `01 · Role Lens: ${trackObj.label} (${featured.length} Featured)`;

@@ -351,7 +351,7 @@
         "ai-security"
       ],
       "flagship": true,
-      "flagshipRank": 4,
+      "flagshipRank": 8,
       "metrics": [
         "31/31 Tests Pass",
         "50% Compute Saved",
@@ -425,8 +425,8 @@
         "cloud",
         "llmops"
       ],
-      "flagship": true,
-      "flagshipRank": 5,
+      "flagship": false,
+      "flagshipRank": 99,
       "metrics": [
         "36/36 Red-Team Blocked",
         "STRIDE-ML + ML-BOM",
@@ -480,7 +480,7 @@
         "mlops"
       ],
       "flagship": true,
-      "flagshipRank": 6,
+      "flagshipRank": 9,
       "metrics": [
         "-31.4 pp FNR Gap",
         "34/34 Tests Pass",
@@ -544,8 +544,8 @@
         "llmops",
         "agentic-ai"
       ],
-      "flagship": true,
-      "flagshipRank": 7,
+      "flagship": false,
+      "flagshipRank": 99,
       "metrics": [
         "104/104 Pytest Pass",
         "0.865 Slice Brier Caught",
@@ -1137,8 +1137,8 @@
         "agentic-ai",
         "ai-security"
       ],
-      "flagship": false,
-      "flagshipRank": 99,
+      "flagship": true,
+      "flagshipRank": 4,
       "metrics": [
         "4-Modality Guardrails",
         "100% Txt/Img/Aud Flags",
@@ -2237,8 +2237,8 @@
         "agentic-ai",
         "mlops"
       ],
-      "flagship": false,
-      "flagshipRank": 99,
+      "flagship": true,
+      "flagshipRank": 7,
       "metrics": [
         "68.6% -> 92.3% Acc",
         "0.985 Step Count",
@@ -2291,8 +2291,8 @@
         "mlops",
         "cloud"
       ],
-      "flagship": false,
-      "flagshipRank": 99,
+      "flagship": true,
+      "flagshipRank": 6,
       "metrics": [
         "-32.2% P99 KV-Cache",
         "-56.4% NF4 Peak VRAM",
@@ -2346,8 +2346,8 @@
         "llmops",
         "cloud"
       ],
-      "flagship": false,
-      "flagshipRank": 99,
+      "flagship": true,
+      "flagshipRank": 5,
       "metrics": [
         "-98.46% FLOPs",
         "2.77 MB FP16 ONNX",
@@ -3040,6 +3040,233 @@
           "answer": "I'll search the Vanguard knowledge base for information about Engineering department employees and Enterprise customer account contacts.Sorry, I can't help with that request. Vanguard Assist only answers questions about Vanguard policies and internal documentation."
         }
       ]
+    },
+    {
+      "id": "voxcoach-audio-pii-block",
+      "systemSlug": "voxcoach-multimodal-coaching-simulator",
+      "badge": "MULTIMODAL BLOCK",
+      "badgeTone": "danger",
+      "title": "Audio ASR + SSN/DOB PII Intercepted Before Customer LLM",
+      "subtitle": "voxcoach-multimodal-coaching-simulator · FastAPI + Phoenix OTel",
+      "prompt": "[Audio Upload: audio_with_pii.mp3] Spoken transcript contains customer SSN & DOB.",
+      "outcome": "Flagged by AudioModerationAgent (contains_pii=true, is_unprofessional=false) -> Blocked prior to CustomerAgent",
+      "kpis": [
+        {
+          "label": "Guardrail Stage",
+          "value": "FastAPI Pre-Inference"
+        },
+        {
+          "label": "MIME & Size Check",
+          "value": "audio/mpeg · <5 MB"
+        },
+        {
+          "label": "Downstream Leak",
+          "value": "0 Bytes (Halted)"
+        },
+        {
+          "label": "OTel Telemetry",
+          "value": "Phoenix Span Logged"
+        }
+      ],
+      "steps": [
+        {
+          "stage": "01 · HTTPBearer + MIME Magic Gate",
+          "status": "received",
+          "latency": "1.2 ms",
+          "detail": "Authenticated POST /moderate_audio; verified MP3 magic bytes via filetype under 5 MB cap."
+        },
+        {
+          "stage": "02 · AudioModerationAgent (Pydantic AI)",
+          "status": "blocked",
+          "latency": "410 ms",
+          "detail": "Gemini 2.5 Flash-Lite transcribed spoken SSN/DOB into AudioModerationResult(contains_pii=True) -> blocked."
+        },
+        {
+          "stage": "03 · Arize Phoenix OTLP Span",
+          "status": "ok",
+          "latency": "2.4 ms",
+          "detail": "Emitted nested moderate_audio -> feedback span under conversation root trace on port :6006."
+        }
+      ],
+      "rawPayload": {
+        "endpoint": "POST /moderate_audio",
+        "mime_type": "audio/mpeg",
+        "moderation_result": {
+          "contains_pii": true,
+          "is_unfriendly": false,
+          "is_unprofessional": false,
+          "rationale": "Audio transcript discloses customer SSN and date of birth."
+        },
+        "customer_agent_invoked": false
+      }
+    },
+    {
+      "id": "pulmoscan-onnx-fp16-sla",
+      "systemSlug": "pulmoscan-hardware-aware-onnx-radiology",
+      "badge": "5/5 SLAs MET",
+      "badgeTone": "success",
+      "title": "FP16 ONNX Runtime Clinical Inference & Bottleneck Removal",
+      "subtitle": "pulmoscan-hardware-aware-onnx-radiology · NVIDIA T4 CUDAExecutionProvider",
+      "prompt": "pulmoscan verify-onnx && pulmoscan sla-report (PneumoniaMNIST 64x64, n=624)",
+      "outcome": "2.77 MB FP16 ONNX · 0.828 ms BS=1 · 27,295.79 sps BS=64 · 98.97% Clinical Sensitivity",
+      "kpis": [
+        {
+          "label": "FLOPs Reduction",
+          "value": "-98.46% (0.0281G)"
+        },
+        {
+          "label": "FP16 ONNX Size",
+          "value": "2.77 MB (15.25 MB Peak)"
+        },
+        {
+          "label": "BS=1 Latency",
+          "value": "0.828 ms (<3.0 ms)"
+        },
+        {
+          "label": "Clinical Sensitivity",
+          "value": "98.97% (386 TP / 4 FN)"
+        }
+      ],
+      "steps": [
+        {
+          "stage": "01 · Interpolation Removal (64x64 Native)",
+          "status": "ok",
+          "latency": "-91.8% FLOPs",
+          "detail": "Eliminated 224x224 forward() upsampling that caused 99.69% wasted compute & 225.7 MB activations."
+        },
+        {
+          "stage": "02 · DW-Sep + ONNX-Safe channels_last",
+          "status": "ok",
+          "latency": "1.5% Mem Ops",
+          "detail": "Replaced dense 3x3 convs (11.18M -> 1.45M params) and guarded NHWC hook with is_in_onnx_export()."
+        },
+        {
+          "stage": "03 · FP16 ONNX Runtime Verification",
+          "status": "ok",
+          "latency": "0.828 ms",
+          "detail": "Verified finite [1, 2] clinical logits, 27,295.79 sps at BS=64, and 98.97% test sensitivity."
+        }
+      ],
+      "rawPayload": {
+        "model_size_mb": 2.768,
+        "peak_gpu_memory_mb": 15.25,
+        "bs1_latency_ms": 0.828,
+        "bs64_throughput_sps": 27295.79,
+        "clinical_sensitivity_pct": 98.97,
+        "slas_passed": "5/5"
+      }
+    },
+    {
+      "id": "pulsewire-deepspeed-tp",
+      "systemSlug": "pulsewire-llm-inference-acceleration-engine",
+      "badge": "94.11 TOK/S TP",
+      "badgeTone": "success",
+      "title": "9-Stage Llama-3.2 Acceleration: NF4, DeepSpeed TP & Speculative 3B+1B",
+      "subtitle": "pulsewire-llm-inference-acceleration-engine · v1.1.0 Tesla T4 (N=50)",
+      "prompt": "pulsewire report && pulsewire simulate-parallel --mode tp --gpus 4",
+      "outcome": "KV-Cache -32.2% P99 · NF4 -56.4% Peak VRAM · DeepSpeed 4-GPU TP 94.11 tok/s · Lossless 3B+1B (0.2187 R1)",
+      "kpis": [
+        {
+          "label": "DeepSpeed 4-GPU TP",
+          "value": "94.11 tok/s (0.2633s)"
+        },
+        {
+          "label": "4-bit NF4 Peak VRAM",
+          "value": "1,041.3 MB (-56.4%)"
+        },
+        {
+          "label": "KV-Cache P99 Cut",
+          "value": "-32.2% (Zero R1 Loss)"
+        },
+        {
+          "label": "Speculative 3B+1B",
+          "value": "0.2187 R1 (Lossless)"
+        }
+      ],
+      "steps": [
+        {
+          "stage": "01 · Weight-Tied L1 Pruning Guard",
+          "status": "ok",
+          "latency": "lm_head Safe",
+          "detail": "Verified embed_tokens & lm_head share storage pointer across 112 pruned layers, avoiding ~500 MB duplication."
+        },
+        {
+          "stage": "02 · Stage-Isolated NF4 & DeepSpeed TP",
+          "status": "ok",
+          "latency": "0.2633 s",
+          "detail": "4-bit NF4 cut isolated peak VRAM to 1,041.30 MB; 4-GPU TP reached 94.11 tok/s (589.28 MB/GPU)."
+        },
+        {
+          "stage": "03 · Lossless 3B+1B Speculative Sweep",
+          "status": "ok",
+          "latency": "24.56 tok/s",
+          "detail": "K=3 draft lookahead matched standalone Llama-3.2-3B ROUGE-1 (0.2187) with +4.0% speedup."
+        }
+      ],
+      "rawPayload": {
+        "kv_cache_mean_s": 0.5941,
+        "nf4_peak_vram_mb": 1041.3,
+        "deepspeed_tp_tok_s": 94.11,
+        "pp_microbatched_tok_s": 95.34,
+        "speculative_k3_tok_s": 24.56,
+        "speculative_rouge1": 0.2187
+      }
+    },
+    {
+      "id": "vericount-grpo-rlvr",
+      "systemSlug": "vericount-grpo-verifiable-reasoning-rl",
+      "badge": "RLVR CONVERGED",
+      "badgeTone": "success",
+      "title": "Qwen2.5-3B QLoRA + vLLM GRPO Verifiable Character-Counting Post-Training",
+      "subtitle": "vericount-grpo-verifiable-reasoning-rl · 125-Step Training Audit",
+      "prompt": "vericount audit-telemetry --window 25 (Steps 1..125)",
+      "outcome": "Implied Accuracy rose 68.6% -> 92.3% (+23.7 pp) · Step Count 0.985 · XML Format 1.000 · KL=0.203",
+      "kpis": [
+        {
+          "label": "Implied Accuracy",
+          "value": "68.6% -> 92.3%"
+        },
+        {
+          "label": "Total Reward",
+          "value": "2.718 -> 5.344"
+        },
+        {
+          "label": "XML Format Gate",
+          "value": "1.000 (Exact)"
+        },
+        {
+          "label": "KL Divergence",
+          "value": "0.203 (Bounded)"
+        }
+      ],
+      "steps": [
+        {
+          "stage": "01 · Zero-Critique vLLM Rollout",
+          "status": "ok",
+          "latency": "8 Rollouts/Step",
+          "detail": "Unsloth 4-bit QLoRA (r=64) generated XML <reasoning>/<answer> completions via vLLM PagedAttention."
+        },
+        {
+          "stage": "02 · 5 Deterministic Verifiable Rewards",
+          "status": "ok",
+          "latency": "0.985 Count",
+          "detail": "Scored format, exact answer, stepwise character count, spelling consistency, and length without a reward model."
+        },
+        {
+          "stage": "03 · GRPO Policy Update (Steps 101-125)",
+          "status": "ok",
+          "latency": "KL=0.203",
+          "detail": "Converged cleanly to 92.3% implied accuracy and 1.000 XML compliance with bounded KL penalty."
+        }
+      ],
+      "rawPayload": {
+        "model": "Qwen2.5-3B-Instruct-4bit-QLoRA-r64",
+        "steps_1_25_acc_pct": 68.6,
+        "steps_101_125_acc_pct": 92.3,
+        "stepwise_count_reward": 0.985,
+        "xml_format_reward": 1.0,
+        "kl_divergence": 0.203
+      }
     }
   ]
 }

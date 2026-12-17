@@ -874,5 +874,288 @@ BUSINESS_SPECS: dict[str, dict] = {
             {"role": "Head of AI Platform / FinOps", "metric": "-75% Retries · -56.8% Context", "pitch": "Eliminates blind retry storms on incomplete customer uploads and cuts long-running agent context token bills more than in half."},
             {"role": "VP Supply Chain Risk", "metric": "Timeout-Safe Corroboration", "pitch": "Briefings never crash when a single feed times out, and supplier escalations require multi-source date-verified evidence."}
         ]
+    },
+    "voxcoach-multimodal-coaching-simulator": {
+        "bizKicker": "BUSINESS VALUE & ROI · MULTIMODAL CONTACT-CENTER & PII SHIELD",
+        "bizHeadline": "Automating 4-Modality Support Coaching While Blocking Voice, Image & Text PII Leaks Pre-Inference",
+        "executiveSummary": (
+            "Customer service organizations spend weeks onboarding support agents via expensive senior-supervisor roleplay while struggling "
+            "to police PII and tone across rich media (customer product photos, voice notes, and screen recordings). VoxCoach replaces manual "
+            "roleplay queues with an always-on Gemini 2.5 customer simulator protected by a decoupled FastAPI guardrail service across all 4 modalities."
+        ),
+        "bizKpis": [
+            {"val": "4 Modalities", "lbl": "Unified Risk Perimeter", "sub": "Text · Image · Audio ASR · Video"},
+            {"val": "0 Bytes", "lbl": "Audio / Text PII Exposure", "sub": "Pre-Inference FastAPI Interception"},
+            {"val": "100% Flag", "lbl": "Txt / Img / Aud Eval Rate", "sub": "Verified via pydantic-evals LLMJudge"},
+            {"val": "55 / 55", "lbl": "Automated CI Safety Gates", "sub": "OpenTelemetry Spans on :6006"}
+        ],
+        "pilotTrap": {
+            "title": "Why Text-Only Guardrails Fail in Modern Support & Coaching Pilots",
+            "points": [
+                "Text-only moderation misses spoken SSNs/DOBs inside voice notes and sensitive customer IDs inside uploaded product photos.",
+                "Wiring guardrails directly inside a prototype UI prevents reuse across Zendesk, Slack, or live voice/chat channels.",
+                "Unvalidated uploads allow spoofed extensions or oversized binaries to crash downstream inference endpoints.",
+                "Without OpenTelemetry session correlation, compliance teams cannot audit why a specific trainee turn was blocked."
+            ]
+        },
+        "prodOutcome": {
+            "title": "Commercial Outcomes Delivered by This Architecture",
+            "points": [
+                "Trainees practice realistic escalation handling 24/7 against a stateful AI customer without consuming senior supervisor hours.",
+                "Every text, image, audio, and video payload passes magic-byte MIME validation and `HTTPBearer` Pydantic AI moderation first.",
+                "Inline audio ASR catches spoken PII and hostile tone inside one FastAPI hop before the customer model ever runs.",
+                "Full Arize Phoenix trace trees (`conversation -> chat_turn -> moderate_*`) give QA and compliance instant auditability."
+            ]
+        },
+        "featureValueMap": [
+            {"feature": "Bearer-Secured 4-Modality FastAPI Guardrail API", "files": ["multimodal_moderation/fastapi_app.py"], "riskEliminated": "Channel-specific guardrail gaps leaving voice/image/video support uploads unmoderated.", "lever": "Compliance & Reuse", "leverTone": "emerald", "impact": "Single reusable guardrail service protects **Text, Image, Audio & Video** with magic-byte + `5 MB` enforcement."},
+            {"feature": "Inline Audio ASR + PII Moderation Agent", "files": ["multimodal_moderation/agents/audio_agent.py", "multimodal_moderation/types/moderation_result.py"], "riskEliminated": "Spoken SSN/DOB PII escaping text-only regex filters in customer support voice notes.", "lever": "GDPR / PII Shield", "leverTone": "amber", "impact": "**`100%` audio & image flag accuracy** in `evals/` before downstream LLM invocation."},
+            {"feature": "Arize Phoenix OpenTelemetry + 55-Test CI", "files": ["multimodal_moderation/tracing.py", ".github/workflows/ci.yml"], "riskEliminated": "Silent regressions in multimodal moderation schemas or untraceable blocked sessions.", "lever": "Audit & Velocity", "leverTone": "blue", "impact": "**`55/55` offline CI gates** + full multi-turn OTel span trees on `:6006`."}
+        ],
+        "valueMermaid": """flowchart LR
+  subgraph Controls["Multimodal Guardrail Controls"]
+    C1["HTTPBearer + Magic-Byte Gate (<5MB)"]
+    C2["4 Pydantic AI Modality Agents"]
+    C3["Arize Phoenix OTel Span Tree"]
+  end
+  subgraph Mech["Operational Mechanism"]
+    M1["Rejects Spoofed/Oversized Media"]
+    M2["Inline Audio ASR + Image/Text PII Block"]
+    M3["Unified Session Traceability"]
+  end
+  subgraph ROI["Commercial Business Value"]
+    V1["24/7 Automated Agent Coaching"]
+    V2["Zero Multimodal PII / Tone Exposure"]
+    V3["Drop-In Reuse Across Zendesk/Slack"]
+  end
+  C1 --> M1 --> V1
+  C2 --> M2 --> V2
+  C3 --> M3 --> V3""",
+        "simulator": {
+            "id": "voxcoach",
+            "title": "Contact-Center Coaching & Multimodal PII Risk Simulator",
+            "subtitle": "Models annual senior supervisor coaching hours reclaimed and multimodal PII/tone incidents blocked pre-inference.",
+            "sliders": [
+                {"id": "simTrainees", "label": "Support Agents Onboarded / Upskilled Annually", "min": 50, "max": 5000, "step": 50, "default": 400, "unit": "agents/yr"},
+                {"id": "simHrsSaved", "label": "Supervisor Roleplay Hours Saved per Agent", "min": 2, "max": 24, "step": 1, "default": 8, "unit": "hrs"}
+            ],
+            "footnote": "Grounded in repo benchmarks: `55/55` offline pytest gates + `100%` text/image/audio flag accuracy (`evals/`); models automated guardrail screening across `12` simulated turns per agent."
+        },
+        "stakeholders": [
+            {"role": "VP Customer Experience", "metric": "24/7 Escalation Readiness", "pitch": "Accelerates new-hire ramp time with realistic stateful AI customer simulations instead of scheduling scarce senior leads."},
+            {"role": "CISO / Data Protection Officer", "metric": "100% Audio/Image PII Block", "pitch": "Halts spoken SSNs, faces, and hostile replies in FastAPI middleware before external storage or downstream LLMs."},
+            {"role": "Head of AI Platform", "metric": "Decoupled Microservice + OTel", "pitch": "Clean `:8000` OpenAPI service and Phoenix OTLP traces drop into any support stack without rewriting UI code."}
+        ]
+    },
+    "pulmoscan-hardware-aware-onnx-radiology": {
+        "bizKicker": "BUSINESS VALUE & ROI · HOSPITAL GPU TCO & CLINICAL EDGE SLA",
+        "bizHeadline": "Cutting Medical Vision Compute 98.46% to Unlock Sub-Millisecond Triage & Ward CPU Deployment",
+        "executiveSummary": (
+            "Naive medical imaging pipelines commonly upsample native 64×64 diagnostic scans to 224×224 just to satisfy off-the-shelf ResNet-18 "
+            "defaults—wasting 99.69% of FLOPs, inflating GPU VRAM to 330.5 MB, and failing real-time triage latency SLAs. PulmoScan eliminates upsampling, "
+            "applies depthwise-separable convolutions, and compiles to a 2.77 MB FP16 ONNX graph that meets 5/5 clinical SLAs."
+        ),
+        "bizKpis": [
+            {"val": "21.9x Faster", "lbl": "Peak Batch Throughput", "sub": "1,245 -> 27,295.79 sps (BS=64)"},
+            {"val": "15.4x Smaller", "lbl": "Artifact Weight Footprint", "sub": "42.64 MB FP32 -> 2.77 MB FP16 ONNX"},
+            {"val": "0.828 ms", "lbl": "Single-Scan Triage Latency", "sub": "3.5x Faster vs Baseline (2.91 ms)"},
+            {"val": "98.97%", "lbl": "Clinical Sensitivity Held", "sub": "386 TP / 4 FN (Meets >98% SLA)"}
+        ],
+        "pilotTrap": {
+            "title": "Why Off-the-Shelf Vision Baselines Fail Clinical Economics & Edge Hardware",
+            "points": [
+                "Hidden `224x224` interpolation burns `99.69%` of FLOPs on synthetic pixels and bloats activation VRAM by `225.7 MB`.",
+                "Eager PyTorch `BS=1` Python dispatch (`4.34 ms`) misses `< 3.0 ms` real-time PACS triage latency targets.",
+                "A `42.64 MB` FP32 ResNet-18 cannot run efficiently on air-gapped clinic CPU workstations without dedicated GPUs."
+            ]
+        },
+        "prodOutcome": {
+            "title": "Commercial Outcomes Delivered by This Architecture",
+            "points": [
+                "`98.46%` FLOP reduction (`0.0281 GFLOPs`) slashes cloud GPU inference fleet requirements by an order of magnitude.",
+                "`2.77 MB` FP16 ONNX (`15.25 MB` peak GPU VRAM) co-locates dozens of clinical models on a single T4 or CPU workstation.",
+                "`98.97%` clinical sensitivity (`386 TP, 4 FN` on `n=624`) ensures speedups never compromise pediatric pneumonia detection safety."
+            ]
+        },
+        "featureValueMap": [
+            {"feature": "Native 64×64 + Depthwise Separable CNN", "files": ["src/pulmoscan/architecture_optimization.py", "src/pulmoscan/model.py"], "riskEliminated": "99.69% FLOPs & 225.7 MB VRAM wasted on artificial 224×224 image upsampling.", "lever": "Cloud GPU TCO", "leverTone": "emerald", "impact": "**`-98.46%` FLOPs** and `330.5 MB -> 91.2 MB` PyTorch peak memory."},
+            {"feature": "ONNX-Safe `channels_last` + FP16 ONNX Runtime", "files": ["src/pulmoscan/deployment.py", "deployment/model_repository/pulmoscan_pneumonia_prod/1/model.onnx"], "riskEliminated": "Eager Python dispatch breaking `<3 ms` BS=1 latency SLAs.", "lever": "Clinical Triage SLA", "leverTone": "blue", "impact": "**`0.828 ms` (`BS=1`)** and **`27,295.79 sps` (`BS=64`)** on a single T4."},
+            {"feature": "OpenVINO INT8 Workstation Config + CI", "files": ["deployment/openvino_hospital_config.yaml", ".github/workflows/ci.yml"], "riskEliminated": "Clinic sites lacking discrete NVIDIA GPUs blocked from automated screening.", "lever": "Edge Portability", "leverTone": "purple", "impact": "`2.77 MB` ONNX + Intel CPU INT8 (`96 MB` pool) verified in offline CI."}
+        ],
+        "valueMermaid": """flowchart LR
+  subgraph Controls["Hardware-Aware Optimizations"]
+    P1["Native 64x64 + DW-Sep Convs"]
+    P2["Export-Safe channels_last Hook"]
+    P3["FP16 ONNX + OpenVINO INT8"]
+  end
+  subgraph Mech["Compute & Memory Gains"]
+    M1["-98.46% FLOPs (0.0281G)"]
+    M2["1.5% Mem Ops Overhead"]
+    M3["2.77 MB Model / 0.828ms BS=1"]
+  end
+  subgraph ROI["Hospital & Edge Value"]
+    V1["21.9x Higher PACS Throughput"]
+    V2["Clinic CPU Edge Deployment"]
+    V3["98.97% Clinical Safety Preserved"]
+  end
+  P1 --> M1 --> V1
+  P2 --> M2 --> V2
+  P3 --> M3 --> V3""",
+        "simulator": {
+            "id": "pulmoscan",
+            "title": "Radiology Screening Throughput & Cloud GPU Consolidation Simulator",
+            "subtitle": "Models annual diagnostic scan capacity and GPU instance reduction (`27,295 sps` ONNX FP16 vs `1,245 sps` FP32 baseline).",
+            "sliders": [
+                {"id": "simScans", "label": "Monthly Chest Radiographs Screened", "min": 50000, "max": 5000000, "step": 50000, "default": 500000, "unit": "scans/mo"},
+                {"id": "simGpuRate", "label": "Cloud T4 GPU Instance Cost", "min": 300, "max": 1200, "step": 50, "default": 550, "unit": "$/mo"}
+            ],
+            "footnote": "Grounded in repo benchmarks: Baseline T4 FP32 = `1,245 sps` (`330.5 MB` peak); FP16 ONNX Runtime = `27,295.79 sps` (`2.77 MB`, `15.25 MB` peak, `-98.46%` FLOPs) with `98.97%` clinical sensitivity."
+        },
+        "stakeholders": [
+            {"role": "Chief Medical Information Officer", "metric": "98.97% Sensitivity · 5/5 SLAs", "pitch": "Preserves pediatric pneumonia recall (`386/390`) while delivering sub-millisecond PACS triage turnaround."},
+            {"role": "VP Infrastructure / FinOps", "metric": "-98.46% FLOPs · 21.9× Speed", "pitch": "Consolidates dedicated GPU inference nodes down to a `2.77 MB` ONNX / `15.25 MB` VRAM footprint."},
+            {"role": "Hospital IT / Edge Ops", "metric": "Zero-GPU Ward Option", "pitch": "Ships pre-tuned Intel OpenVINO CPU INT8 (`96 MB` pool) config for local hospital workstations."}
+        ]
+    },
+    "pulsewire-llm-inference-acceleration-engine": {
+        "bizKicker": "BUSINESS VALUE & ROI · SELF-HOSTED GPU SERVING & VRAM FINOPS",
+        "bizHeadline": "Unlocking 94.1 tok/s Multi-GPU Serving & -56.4% VRAM Density Without Breaking Weight-Tied LLMs",
+        "executiveSummary": (
+            "Self-hosting Llama-class models fails unit-economics review when uncached tail latencies spike, naive quantization degrades throughput, "
+            "or unstructured pruning secretly duplicates 500 MB `lm_head` tensors. PulseWire benchmarks 9 empirical serving configurations on Tesla T4 "
+            "to map exact latency, VRAM density, DeepSpeed Tensor Parallelism, and lossless 3B+1B speculative decoding tradeoffs."
+        ),
+        "bizKpis": [
+            {"val": "94.11 tok/s", "lbl": "4-GPU DeepSpeed TP Speed", "sub": "0.2633 s Mean · 95.34 tok/s PP"},
+            {"val": "-56.4%", "lbl": "4-bit NF4 Peak VRAM Cut", "sub": "1,041.3 MB vs 2,390.3 MB"},
+            {"val": "-32.2%", "lbl": "KV-Cache P99 Tail Cut", "sub": "0.8995 s -> 0.6103 s (0 Loss)"},
+            {"val": "~500 MB", "lbl": "lm_head Duplication Saved", "sub": "Weight-Tied Pruning Guard"}
+        ],
+        "pilotTrap": {
+            "title": "Why Naive Self-Hosted LLM Deployments Overprovision Expensive GPUs",
+            "points": [
+                "Disabling or misconfiguring KV-caching drives P99 latency up nearly 50% on autoregressive generation.",
+                "Blindly pruning `lm_head` alongside decoder layers breaks PyTorch weight-tying and silently leaks `~500 MB` VRAM.",
+                "Shipping `bitsandbytes` `LLM.int8()` for single-stream `BS=1` APIs on Turing T4 doubles latency (`1.9147 s`) via dequantization.",
+                "Evaluating Pipeline Parallelism only at `B=1` misses `2.4×` throughput scaling unlocked by micro-batching (`B=16, mbs=4`)."
+            ]
+        },
+        "prodOutcome": {
+            "title": "Commercial Outcomes Delivered by This Architecture",
+            "points": [
+                "4-bit NF4 (`1,041.3 MB` peak VRAM) fits `Llama-3.2-1B` comfortably on commodity edge GPUs alongside other services.",
+                "4-GPU DeepSpeed TP (`94.11 tok/s`, `0.2633 s`) and micro-batched PP (`95.34 tok/s`) deliver real-time editorial SLAs.",
+                "Speculative decoding (`3B + 1B`, `K=3`) preserves exact `3B` editorial quality (`0.2187` ROUGE-1) with `+4.0%` speedup."
+            ]
+        },
+        "featureValueMap": [
+            {"feature": "GQA KV-Caching & Weight-Tied Pruning Guard", "files": ["src/pulsewire/compression.py"], "riskEliminated": "Tail latency spikes & ~500 MB accidental `lm_head` weight duplication.", "lever": "Latency & VRAM", "leverTone": "emerald", "impact": "**`-32.2%` P99 latency** with zero ROUGE loss and protected shared `[128256, 2048]` pointers."},
+            {"feature": "4-GPU DeepSpeed TP & Micro-Batched PP", "files": ["src/pulsewire/parallelism.py", "docs/technical_report.md"], "riskEliminated": "Sequential PP stalls (`39.2 tok/s` @ B=1) and per-GPU VRAM bottlenecks.", "lever": "Serving Throughput", "leverTone": "blue", "impact": "**`94.11 tok/s` (TP)** / **`95.34 tok/s` (PP B=16)** and **`-75%` per-GPU weights (`589.3 MB`)**."},
+            {"feature": "Lossless `3B+1B` Speculative K-Sweep", "files": ["src/pulsewire/speculative.py", "benchmarks/k_sweep.json"], "riskEliminated": "Quality-degrading compression in premium editorial or customer-facing tiers.", "lever": "Quality-Preserving Speed", "leverTone": "purple", "impact": "**`0.2187` exact 3B ROUGE-1** at **`24.56 tok/s`** (`K=3`)."}
+        ],
+        "valueMermaid": """flowchart LR
+  subgraph Controls["9-Stage Acceleration Controls"]
+    A1["GQA KV-Cache + lm_head Guard"]
+    A2["Stage-Isolated 4-bit NF4"]
+    A3["DeepSpeed TP + 3B+1B Speculative"]
+  end
+  subgraph Mech["Hardware Telemetry"]
+    M1["-32.2% P99 Latency (0 Loss)"]
+    M2["1,041.3 MB Peak VRAM (-56.4%)"]
+    M3["94.11 tok/s TP · 0.2187 R1 Spec"]
+  end
+  subgraph ROI["GPU Serving Economics"]
+    V1["Tighter API p99 SLAs"]
+    V2["Higher Model Density per GPU"]
+    V3["Zero-Quality-Loss Premium Tier"]
+  end
+  A1 --> M1 --> V1
+  A2 --> M2 --> V2
+  A3 --> M3 --> V3""",
+        "simulator": {
+            "id": "pulsewire",
+            "title": "Self-Hosted LLM Token Throughput & GPU Fleet Savings Simulator",
+            "subtitle": "Compares uncached FP16 baseline (`33.54 tok/s`) against KV-Cached (`41.71 tok/s`) and 4-GPU DeepSpeed TP (`94.11 tok/s`).",
+            "sliders": [
+                {"id": "simTokensM", "label": "Monthly Output Tokens Served (Millions)", "min": 10, "max": 1000, "step": 10, "default": 150, "unit": "M tok/mo"},
+                {"id": "simGpuHr", "label": "GPU Hourly Cost (Tesla T4 Node)", "min": 0.35, "max": 2.50, "step": 0.05, "default": 0.55, "unit": "$/hr"}
+            ],
+            "footnote": "Grounded in repo benchmarks (`N=50` T4): Baseline `33.54 tok/s` (`2,385.3 MB`), KV-Cache `41.71 tok/s` (`-32.2%` P99), NF4 `1,041.3 MB` peak (`-56.4%`), and DeepSpeed 4-GPU TP `94.11 tok/s` (`2.81×` single-stream)."
+        },
+        "stakeholders": [
+            {"role": "VP Infrastructure / FinOps", "metric": "2.81× Speed · -56.4% VRAM", "pitch": "Avoids premature A100 upgrades by maximizing T4/L4 throughput via DeepSpeed TP and micro-batched PP."},
+            {"role": "Head of AI / ML Platform", "metric": "Empirical No-Go Guardrails", "pitch": "Prevents costly production mistakes (unstructured L1 pruning & BS=1 INT8 dequant) with reproducible T4 evidence."},
+            {"role": "Editorial / Product Lead", "metric": "0.2187 Exact 3B ROUGE-1", "pitch": "Delivers flagship 3B summary quality faster via lossless 1B speculative draft verification."}
+        ]
+    },
+    "vericount-grpo-verifiable-reasoning-rl": {
+        "bizKicker": "BUSINESS VALUE & ROI · RLVR SMALL-MODEL SPECIALIZATION",
+        "bizHeadline": "Replacing Expensive Frontier Reasoning APIs With a 92.3%-Accurate 3B QLoRA Model Trained via GRPO",
+        "executiveSummary": (
+            "Enterprises often pay $15/1M tokens for frontier reasoning APIs on structured verification, counting, and schema-checked tasks because "
+            "3B–7B models suffer BPE sub-word hallucinations (68.6% baseline). VeriCount proves that Unsloth 4-bit QLoRA (r=64) + vLLM rollouts + "
+            "5 deterministic GRPO verifiable rewards lifts a compact Qwen2.5-3B model to 92.3% accuracy and 1.000 XML compliance in 125 steps."
+        ),
+        "bizKpis": [
+            {"val": "68.6 -> 92.3%", "lbl": "Verifiable Task Accuracy", "sub": "+23.7 pp in 125 GRPO Steps"},
+            {"val": "1.000", "lbl": "Strict XML Schema Rate", "sub": "Zero Reward-Model Overhead"},
+            {"val": "0.203 KL", "lbl": "Bounded Policy Stability", "sub": "Zero Mode Collapse Verified"},
+            {"val": "4-bit 3B", "lbl": "Single-GPU Serving Size", "sub": "Unsloth QLoRA r=64 + vLLM"}
+        ],
+        "pilotTrap": {
+            "title": "Why Frontier-Only Reasoning or Classical PPO Pilots Stall in Production",
+            "points": [
+                "Sending high-volume structured verification workloads to frontier reasoning APIs inflates token COGS by 10×–30×.",
+                "Classical PPO requires training and hosting a separate neural reward model + critic network, doubling GPU memory.",
+                "Outcome-only rewards let sub-word tokenization mistakes persist inside chain-of-thought traces."
+            ]
+        },
+        "prodOutcome": {
+            "title": "Commercial Outcomes Delivered by This Architecture",
+            "points": [
+                "Five deterministic Python reward functions eliminate neural reward-model training cost and reward hacking.",
+                "`Qwen2.5-3B` reaches `92.3%` implied accuracy with `1.000` `<reasoning>/<answer>` XML schema adherence.",
+                "Self-hosted `4-bit` 3B adapter runs cleanly on single-GPU `vLLM` PagedAttention at a fraction of frontier API pricing."
+            ]
+        },
+        "featureValueMap": [
+            {"feature": "5 Deterministic Verifiable Reward Gates", "files": ["src/vericount/rewards.py", "tests/test_rewards.py"], "riskEliminated": "Costly neural reward model training & ungrounded CoT hallucinations.", "lever": "Training & Accuracy", "leverTone": "emerald", "impact": "**`+23.7 pp` accuracy (`68.6% -> 92.3%`)** and **`0.985` stepwise reasoning**."},
+            {"feature": "Unsloth 4-bit QLoRA (`r=64`) + `vLLM` GRPO", "files": ["src/vericount/trainer.py", "configs/grpo_lora_adapter/adapter_config.json"], "riskEliminated": "Multi-node PPO cluster bills for domain-specific reasoning alignment.", "lever": "Post-Training FinOps", "leverTone": "blue", "impact": "Converges in **`125` steps** (`KL = 0.203`) on single-GPU hardware."},
+            {"feature": "Windowed Telemetry & Offline Reward CI", "files": ["src/vericount/telemetry.py", ".github/workflows/ci.yml"], "riskEliminated": "Silent reward-function regressions or KL blow-up during fine-tuning.", "lever": "Release Reliability", "leverTone": "purple", "impact": "Deterministic offline reward/dataset `pytest` gates on every commit."}
+        ],
+        "valueMermaid": """flowchart LR
+  subgraph Controls["RLVR Post-Training Controls"]
+    R1["Unsloth 4-bit QLoRA + vLLM Rollouts"]
+    R2["5 Deterministic Verifiable Rewards"]
+    R3["KL-Bounded GRPO Updates (0.203)"]
+  end
+  subgraph Mech["Policy Specialization"]
+    M1["Zero Critic / Reward-Model VRAM"]
+    M2["Stepwise Count (0.985) + XML (1.000)"]
+    M3["68.6% -> 92.3% Accuracy in 125 Steps"]
+  end
+  subgraph ROI["Commercial Business Value"]
+    V1["10x+ Lower Inference API Spend"]
+    V2["Deterministic XML Schema SLA"]
+    V3["Owned Single-GPU Domain Weights"]
+  end
+  R1 --> M1 --> V1
+  R2 --> M2 --> V2
+  R3 --> M3 --> V3""",
+        "simulator": {
+            "id": "vericount",
+            "title": "Distilled 3B RLVR vs. Frontier Reasoning API Cost Simulator",
+            "subtitle": "Models annual API savings from routing verifiable structured reasoning tasks to a `92.3%`-accurate self-hosted `Qwen2.5-3B` GRPO adapter.",
+            "sliders": [
+                {"id": "simTasksMo", "label": "Monthly Structured Reasoning Tasks", "min": 100000, "max": 10000000, "step": 100000, "default": 1000000, "unit": "tasks/mo"},
+                {"id": "simFrontierCost", "label": "Frontier Reasoning Cost per 1,000 Tasks", "min": 1.0, "max": 10.0, "step": 0.5, "default": 4.5, "unit": "$/1k"}
+            ],
+            "footnote": "Grounded in repo benchmarks: `Qwen2.5-3B-Instruct` (`4-bit QLoRA r=64`) lifted from `68.6% -> 92.3%` implied accuracy (`1.000` XML compliance, `KL=0.203`) in `125` GRPO steps; compares against self-hosted `vLLM` at `~$0.25/1k` tasks."
+        },
+        "stakeholders": [
+            {"role": "CTO / Head of AI", "metric": "92.3% Compact 3B Accuracy", "pitch": "Proves domain-specific RLVR closes BPE reasoning gaps on small owned models instead of locking into frontier APIs."},
+            {"role": "VP Engineering / FinOps", "metric": ">90% Reasoning Token Savings", "pitch": "Replaces multi-dollar per-1k reasoning API calls with single-GPU `vLLM` PagedAttention serving."},
+            {"role": "ML Platform Lead", "metric": "Zero-Critic GRPO Stack", "pitch": "Eliminates fragile neural reward models using 5 unit-tested deterministic Python verifiers."}
+        ]
     }
 }
