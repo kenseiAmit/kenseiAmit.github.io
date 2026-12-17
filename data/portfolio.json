@@ -11,7 +11,7 @@
     "summary": "Engineering production-grade multi-agent systems (MCP, A2A, Google ADK, LangGraph, Claude Agent SDK, Semantic Kernel), adversarial AI security & EU AI Act governance, and FinOps-calibrated MLOps pipelines across GCP, AWS, and Azure.",
     "stats": [
       {
-        "value": "36",
+        "value": "37",
         "label": "Public Production Systems",
         "sub": "MIT Licensed \u00b7 End-to-End Documented"
       },
@@ -23,7 +23,7 @@
       {
         "value": "600+",
         "label": "Automated Eval & Security Gates",
-        "sub": "17 Passing GitHub Actions CI Pipelines"
+        "sub": "18 Passing GitHub Actions CI Pipelines"
       },
       {
         "value": "3 Clouds",
@@ -86,10 +86,10 @@
     {
       "id": "all",
       "label": "Executive Overview",
-      "badge": "All 36 Systems",
+      "badge": "All 37 Systems",
       "headline": "End-to-End Agentic AI, AI Security & Cloud MLOps Engineering",
       "pitch": "Curated view leading with 7 verified flagship architectures across multi-agent protocols (MCP, A2A, ADK, LangGraph), runtime AI security & EU AI Act governance, FinOps-optimized LLMOps gateways, and multi-cloud MLOps.",
-      "count": 36
+      "count": 37
     },
     {
       "id": "agentic-ai",
@@ -102,10 +102,10 @@
     {
       "id": "llmops",
       "label": "LLMOps & Reliability",
-      "badge": "16 Systems",
+      "badge": "17 Systems",
       "headline": "LLMOps, AgentOps, Evaluation & FinOps Platform Track",
       "pitch": "Focused on unit economics, latency, and post-deployment reliability: 61.9% tiered-routing cost savings, 1.4ms semantic caching, Arize Phoenix OpenTelemetry spans, RAGAS sweeps, AST sandboxes, and sliced Brier calibration.",
-      "count": 16
+      "count": 17
     },
     {
       "id": "fintech",
@@ -126,18 +126,18 @@
     {
       "id": "mlops",
       "label": "MLOps & Data",
-      "badge": "13 Systems",
+      "badge": "14 Systems",
       "headline": "Staff MLOps, Distributed Data & Reproducible ML Platform Track",
       "pitch": "Automated ML lifecycle systems spanning AWS Glue PySpark (10x speedup), MLflow + DVC + Hydra + W&B lineage, SciPy KL-divergence & Deepchecks NLP drift gates, Prometheus telemetry, and automated retraining loops.",
-      "count": 13
+      "count": 14
     },
     {
       "id": "cloud",
       "label": "Cloud & Architecture",
-      "badge": "14 Systems",
+      "badge": "15 Systems",
       "headline": "Multi-Cloud AI Infrastructure (AWS \u00b7 GCP \u00b7 Azure) & Software Architecture Track",
       "pitch": "Enterprise cloud governance and serverless AI across AWS Organizations/Control Tower SCPs, CloudFormation Bedrock dual-model resilience, ECS Fargate, GCP Vertex AI / Cloud SQL, and Azure AI Foundry.",
-      "count": 14
+      "count": 15
     }
   ],
   "systems": [
@@ -2294,10 +2294,10 @@
       "flagship": false,
       "flagshipRank": 99,
       "metrics": [
-        "-33.4% P99 KV-Cache",
-        "-59.1% NF4 VRAM",
-        "96.66 tok/s 4-GPU PP",
-        "0.2177 R1 Speculative"
+        "-32.2% P99 KV-Cache",
+        "-56.4% NF4 Peak VRAM",
+        "94.11 tok/s DeepSpeed TP",
+        "0.2187 R1 Speculative"
       ],
       "summary": "Systematic LLM inference acceleration suite benchmarking GQA KV-caching, lm_head-safe L1 pruning, 4-bit NF4/8-bit PTQ, 4-GPU Tensor/Pipeline Parallelism, and lossless Llama-3.2 (3B+1B) speculative decoding on NVIDIA Tesla T4.",
       "tradeoff": "Paired GQA KV-caching (-33.4% P99 latency, 0 ROUGE loss) with 4-bit NF4 (-59.1% static VRAM) and 3B+1B speculative decoding (K=8, 24.26 tok/s at exact 3B ROUGE-1 0.2177), while proving un-tuned unstructured L1 pruning loses 54.9% ROUGE-1 on dense GEMMs.",
@@ -2331,6 +2331,60 @@
         {
           "caption": "PulseWire \u2014 LLM Inference Acceleration & Speculative Blueprint",
           "url": "assets/telemetry/pulsewire-llm-inference-acceleration-engine.png"
+        }
+      ]
+    },
+    {
+      "slug": "pulmoscan-hardware-aware-onnx-radiology",
+      "title": "PulmoScan: Hardware-Aware Medical Vision & FP16 ONNX",
+      "domainId": "mlops-pipelines",
+      "domainName": "Production MLOps",
+      "domainColor": "#F59E0B",
+      "tracks": [
+        "mlops",
+        "llmops",
+        "cloud"
+      ],
+      "flagship": false,
+      "flagshipRank": 99,
+      "metrics": [
+        "-98.46% FLOPs",
+        "2.77 MB FP16 ONNX",
+        "0.828 ms BS=1",
+        "98.97% Sensitivity"
+      ],
+      "summary": "Hardware-aware pediatric chest X-ray classification (PneumoniaMNIST) eliminating 224x224 input upsampling, replacing dense 3x3 layers with depthwise separable convolutions, and exporting an ONNX-safe channels_last model to FP16 ONNX Runtime (27,295 sps BS=64).",
+      "tradeoff": "Eliminated 64x64 -> 224x224 forward() upsampling (99.69% of baseline FLOPs) and guarded channels_last with torch.onnx.is_in_onnx_export(), cutting FLOPs by 98.46% and weight size 15.4x (42.64 MB -> 2.77 MB) while preserving 98.97% clinical sensitivity.",
+      "highlights": [
+        "5/5 Production Clinical SLAs Met: 2.77 MB FP16 ONNX (<100 MB), 0.828 ms BS=1 (<3 ms), 27,295 sps BS=64 (>2,000 sps), 0.0281 GFLOPs (-98.46%), and 98.97% sensitivity.",
+        "ONNX-Safe channels_last Hook: Preserves NHWC runtime acceleration (1.5% Memory Ops overhead) while cleanly exporting NCHW ONNX graphs."
+      ],
+      "mermaids": [
+        "flowchart LR\n    A[\"FP32 ResNet-18<br/>(224x224 \u00b7 1.819 GFLOPs \u00b7 330.5 MB)\"] --> B[\"Native 64x64 + DW-Sep<br/>(0.0281 GFLOPs \u00b7 -98.46%)\"]\n    B --> C[\"ONNX-Safe channels_last<br/>(1.5% Mem Ops \u00b7 91.2 MB VRAM)\"]\n    C --> D[\"FP16 ONNX Runtime<br/>(2.77 MB \u00b7 0.828 ms BS=1 \u00b7 98.97% Sens)\"]"
+      ],
+      "quickStart": "pip install -e \".[dev]\"\npytest -v\npulmoscan verify-onnx\npulmoscan sla-report",
+      "stack": [
+        "PyTorch",
+        "ONNX Runtime",
+        "FP16",
+        "Triton",
+        "OpenVINO",
+        "Python",
+        "GitHub Actions"
+      ],
+      "language": "Python",
+      "repoUrl": "https://github.com/kenseiAmit/pulmoscan-hardware-aware-onnx-radiology",
+      "liveUrl": null,
+      "ci": {
+        "badge": "https://github.com/kenseiAmit/pulmoscan-hardware-aware-onnx-radiology/actions/workflows/ci.yml/badge.svg",
+        "url": "https://github.com/kenseiAmit/pulmoscan-hardware-aware-onnx-radiology/actions/workflows/ci.yml"
+      },
+      "liveDemoSvg": "assets/demos/pulmoscan-hardware-aware-onnx-radiology.svg",
+      "primaryImage": "assets/telemetry/pulmoscan-hardware-aware-onnx-radiology.png",
+      "gallery": [
+        {
+          "caption": "PulmoScan \u2014 Hardware-Aware Medical Vision & FP16 ONNX Blueprint",
+          "url": "assets/telemetry/pulmoscan-hardware-aware-onnx-radiology.png"
         }
       ]
     }
