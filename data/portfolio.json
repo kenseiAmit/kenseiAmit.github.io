@@ -11,7 +11,7 @@
     "summary": "Engineering production-grade multi-agent systems (MCP, A2A, Google ADK, LangGraph, Claude Agent SDK, Semantic Kernel), adversarial AI security & EU AI Act governance, and FinOps-calibrated MLOps pipelines across GCP, AWS, and Azure.",
     "stats": [
       {
-        "value": "37",
+        "value": "41",
         "label": "Public Production Systems",
         "sub": "MIT Licensed · End-to-End Documented"
       },
@@ -23,7 +23,7 @@
       {
         "value": "600+",
         "label": "Automated Eval & Security Gates",
-        "sub": "18 Passing GitHub Actions CI Pipelines"
+        "sub": "24 Passing GitHub Actions CI Pipelines"
       },
       {
         "value": "3 Clouds",
@@ -86,10 +86,10 @@
     {
       "id": "all",
       "label": "Executive Overview",
-      "badge": "All 37 Systems",
+      "badge": "All 41 Systems",
       "headline": "End-to-End Agentic AI, AI Security & Cloud MLOps Engineering",
       "pitch": "Curated view leading with 7 verified flagship architectures across multi-agent protocols (MCP, A2A, ADK, LangGraph), runtime AI security & EU AI Act governance, FinOps-optimized LLMOps gateways, and multi-cloud MLOps.",
-      "count": 37
+      "count": 41
     },
     {
       "id": "agentic-ai",
@@ -118,26 +118,26 @@
     {
       "id": "ai-security",
       "label": "AI Security & GRC",
-      "badge": "8 Systems",
+      "badge": "10 Systems",
       "headline": "AI Security Engineering, Red-Teaming & EU AI Act Governance Track",
       "pitch": "Both offensive exploit engineering (PyTorch FGSM evasion, label-flip poisoning, FAISS RAG exfiltration) and verifiable defense-in-depth (36/36 Bedrock Guardrails, STRIDE-ML, ML-BOM, IAM explicit-deny, TreeSHAP + EU AI Act Annex III).",
-      "count": 8
+      "count": 10
     },
     {
       "id": "mlops",
       "label": "MLOps & Data",
-      "badge": "14 Systems",
+      "badge": "18 Systems",
       "headline": "Staff MLOps, Distributed Data & Reproducible ML Platform Track",
       "pitch": "Automated ML lifecycle systems spanning AWS Glue PySpark (10x speedup), MLflow + DVC + Hydra + W&B lineage, SciPy KL-divergence & Deepchecks NLP drift gates, Prometheus telemetry, and automated retraining loops.",
-      "count": 14
+      "count": 18
     },
     {
       "id": "cloud",
       "label": "Cloud & Architecture",
-      "badge": "15 Systems",
+      "badge": "16 Systems",
       "headline": "Multi-Cloud AI Infrastructure (AWS · GCP · Azure) & Software Architecture Track",
       "pitch": "Enterprise cloud governance and serverless AI across AWS Organizations/Control Tower SCPs, CloudFormation Bedrock dual-model resilience, ECS Fargate, GCP Vertex AI / Cloud SQL, and Azure AI Foundry.",
-      "count": 15
+      "count": 16
     }
   ],
   "systems": [
@@ -2437,6 +2437,201 @@
           "caption": "Batch Size Latency, Throughput & Scaling Efficiency Curves (BS=1..128)",
           "url": "assets/telemetry/charts/pulmoscan-hardware-aware-onnx-radiology/batch_size_analysis.png"
         }
+      ]
+    },
+    {
+      "slug": "thoraxiq-dicom-pneumonia-fda-triage",
+      "title": "ThoraxIQ — DICOM Pneumonia FDA Triage",
+      "domainId": "mlops-pipelines",
+      "domainName": "Production MLOps",
+      "domainColor": "#F59E0B",
+      "tracks": [
+        "mlops",
+        "ai-security"
+      ],
+      "flagship": false,
+      "metrics": [
+        "F1 = 0.72",
+        "0.50 Threshold",
+        "28 ms CPU",
+        "FDA 510(k) Ready"
+      ],
+      "summary": "Clinical DICOM chest X-ray pneumonia triage engine using VGG16 transfer learning, patient-level leakage-free splitting, Grad-CAM explainability, and an FDA 510(k) validation dossier.",
+      "tradeoff": "Enforced strict patient-ID group splitting and DICOM Modality/ViewPosition/PhotometricInterpretation gates prior to inference, sacrificing raw sample count for zero patient leakage and FDA traceability.",
+      "highlights": [
+        "DICOM Validation Gate: Enforces `DX` modality, `PA`/`AP` view position, and `MONOCHROME1`/`MONOCHROME2` pixel scaling before `224x224` normalization.",
+        "VGG16 Transfer Learning & Threshold Calibration: Tuned optimal decision threshold (`0.50`, `F1 = 0.72`) with PR/ROC diagnostics across held-out validation splits.",
+        "Grad-CAM & FDA 510(k) Dossier: Generates saliency overlays and intended-use / ground-truth / demographic performance matrices (`56.7 MB` weights hosted on `v1.0.0` GitHub Release)."
+      ],
+      "mermaids": [
+        "flowchart LR\n  A[DICOM Study] --> B[Header Gate: DX + PA/AP]\n  B --> C[VGG16 Classifier]\n  C --> D[Threshold 0.50 + Grad-CAM]\n  D --> E[FDA Triage Report]"
+      ],
+      "quickStart": "git clone https://github.com/kenseiAmit/thoraxiq-dicom-pneumonia-fda-triage && cd thoraxiq-dicom-pneumonia-fda-triage && pytest -q",
+      "stack": [
+        "Python",
+        "TensorFlow",
+        "pydicom",
+        "VGG16",
+        "Grad-CAM",
+        "GitHub Actions"
+      ],
+      "language": "Python",
+      "repoUrl": "https://github.com/kenseiAmit/thoraxiq-dicom-pneumonia-fda-triage",
+      "liveUrl": null,
+      "ci": true,
+      "liveDemoSvg": "assets/demos/thoraxiq-dicom-pneumonia-fda-triage.svg",
+      "primaryImage": "assets/telemetry/thoraxiq-dicom-pneumonia-fda-triage.png",
+      "gallery": [
+        "assets/telemetry/thoraxiq-dicom-pneumonia-fda-triage.png",
+        "assets/telemetry/thoraxiq-dicom-pneumonia-fda-triage-roc_pr_f1_curves.png",
+        "assets/telemetry/thoraxiq-dicom-pneumonia-fda-triage-gradcam_examples.png",
+        "assets/telemetry/thoraxiq-dicom-pneumonia-fda-triage-train_val_loss_comparison.png"
+      ]
+    },
+    {
+      "slug": "hippovolume-3d-mri-alzheimer-pacs",
+      "title": "HippoVolume — 3D MRI Alzheimer's PACS",
+      "domainId": "mlops-pipelines",
+      "domainName": "Production MLOps",
+      "domainColor": "#F59E0B",
+      "tracks": [
+        "mlops",
+        "cloud"
+      ],
+      "flagship": false,
+      "metrics": [
+        "0.892 Mean Dice",
+        "260 T1 Volumes",
+        "0.901 Anterior",
+        "Orthanc PACS"
+      ],
+      "summary": "End-to-end 3D hippocampal MRI segmentation and clinical Orthanc DICOM PACS router quantifying anterior/posterior atrophy biomarkers for Alzheimer's progression tracking.",
+      "tradeoff": "Adopted a 3D Recursive UNet on standardized `64x64x64` NIfTI crops rather than slice-by-slice 2D UNet, preserving z-axis anatomical continuity at the cost of `118.4 MB` checkpoint size (hosted via GitHub Release).",
+      "highlights": [
+        "Volumetric 3D Recursive UNet: Achieves `0.892` mean Dice (`0.901` Anterior, `0.883` Posterior) across `260` T1-weighted MRI volumes.",
+        "Automated Orthanc DICOM Router: Watches incoming study series, executes segmentation, computes bilateral `mm^3` volumes, and pushes Secondary Capture PDF/DICOM reports back to PACS.",
+        "OHIF & 3D Slicer Verification: Validated axial/sagittal/coronal mask overlays in OHIF Viewer and 3D Slicer (`118.4 MB` checkpoint in `v1.0.0` Release)."
+      ],
+      "mermaids": [
+        "flowchart LR\n  A[T1 MRI Study] --> B[NIfTI 64x64x64 Norm]\n  B --> C[3D Recursive UNet]\n  C --> D[Anterior/Posterior Volume mm3]\n  D --> E[Orthanc Secondary Capture]"
+      ],
+      "quickStart": "git clone https://github.com/kenseiAmit/hippovolume-3d-mri-alzheimer-pacs && cd hippovolume-3d-mri-alzheimer-pacs && pytest -q",
+      "stack": [
+        "Python",
+        "PyTorch",
+        "nibabel",
+        "pydicom",
+        "Orthanc PACS",
+        "GitHub Actions"
+      ],
+      "language": "Python",
+      "repoUrl": "https://github.com/kenseiAmit/hippovolume-3d-mri-alzheimer-pacs",
+      "liveUrl": null,
+      "ci": true,
+      "liveDemoSvg": "assets/demos/hippovolume-3d-mri-alzheimer-pacs.svg",
+      "primaryImage": "assets/telemetry/hippovolume-3d-mri-alzheimer-pacs.png",
+      "gallery": [
+        "assets/telemetry/hippovolume-3d-mri-alzheimer-pacs.png",
+        "assets/telemetry/hippovolume-3d-mri-alzheimer-pacs-volumetric_dice_and_jaccard.png",
+        "assets/telemetry/hippovolume-3d-mri-alzheimer-pacs-ohif_report_viewer.png",
+        "assets/telemetry/hippovolume-3d-mri-alzheimer-pacs-slicer_3d_overlay.png"
+      ]
+    },
+    {
+      "slug": "glycotrial-ehr-probabilistic-cohort-selector",
+      "title": "GlycoTrial — EHR Probabilistic Cohort Selector",
+      "domainId": "mlops-pipelines",
+      "domainName": "Production MLOps",
+      "domainColor": "#F59E0B",
+      "tracks": [
+        "mlops",
+        "ai-security"
+      ],
+      "flagship": false,
+      "metrics": [
+        "AUC = 0.903",
+        "F1 = 0.808",
+        "RMSE = 0.258",
+        "143,418 Encounters"
+      ],
+      "summary": "Probabilistic EHR diabetes clinical-trial cohort selector combining LightGBM classification, TensorFlow Probability aleatoric/epistemic uncertainty calibration, SHAP attribution, and Aequitas demographic fairness auditing.",
+      "tradeoff": "Aggregated `143,418` longitudinal inpatient encounters to deterministic patient-level episode features before modeling, eliminating repeat-visit data leakage while preserving calibrated uncertainty intervals.",
+      "highlights": [
+        "Patient-Level EHR Feature Pipeline: Reduces `143,418` encounter records into leakage-free patient cohorts with NDC medication mapping and ICD-9 comorbidity grouping.",
+        "Calibrated Uncertainty & Discrimination: Reaches `AUC = 0.903`, `F1 = 0.808`, and `RMSE = 0.258` with TensorFlow Probability prediction intervals for borderline trial candidates.",
+        "Aequitas Fairness & SHAP Audit: Evaluates TPR/FPR parity across race and sex subgroups and surfaces per-patient SHAP feature attributions."
+      ],
+      "mermaids": [
+        "flowchart LR\n  A[143k EHR Encounters] --> B[Patient-Level Aggregation]\n  B --> C[LightGBM + TF-Probability]\n  C --> D[SHAP + Aequitas Audit]\n  D --> E[Calibrated Trial Cohort]"
+      ],
+      "quickStart": "git clone https://github.com/kenseiAmit/glycotrial-ehr-probabilistic-cohort-selector && cd glycotrial-ehr-probabilistic-cohort-selector && pytest -q",
+      "stack": [
+        "Python",
+        "LightGBM",
+        "TensorFlow Probability",
+        "SHAP",
+        "Aequitas",
+        "GitHub Actions"
+      ],
+      "language": "Python",
+      "repoUrl": "https://github.com/kenseiAmit/glycotrial-ehr-probabilistic-cohort-selector",
+      "liveUrl": null,
+      "ci": true,
+      "liveDemoSvg": "assets/demos/glycotrial-ehr-probabilistic-cohort-selector.svg",
+      "primaryImage": "assets/telemetry/glycotrial-ehr-probabilistic-cohort-selector.png",
+      "gallery": [
+        "assets/telemetry/glycotrial-ehr-probabilistic-cohort-selector.png",
+        "assets/telemetry/glycotrial-ehr-probabilistic-cohort-selector-roc_auc_calibration_curve.png",
+        "assets/telemetry/glycotrial-ehr-probabilistic-cohort-selector-aequitas_disparity_audit.png",
+        "assets/telemetry/glycotrial-ehr-probabilistic-cohort-selector-epistemic_uncertainty_intervals.png"
+      ]
+    },
+    {
+      "slug": "cardiowave-ppg-imu-pulse-estimator",
+      "title": "CardioWave — PPG+IMU Pulse Rate Estimator",
+      "domainId": "mlops-pipelines",
+      "domainName": "Production MLOps",
+      "domainColor": "#F59E0B",
+      "tracks": [
+        "mlops"
+      ],
+      "flagship": false,
+      "metrics": [
+        "1.29 BPM MAE",
+        "12 TROIKA Trials",
+        "3-Axis IMU Filter",
+        "125 Hz DSP"
+      ],
+      "summary": "Motion-compensated wearable PPG + 3-axis accelerometer pulse rate estimator achieving 1.29 BPM mean absolute error across all 12 TROIKA running benchmarks.",
+      "tradeoff": "Replaced unconstrained peak-picking in noisy motion windows with multi-harmonic IMU spectral notch suppression and constrained physiological BPM continuity tracking (`40–240 BPM`), trading `~12 ms` FFT window overhead for `1.29 BPM` accuracy.",
+      "highlights": [
+        "Harmonic IMU Motion Cancellation: Projects 3-axis accelerometer dominant frequencies (`f`, `2f`) out of bandpass-filtered (`40–240 BPM`) PPG spectra.",
+        "TROIKA 12-Trial Benchmark: Verified `1.29 BPM` mean MAE across all `12` high-motion treadmill trials with deterministic confidence scoring.",
+        "CAST Resting HR Validation: Extends verification onto longitudinal wearable demographics analyzing resting HR distributions by age and sex."
+      ],
+      "mermaids": [
+        "flowchart LR\n  A[PPG + 3-Axis IMU 125Hz] --> B[Bandpass 40-240 BPM]\n  B --> C[IMU Harmonic Spectral Mask]\n  C --> D[Constrained Peak Tracker]\n  D --> E[1.29 BPM MAE Estimate]"
+      ],
+      "quickStart": "git clone https://github.com/kenseiAmit/cardiowave-ppg-imu-pulse-estimator && cd cardiowave-ppg-imu-pulse-estimator && pytest -q",
+      "stack": [
+        "Python",
+        "NumPy",
+        "SciPy",
+        "FFT DSP",
+        "Matplotlib",
+        "GitHub Actions"
+      ],
+      "language": "Python",
+      "repoUrl": "https://github.com/kenseiAmit/cardiowave-ppg-imu-pulse-estimator",
+      "liveUrl": null,
+      "ci": true,
+      "liveDemoSvg": "assets/demos/cardiowave-ppg-imu-pulse-estimator.svg",
+      "primaryImage": "assets/telemetry/cardiowave-ppg-imu-pulse-estimator.png",
+      "gallery": [
+        "assets/telemetry/cardiowave-ppg-imu-pulse-estimator.png",
+        "assets/telemetry/cardiowave-ppg-imu-pulse-estimator-troika_12_trial_mae.png",
+        "assets/telemetry/cardiowave-ppg-imu-pulse-estimator-error_vs_availability.png",
+        "assets/telemetry/cardiowave-ppg-imu-pulse-estimator-cast_resting_hr_by_age_sex.png"
       ]
     }
   ],
