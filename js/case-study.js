@@ -646,6 +646,15 @@ function buildEditionReturnHref(ed, rootPrefix) {
   return `${rootPrefix}/#systems`;
 }
 
+const DEFAULT_EDITION_BY_SLUG = {
+  "thoraxiq-dicom-pneumonia-fda-triage": "healthcare",
+  "vigilantrx-faers-pharmacovigilance-agents": "healthcare",
+  "pulmoscan-hardware-aware-onnx-radiology": "healthcare",
+  "clinical-ai-governance-fairness-audit": "healthcare",
+  "finbert-sentiment-mlops-service": "fintech",
+  "trace-aml-sar-compliance-engine": "fintech"
+};
+
 async function applyEditionLock() {
   const params = new URLSearchParams(window.location.search);
   let ed = params.get("ed");
@@ -655,6 +664,9 @@ async function applyEditionLock() {
     } catch {
       ed = "";
     }
+  }
+  if (!ed) {
+    ed = DEFAULT_EDITION_BY_SLUG[document.body.dataset.slug || ""] || "";
   }
   if (!ed) return;
 

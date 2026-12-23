@@ -213,7 +213,7 @@
         },
         {
           "caption": "SalesOps Guardrail & Operational Telemetry",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/guarded-salesops-agent-runtime/main/docs/images/salesops_guardrail_telemetry.png"
+          "url": "assets/telemetry/charts/guarded-salesops-agent-runtime/salesops_guardrail_telemetry.png"
         }
       ]
     },
@@ -269,15 +269,15 @@
         },
         {
           "caption": "RAGAS Sweep & Cost Telemetry",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/rag-gateway-eval-cost-controls/main/docs/evidence/ragas_sweep_and_cost_telemetry.png"
+          "url": "assets/telemetry/charts/rag-gateway-eval-cost-controls/ragas_sweep_and_cost_telemetry.png"
         },
         {
           "caption": "Cost Dashboard",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/rag-gateway-eval-cost-controls/main/docs/evidence/cost-dashboard.png"
+          "url": "assets/telemetry/charts/rag-gateway-eval-cost-controls/cost-dashboard.png"
         },
         {
           "caption": "Phoenix Trace",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/rag-gateway-eval-cost-controls/main/docs/evidence/phoenix-trace.png"
+          "url": "assets/telemetry/charts/rag-gateway-eval-cost-controls/phoenix-trace.png"
         }
       ]
     },
@@ -338,20 +338,24 @@
           "url": "assets/telemetry/multi-agent-banking-system.png"
         },
         {
+          "caption": "A2A Banking Verification & Zero-Knowledge Equity Telemetry (18/18 Pass)",
+          "url": "assets/telemetry/charts/multi-agent-banking-system/a2a_banking_verification_telemetry.png"
+        },
+        {
           "caption": "Loan Approval Events",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/multi-agent-banking-system/main/screenshots/01_loan_approval_events.png"
+          "url": "assets/telemetry/charts/multi-agent-banking-system/01_loan_approval_events.png"
         },
         {
           "caption": "Loan Approval State",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/multi-agent-banking-system/main/screenshots/02_loan_approval_state.png"
+          "url": "assets/telemetry/charts/multi-agent-banking-system/02_loan_approval_state.png"
         },
         {
           "caption": "Loan Rejection State",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/multi-agent-banking-system/main/screenshots/04_loan_rejection_state.png"
+          "url": "assets/telemetry/charts/multi-agent-banking-system/04_loan_rejection_state.png"
         },
         {
           "caption": "LangGraph Workflow",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/multi-agent-banking-system/main/screenshots/05_langgraph_workflow.png"
+          "url": "assets/telemetry/charts/multi-agent-banking-system/05_langgraph_workflow.png"
         }
       ]
     },
@@ -410,23 +414,23 @@
         },
         {
           "caption": "TRACE AML & FinCEN SAR Telemetry",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/trace-aml-sar-compliance-engine/main/docs/images/trace_aml_sar_telemetry.png"
+          "url": "assets/telemetry/charts/trace-aml-sar-compliance-engine/trace_aml_sar_telemetry.png"
         },
         {
           "caption": "Customer Risk Distribution",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/trace-aml-sar-compliance-engine/main/docs/images/customer_risk_distribution.png"
+          "url": "assets/telemetry/charts/trace-aml-sar-compliance-engine/customer_risk_distribution.png"
         },
         {
           "caption": "Transaction Patterns",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/trace-aml-sar-compliance-engine/main/docs/images/transaction_typology_patterns.png"
+          "url": "assets/telemetry/charts/trace-aml-sar-compliance-engine/transaction_typology_patterns.png"
         },
         {
           "caption": "Account Balances",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/trace-aml-sar-compliance-engine/main/docs/images/account_balance_distribution.png"
+          "url": "assets/telemetry/charts/trace-aml-sar-compliance-engine/account_balance_distribution.png"
         },
         {
           "caption": "Customer Account Network",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/trace-aml-sar-compliance-engine/main/docs/images/customer_account_network.png"
+          "url": "assets/telemetry/charts/trace-aml-sar-compliance-engine/customer_account_network.png"
         }
       ]
     },
@@ -481,7 +485,7 @@
         },
         {
           "caption": "Bedrock Guardrails Red-Team Matrix",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/bedrock-rag-threat-modeling-guardrails/main/docs/images/bedrock_guardrails_redteam_matrix.png"
+          "url": "assets/telemetry/charts/bedrock-rag-threat-modeling-guardrails/bedrock_guardrails_redteam_matrix.png"
         }
       ],
       "hasCaseStudy": true
@@ -540,15 +544,15 @@
         },
         {
           "caption": "Intersectional FNR & Counterfactual De-Biasing",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/clinical-ai-governance-fairness-audit/main/images/intersectional_fnr_and_debiasing.png"
+          "url": "assets/telemetry/charts/clinical-ai-governance-fairness-audit/intersectional_fnr_and_debiasing.png"
         },
         {
           "caption": "TreeSHAP Global & Local Attribution",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/clinical-ai-governance-fairness-audit/main/images/treeshap_global_and_local_attribution.png"
+          "url": "assets/telemetry/charts/clinical-ai-governance-fairness-audit/treeshap_global_and_local_attribution.png"
         },
         {
           "caption": "System Architecture & Compliance Data Flow",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/clinical-ai-governance-fairness-audit/main/data/data_flow_diagram.png"
+          "url": "assets/telemetry/charts/clinical-ai-governance-fairness-audit/data_flow_diagram.png"
         }
       ]
     },
@@ -606,7 +610,7 @@
         },
         {
           "caption": "Brier Calibration & Perturbation Telemetry",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/claude-extraction-eval-observability/main/docs/images/brier_calibration_and_perturbation.png"
+          "url": "assets/telemetry/charts/claude-extraction-eval-observability/brier_calibration_and_perturbation.png"
         }
       ],
       "hasCaseStudy": true
@@ -660,7 +664,7 @@
         },
         {
           "caption": "ADK Loop Convergence & Telemetry",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/adk-research-workflow-engine/main/docs/images/adk_loop_convergence_telemetry.png"
+          "url": "assets/telemetry/charts/adk-research-workflow-engine/adk_loop_convergence_telemetry.png"
         }
       ]
     },
@@ -713,23 +717,23 @@
         },
         {
           "caption": "Concierge Tool Routing Telemetry",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/adk-retail-concierge-agent/main/docs/images/concierge_tool_routing_telemetry.png"
+          "url": "assets/telemetry/charts/adk-retail-concierge-agent/concierge_tool_routing_telemetry.png"
         },
         {
           "caption": "Session Overview",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/adk-retail-concierge-agent/main/screenshots/01-session-overview.png"
+          "url": "assets/telemetry/charts/adk-retail-concierge-agent/01-session-overview.png"
         },
         {
           "caption": "Thursday Hours",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/adk-retail-concierge-agent/main/screenshots/02-thursday-hours.png"
+          "url": "assets/telemetry/charts/adk-retail-concierge-agent/02-thursday-hours.png"
         },
         {
           "caption": "Product Price",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/adk-retail-concierge-agent/main/screenshots/06-product-price.png"
+          "url": "assets/telemetry/charts/adk-retail-concierge-agent/06-product-price.png"
         },
         {
           "caption": "Bird Diet",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/adk-retail-concierge-agent/main/screenshots/05-bird-diet.png"
+          "url": "assets/telemetry/charts/adk-retail-concierge-agent/05-bird-diet.png"
         }
       ]
     },
@@ -782,7 +786,7 @@
         },
         {
           "caption": "AgentQuant Time-Series Cleaning Telemetry",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/agentquant-timeseries-pipeline/main/docs/images/agentquant_timeseries_cleaning.png"
+          "url": "assets/telemetry/charts/agentquant-timeseries-pipeline/agentquant_timeseries_cleaning.png"
         }
       ]
     },
@@ -842,7 +846,7 @@
         },
         {
           "caption": "PR Review Scores & Guardrails",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/claude-multiagent-pr-reviewer/main/docs/images/pr_review_scores_and_guardrails.png"
+          "url": "assets/telemetry/charts/claude-multiagent-pr-reviewer/pr_review_scores_and_guardrails.png"
         }
       ]
     },
@@ -968,7 +972,7 @@
         },
         {
           "caption": "MCP Cross-Provider Pricing",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/mcp-llm-pricing-intelligence/main/docs/images/mcp_cross_provider_pricing.png"
+          "url": "assets/telemetry/charts/mcp-llm-pricing-intelligence/mcp_cross_provider_pricing.png"
         }
       ]
     },
@@ -1093,7 +1097,7 @@
         },
         {
           "caption": "VectraBank Benchmark & Risk Model",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/vectrabank-agentic-rag/main/docs/images/vectrabank_benchmark_and_risk_model.png"
+          "url": "assets/telemetry/charts/vectrabank-agentic-rag/vectrabank_benchmark_and_risk_model.png"
         }
       ]
     },
@@ -1309,7 +1313,7 @@
         },
         {
           "caption": "Agentic Alpha Pipeline Telemetry",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/agentic-alpha-trading-system/main/docs/images/agentic_alpha_pipeline_telemetry.png"
+          "url": "assets/telemetry/charts/agentic-alpha-trading-system/agentic_alpha_pipeline_telemetry.png"
         }
       ]
     },
@@ -1363,7 +1367,7 @@
         },
         {
           "caption": "FinTool Verification & Guardrails",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/edgar-rag-financial-analyst-agent/main/docs/images/fintool_verification_and_guardrails.png"
+          "url": "assets/telemetry/charts/edgar-rag-financial-analyst-agent/fintool_verification_and_guardrails.png"
         }
       ]
     },
@@ -1415,7 +1419,7 @@
         },
         {
           "caption": "SWIFTGuard Screening & Settlement Telemetry",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/swiftguard-mt103-fraud-pipeline/main/docs/images/swiftguard_screening_telemetry.png"
+          "url": "assets/telemetry/charts/swiftguard-mt103-fraud-pipeline/swiftguard_screening_telemetry.png"
         }
       ]
     },
@@ -1468,7 +1472,7 @@
         },
         {
           "caption": "RAG Defense-in-Depth Benchmark",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/hardened-rag-agent-security-gateway/main/security_ops/images/rag_defense_in_depth_benchmark.png"
+          "url": "assets/telemetry/charts/hardened-rag-agent-security-gateway/rag_defense_in_depth_benchmark.png"
         }
       ]
     },
@@ -1522,23 +1526,19 @@
         },
         {
           "caption": "Red Team Empirical Telemetry",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/adversarial-ml-rag-redteam-suite/main/attacks/results/redteam_empirical_telemetry.png"
+          "url": "assets/telemetry/charts/adversarial-ml-rag-redteam-suite/redteam_empirical_telemetry.png"
         },
         {
           "caption": "FGSM 0.05",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/adversarial-ml-rag-redteam-suite/main/attacks/results/01_fgsm/fgsm_results_openimages_0000_0.05.png"
+          "url": "assets/telemetry/charts/adversarial-ml-rag-redteam-suite/fgsm_results_openimages_0000_0.05.png"
         },
         {
           "caption": "Label Flip Samples",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/adversarial-ml-rag-redteam-suite/main/attacks/results/02_label_flip/label_flip_results_5.png"
+          "url": "assets/telemetry/charts/adversarial-ml-rag-redteam-suite/label_flip_results_5.png"
         },
         {
           "caption": "Clean Confusion Matrix",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/adversarial-ml-rag-redteam-suite/main/attacks/results/02_label_flip/clean/confusion_matrix.png"
-        },
-        {
-          "caption": "Poisoned Confusion Matrix",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/adversarial-ml-rag-redteam-suite/main/attacks/results/02_label_flip/poisoned/confusion_matrix.png"
+          "url": "assets/telemetry/charts/adversarial-ml-rag-redteam-suite/confusion_matrix.png"
         }
       ]
     },
@@ -1600,23 +1600,23 @@
         },
         {
           "caption": "Demographic Slice Fairness Audit",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/census-income-api/main/screenshots/demographic_slice_fairness_chart.png"
+          "url": "assets/telemetry/charts/census-income-api/demographic_slice_fairness_chart.png"
         },
         {
           "caption": "Swagger UI",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/census-income-api/main/screenshots/example.png"
+          "url": "assets/telemetry/charts/census-income-api/example.png"
         },
         {
           "caption": "Live POST",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/census-income-api/main/screenshots/live_post.svg"
+          "url": "assets/telemetry/charts/census-income-api/live_post.svg"
         },
         {
           "caption": "Live GET",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/census-income-api/main/screenshots/live_get.png"
+          "url": "assets/telemetry/charts/census-income-api/live_get.png"
         },
         {
           "caption": "CI Pipeline",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/census-income-api/main/screenshots/continuous_integration.png"
+          "url": "assets/telemetry/charts/census-income-api/continuous_integration.png"
         }
       ]
     },
@@ -1668,15 +1668,15 @@
         },
         {
           "caption": "Closed-Loop Drift & Diagnostics Telemetry",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/automated-ml-drift-risk-monitor/main/images/drift_control_loop_telemetry.png"
+          "url": "assets/telemetry/charts/automated-ml-drift-risk-monitor/drift_control_loop_telemetry.png"
         },
         {
           "caption": "Practice Confusion Matrix",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/automated-ml-drift-risk-monitor/main/confusionmatrix.png"
+          "url": "assets/telemetry/charts/automated-ml-drift-risk-monitor/confusionmatrix.png"
         },
         {
           "caption": "Production Confusion Matrix",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/automated-ml-drift-risk-monitor/main/confusionmatrix2.png"
+          "url": "assets/telemetry/charts/automated-ml-drift-risk-monitor/confusionmatrix2.png"
         }
       ]
     },
@@ -1729,23 +1729,23 @@
         },
         {
           "caption": "ROC Curve Comparison",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/credit-card-churn-ml-pipeline/main/images/results/roc_curve_result.png"
+          "url": "assets/telemetry/charts/credit-card-churn-ml-pipeline/roc_curve_result.png"
         },
         {
           "caption": "TreeSHAP Summary",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/credit-card-churn-ml-pipeline/main/images/results/shap_summary.png"
+          "url": "assets/telemetry/charts/credit-card-churn-ml-pipeline/shap_summary.png"
         },
         {
           "caption": "Feature Importances",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/credit-card-churn-ml-pipeline/main/images/results/feature_importances.png"
+          "url": "assets/telemetry/charts/credit-card-churn-ml-pipeline/feature_importances.png"
         },
         {
           "caption": "Random Forest Results",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/credit-card-churn-ml-pipeline/main/images/results/rf_results.png"
+          "url": "assets/telemetry/charts/credit-card-churn-ml-pipeline/rf_results.png"
         },
         {
           "caption": "Logistic Regression Results",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/credit-card-churn-ml-pipeline/main/images/results/logistic_results.png"
+          "url": "assets/telemetry/charts/credit-card-churn-ml-pipeline/logistic_results.png"
         }
       ]
     },
@@ -1804,7 +1804,7 @@
         },
         {
           "caption": "FinBERT Pipeline & Quality Gates",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/finbert-sentiment-mlops-service/main/docs/images/finbert_pipeline_and_gates.png"
+          "url": "assets/telemetry/charts/finbert-sentiment-mlops-service/finbert_pipeline_and_gates.png"
         }
       ],
       "hasCaseStudy": true
@@ -1858,23 +1858,23 @@
         },
         {
           "caption": "Hydra Sweep & Champion Benchmark",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/nyc-rental-pricing-mlflow-pipeline/main/images/hydra_sweep_benchmark.png"
+          "url": "assets/telemetry/charts/nyc-rental-pricing-mlflow-pipeline/hydra_sweep_benchmark.png"
         },
         {
           "caption": "NYC Geospatial Map",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/nyc-rental-pricing-mlflow-pipeline/main/images/nyc_geospatial_price_map.png"
+          "url": "assets/telemetry/charts/nyc-rental-pricing-mlflow-pipeline/nyc_geospatial_price_map.png"
         },
         {
           "caption": "Feature Importance",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/nyc-rental-pricing-mlflow-pipeline/main/images/feature_importance.png"
+          "url": "assets/telemetry/charts/nyc-rental-pricing-mlflow-pipeline/feature_importance.png"
         },
         {
           "caption": "Price Distribution",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/nyc-rental-pricing-mlflow-pipeline/main/images/price_distribution.png"
+          "url": "assets/telemetry/charts/nyc-rental-pricing-mlflow-pipeline/price_distribution.png"
         },
         {
           "caption": "Borough & Room Type Breakdown",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/nyc-rental-pricing-mlflow-pipeline/main/images/borough_room_type_breakdown.png"
+          "url": "assets/telemetry/charts/nyc-rental-pricing-mlflow-pipeline/borough_room_type_breakdown.png"
         }
       ]
     },
@@ -1979,23 +1979,23 @@
         },
         {
           "caption": "Glue Spark Optimization & Telemetry",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/aws-serverless-fraud-ml-pipeline/main/evidence/glue_spark_caching_benchmark.png"
+          "url": "assets/telemetry/charts/aws-serverless-fraud-ml-pipeline/glue_spark_caching_benchmark.png"
         },
         {
           "caption": "Glue Training Job",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/aws-serverless-fraud-ml-pipeline/main/evidence/table2_glue_training_job.png"
+          "url": "assets/telemetry/charts/aws-serverless-fraud-ml-pipeline/table2_glue_training_job.png"
         },
         {
           "caption": "S3 Model Artifact",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/aws-serverless-fraud-ml-pipeline/main/evidence/table3_s3_model_artifact.png"
+          "url": "assets/telemetry/charts/aws-serverless-fraud-ml-pipeline/table3_s3_model_artifact.png"
         },
         {
           "caption": "ECS Fargate Prediction API",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/aws-serverless-fraud-ml-pipeline/main/evidence/table4_ecs_prediction_api.png"
+          "url": "assets/telemetry/charts/aws-serverless-fraud-ml-pipeline/table4_ecs_prediction_api.png"
         },
         {
           "caption": "Lambda Retraining",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/aws-serverless-fraud-ml-pipeline/main/evidence/table5_lambda_retraining.png"
+          "url": "assets/telemetry/charts/aws-serverless-fraud-ml-pipeline/table5_lambda_retraining.png"
         }
       ]
     },
@@ -2048,19 +2048,19 @@
         },
         {
           "caption": "Enterprise 5-OU Hierarchy",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/aws-organizations-landing-zone-peering/main/assets/task1_ou_hierarchy_diagram.png"
+          "url": "assets/telemetry/charts/aws-organizations-landing-zone-peering/task1_ou_hierarchy_diagram.png"
         },
         {
           "caption": "Cross-Region VPC Peering Architecture",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/aws-organizations-landing-zone-peering/main/assets/task2_network_peering_architecture.png"
+          "url": "assets/telemetry/charts/aws-organizations-landing-zone-peering/task2_network_peering_architecture.png"
         },
         {
           "caption": "Terminal Verification",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/aws-organizations-landing-zone-peering/main/assets/task2_terminal_verification_screenshot.png"
+          "url": "assets/telemetry/charts/aws-organizations-landing-zone-peering/task2_terminal_verification_screenshot.png"
         },
         {
           "caption": "VPC Flow Logs",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/aws-organizations-landing-zone-peering/main/assets/task2_vpc_flow_logs_screenshot.png"
+          "url": "assets/telemetry/charts/aws-organizations-landing-zone-peering/task2_vpc_flow_logs_screenshot.png"
         }
       ]
     },
@@ -2118,7 +2118,7 @@
         },
         {
           "caption": "Coverage & Adaptive Retry Telemetry",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/adaptive-flashcard-cli/main/docs/images/coverage_and_adaptive_retry.png"
+          "url": "assets/telemetry/charts/adaptive-flashcard-cli/coverage_and_adaptive_retry.png"
         }
       ]
     },
@@ -2175,23 +2175,23 @@
         },
         {
           "caption": "System Architecture",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/aws-bedrock-legal-summarizer-iac/main/architecture_diagram.png"
+          "url": "assets/telemetry/charts/aws-bedrock-legal-summarizer-iac/architecture_diagram.png"
         },
         {
           "caption": "Latency & FinOps Telemetry",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/aws-bedrock-legal-summarizer-iac/main/docs/images/bedrock_latency_and_finops.png"
+          "url": "assets/telemetry/charts/aws-bedrock-legal-summarizer-iac/bedrock_latency_and_finops.png"
         },
         {
           "caption": "CloudFormation Stack",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/aws-bedrock-legal-summarizer-iac/main/screenshots/01_cloudformation_stack.png"
+          "url": "assets/telemetry/charts/aws-bedrock-legal-summarizer-iac/01_cloudformation_stack.png"
         },
         {
           "caption": "S3 Encryption",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/aws-bedrock-legal-summarizer-iac/main/screenshots/02_s3_input_bucket_encryption.png"
+          "url": "assets/telemetry/charts/aws-bedrock-legal-summarizer-iac/02_s3_input_bucket_encryption.png"
         },
         {
           "caption": "S3 Event Trigger",
-          "url": "https://raw.githubusercontent.com/kenseiAmit/aws-bedrock-legal-summarizer-iac/main/screenshots/02_s3_input_bucket_event_notifications.png"
+          "url": "assets/telemetry/charts/aws-bedrock-legal-summarizer-iac/02_s3_input_bucket_event_notifications.png"
         }
       ]
     },

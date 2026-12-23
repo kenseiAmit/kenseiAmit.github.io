@@ -1165,8 +1165,8 @@ def build_flagship_html(
 
     options_html = "\n".join(
         f'<option value="{esc(f["slug"])}" {"selected" if f["slug"] == slug else ""}>'
-        f'#{f["flagshipRank"]} · {esc(f["title"])}</option>'
-        for f in all_flagships
+        f'#{i + 1} · {esc(f["title"])}</option>'
+        for i, f in enumerate(all_flagships)
     )
 
     kpis_tech_html = "\n".join(
@@ -1692,13 +1692,13 @@ def build_flagship_html(
           <pre class="raw-json-pre mono" id="qsPre" style="max-height:280px;">{esc(quickstart)}</pre>
         </div>
 
-        <nav class="cs-pager" aria-label="Flagship Case Study Pagination">
+        <nav class="cs-pager" aria-label="Case Study Pagination">
           <a href="{proj_prefix}/{esc(prev_sys["slug"])}/" class="cs-pager-card">
-            <span class="cs-pager-dir mono">← Previous Flagship (#{prev_sys["flagshipRank"]})</span>
+            <span class="cs-pager-dir mono">← Previous Case Study</span>
             <span class="cs-pager-name">{esc(prev_sys["title"])}</span>
           </a>
           <a href="{proj_prefix}/{esc(next_sys["slug"])}/" class="cs-pager-card" style="text-align:right;">
-            <span class="cs-pager-dir mono">Next Flagship (#{next_sys["flagshipRank"]}) →</span>
+            <span class="cs-pager-dir mono">Next Case Study →</span>
             <span class="cs-pager-name">{esc(next_sys["title"])}</span>
           </a>
         </nav>
@@ -1832,13 +1832,13 @@ def build_flagship_html(
           {stakeholders_html}
         </div>
 
-        <nav class="cs-pager" aria-label="Flagship Business Case Pagination" style="margin-top:32px;">
+        <nav class="cs-pager" aria-label="Business Case Study Pagination" style="margin-top:32px;">
           <a href="{proj_prefix}/{esc(prev_sys["slug"])}/business/" class="cs-pager-card">
-            <span class="cs-pager-dir mono">← Previous Business Case (#{prev_sys["flagshipRank"]})</span>
+            <span class="cs-pager-dir mono">← Previous Business Case</span>
             <span class="cs-pager-name">{esc(prev_sys["title"])}</span>
           </a>
           <a href="{proj_prefix}/{esc(next_sys["slug"])}/business/" class="cs-pager-card" style="text-align:right;">
-            <span class="cs-pager-dir mono">Next Business Case (#{next_sys["flagshipRank"]}) →</span>
+            <span class="cs-pager-dir mono">Next Business Case →</span>
             <span class="cs-pager-name">{esc(next_sys["title"])}</span>
           </a>
         </nav>
@@ -1878,16 +1878,17 @@ def main() -> None:
         traces_by_slug.setdefault(tr["systemSlug"], tr)
 
     archival = [s for s in data["systems"] if not s["flagship"] and s["slug"] in FLAGSHIP_SPECS]
-    targets = [(idx, s, True) for idx, s in enumerate(flagships)] + [(len(flagships) - 1, s, False) for s in archival]
+    all_case_studies = flagships + archival
+    targets = [(idx, s) for idx, s in enumerate(all_case_studies)]
 
-    for idx, sys_obj, is_active_flagship in targets:
+    for idx, sys_obj in targets:
         slug = sys_obj["slug"]
         assert slug in FLAGSHIP_SPECS, f"Missing flagship spec for {slug}"
         assert slug in BUSINESS_SPECS, f"Missing business spec for {slug}"
         spec = FLAGSHIP_SPECS[slug]
         biz = BUSINESS_SPECS[slug]
-        prev_sys = flagships[(idx - 1) % len(flagships)] if is_active_flagship else flagships[-1]
-        next_sys = flagships[(idx + 1) % len(flagships)] if is_active_flagship else flagships[0]
+        prev_sys = all_case_studies[(idx - 1) % len(all_case_studies)]
+        next_sys = all_case_studies[(idx + 1) % len(all_case_studies)]
 
         generate_project_og_card(sys_obj, spec)
         generate_business_og_card(sys_obj, biz)
@@ -1896,7 +1897,7 @@ def main() -> None:
             sys_obj=sys_obj,
             spec=spec,
             biz=biz,
-            all_flagships=flagships,
+            all_flagships=all_case_studies,
             trace_obj=traces_by_slug.get(slug),
             prev_sys=prev_sys,
             next_sys=next_sys,
@@ -1906,7 +1907,7 @@ def main() -> None:
             sys_obj=sys_obj,
             spec=spec,
             biz=biz,
-            all_flagships=flagships,
+            all_flagships=all_case_studies,
             trace_obj=traces_by_slug.get(slug),
             prev_sys=prev_sys,
             next_sys=next_sys,

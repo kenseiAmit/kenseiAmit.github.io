@@ -26,16 +26,19 @@ Curated, audience-isolated engineering showcase featuring **4 domain-specific Ed
 ### Local Preview & Build
 
 ```bash
-# 1. Sync empirical telemetry from sibling repositories
-python3 scripts/build_portfolio_data.py
+# 1. Regenerate empirical charts from sibling repositories
+python3 scripts/generate_recent_charts.py
 
-# 2. Build all 4 Edition pages, /brief/, and Edition OpenGraph cards
+# 2. Sync localized chart galleries into data/portfolio.json
+python3 scripts/sync_recent_galleries.py
+
+# 3. Build all 4 Edition pages, /brief/, and Edition OpenGraph cards
 python3 scripts/build_editions.py
 
-# 3. Build dual-lens Tech & Business Case Study pages + OG cards
+# 4. Build dual-lens Tech & Business Case Study pages + OG cards
 python3 scripts/build_flagship_pages.py
 
-# 4. Preview locally
+# 5. Preview locally
 python3 -m http.server 8080
 ```
 

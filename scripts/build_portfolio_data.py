@@ -1038,6 +1038,11 @@ def build_trace_scenarios() -> list[dict]:
 
 
 def main() -> None:
+    if DATA_OUT.exists() and "--force-overwrite" not in __import__("sys").argv:
+        existing = json.loads(DATA_OUT.read_text(encoding="utf-8"))
+        if len(existing.get("systems", [])) > len(CURATED_SYSTEMS):
+            print(f"Skipping overwrite: {DATA_OUT} has {len(existing['systems'])} systems (> {len(CURATED_SYSTEMS)} in legacy script). Pass --force-overwrite to force.")
+            return
     systems = []
     for slug, meta in CURATED_SYSTEMS.items():
         extracted = extract_repo_details(slug)

@@ -20,6 +20,7 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.ticker import MaxNLocator
 import numpy as np
 
 SHOWCASE_ROOT = Path(__file__).resolve().parents[2]
@@ -109,16 +110,25 @@ def chart_visionpulse() -> None:
     for r in rows:
         by_exp.setdefault(r["experiment"], []).append(r)
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13, 5.2))
+    label_map = {
+        "baseline_mobilenet": "Baseline MobileNetV3",
+        "In Training/Distillation/Temp3-0 Alpha0-5 Epochs35": "Knowledge Distillation (T=3.0)",
+        "In Training/Pruning/Global Unstructured Sparsity0-0-0-5 Epochs1-9": "Gradual Global Pruning (0→50%)",
+        "In Training/Quantization/Epochs3 Start0": "Static INT8 QAT (3 Epochs)",
+    }
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.5, 5.2))
+    fig.subplots_adjust(wspace=0.25)
     fig.suptitle("VisionPulse: Compression Training Convergence & Gradual Pruning Sparsity", fontsize=13.5, fontweight="bold", y=1.02)
 
     palette = ["#3B82F6", "#10B981", "#A855F7", "#F59E0B", "#06B6D4", "#EF4444"]
     for idx, (exp, erows) in enumerate(sorted(by_exp.items())):
         epochs = [int(x["epoch"]) for x in erows]
         acc = [float(x["test_accuracy"]) for x in erows]
-        label = exp.replace("_", " ").title()
+        label = label_map.get(exp, exp.replace("_", " ").title())
         ax1.plot(epochs, acc, marker="o", markersize=3.5, linewidth=2, color=palette[idx % len(palette)], label=label)
-        spars = [float(x["sparsity"]) * 100 if x["sparsity"] else None for x in erows]
+        # sparsity in CSV is already expressed in percent (0.0 .. 50.0)
+        spars = [float(x["sparsity"]) if x["sparsity"] else None for x in erows]
         if any(s is not None for s in spars):
             sp_ep = [e for e, s in zip(epochs, spars) if s is not None]
             sp_val = [s for s in spars if s is not None]
@@ -127,17 +137,17 @@ def chart_visionpulse() -> None:
     ax1.set_title("Test Accuracy Across Compression Pipelines (%)")
     ax1.set_xlabel("Epoch")
     ax1.set_ylabel("Test Accuracy (%)")
+    ax1.set_ylim(0, 100)
     ax1.grid(True)
-    ax1.legend(fontsize=8, loc="lower right", frameon=True, facecolor="#0B1120", edgecolor="#334155")
+    ax1.legend(fontsize=8.2, loc="lower right", frameon=True, facecolor="#0B1120", edgecolor="#334155")
 
     ax2.set_title("Gradual Pruning Sparsity Schedule (%)")
     ax2.set_xlabel("Epoch")
     ax2.set_ylabel("Weight Sparsity (%)")
+    ax2.set_ylim(-2, 58)
     ax2.grid(True)
     if ax2.get_legend_handles_labels()[0]:
-        ax2.legend(fontsize=8, loc="lower right", frameon=True, facecolor="#0B1120", edgecolor="#334155")
-    else:
-        ax2.text(0.5, 0.5, "Sparsity telemetry logged per pruning step", transform=ax2.transAxes, ha="center")
+        ax2.legend(fontsize=8.2, loc="lower right", frameon=True, facecolor="#0B1120", edgecolor="#334155")
 
     fig.text(0.5, -0.04, "Source: stats/training_curves_all.csv · MobileNetV3 Edge Compression & XNNPACK Evaluation", ha="center", fontsize=8.5, color="#94A3B8")
     save_chart(fig, slug, "docs/images/figures/05_compression_training_and_sparsity_curves.png", "05_compression_training_and_sparsity_curves.png")
@@ -175,10 +185,12 @@ def chart_pulsewire() -> None:
 
     sc = ax2.scatter(vram, lat_s, s=[max(60, t * 4.5) for t in tp_s], c=tp_s, cmap="viridis", alpha=0.9, edgecolors="#F8FAFC", linewidth=1)
     offsets = {
-        "KV Caching": (8, 8),
-        "Pruning (30% L1)": (8, -12),
-        "Target Only (Llama-3.2-3B)": (-95, 12),
-        "Speculative Decoding (3B + 1B Draft)": (-145, -14),
+        "KV Caching": (10, 12),
+        "Pruning (30% L1)": (10, -14),
+        "Pipeline Parallelism (4xGPU)": (-14, 14),
+        "Tensor Parallelism (4xGPU)": (12, -4),
+        "Target Only (Llama-3.2-3B)": (-95, 14),
+        "Speculative Decoding (3B + 1B Draft)": (-150, -16),
     }
     for x, y, lbl in zip(vram, lat_s, stages):
         dx, dy = offsets.get(lbl, (7, 5))
@@ -307,7 +319,7 @@ def chart_hippovolume() -> None:
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13, 5.0))
     fig.suptitle(f"HippoVolume 3D U-Net: Subfield Dice & Per-Volume Distribution (n={len(vols)} MRI Scans)", fontsize=13.5, fontweight="bold", y=1.02)
 
-    bp = ax1.boxplot([dtot, da, dp, jac], labels=["Overall\nDice", "Anterior\nDice", "Posterior\nDice", "Jaccard\nIoU"], patch_artist=True)
+    bp = ax1.boxplot([dtot, da, dp, jac], tick_labels=["Overall\nDice", "Anterior\nDice", "Posterior\nDice", "Jaccard\nIoU"], patch_artist=True)
     cols = ["#3B82F6", "#10B981", "#06B6D4", "#A855F7"]
     for patch, c in zip(bp["boxes"], cols):
         patch.set_facecolor(c)
@@ -500,15 +512,15 @@ def chart_repurposetx() -> None:
     phase = [int(r["max_phase"]) for r in rows]
     flags = [r["safety_flags"] for r in rows]
 
-    fig, ax = plt.subplots(figsize=(11.5, 5.0))
+    fig, ax = plt.subplots(figsize=(12.2, 5.0))
     cols = ["#EF4444" if f else "#10B981" for f in flags]
     bars = ax.barh(names[::-1], tot[::-1], color=cols[::-1], height=0.56)
     ax.set_title("RepurposeTx TMEM97 (NASH): Candidate Total Score, pChEMBL Affinity & FAERS Safety Gate")
     ax.set_xlabel("Composite Deterministic Repurposing Score")
-    ax.set_xlim(0, 7.2)
+    ax.set_xlim(0, 8.6)
     ax.grid(axis="x")
     for b, t, p, ph, fl in zip(bars, tot[::-1], pch[::-1], phase[::-1], flags[::-1]):
-        note = f"{t:.2f} | pChEMBL {p:.2f} | Phase {ph}" + (f" | ⚠ {fl}" if fl else " | Clear")
+        note = f"{t:.2f} | pChEMBL {p:.2f} | Phase {ph}" + (f" | [Flag: {fl}]" if fl else " | Clear")
         ax.text(t + 0.08, b.get_y() + b.get_height() / 2, note, va="center", fontsize=8.5, fontweight="bold")
     save_chart(fig, slug, "docs/images/chembl_potency_phase_safety_matrix.png", "chembl_potency_phase_safety_matrix.png")
 
@@ -523,17 +535,38 @@ def chart_orphanmatch() -> None:
     scores = [int(rank_map[g]["score"]) if g in rank_map else 0 for g in genes]
     cols = ["#10B981" if s >= 5 else "#334155" for s in scores]
 
-    fig, ax = plt.subplots(figsize=(11.5, 4.8))
-    bars = ax.bar(genes, scores, color=cols, width=0.58)
-    ax.axhline(4.0, color="#F59E0B", linestyle="--", linewidth=1.5, label="Trial Matching Eligibility Threshold (>=4)")
-    ax.set_title(f"OrphanMatch ClinVar + gnomAD Rare-Disease Variant Prioritization (n={len(genes)} Cohort Variants)")
-    ax.set_ylabel("ACMG + Phenotype + Rarity Score")
-    ax.set_ylim(0, 6.2)
-    ax.grid(axis="y")
-    ax.legend(fontsize=8.5, facecolor="#0B1120", edgecolor="#334155")
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.6, 5.0), gridspec_kw={"width_ratios": [1.35, 1.0]})
+    fig.subplots_adjust(wspace=0.28)
+    fig.suptitle(f"OrphanMatch ClinVar + gnomAD Rare-Disease Variant Prioritization (n={len(genes)} Cohort Variants)", fontsize=13.5, fontweight="bold", y=1.02)
+
+    bars = ax1.bar(genes, scores, color=cols, width=0.58)
+    ax1.axhline(4.0, color="#F59E0B", linestyle="--", linewidth=1.5, label="Eligibility Threshold (>=4)")
+    ax1.set_title("Cohort Variant Prioritization Scores")
+    ax1.set_ylabel("ACMG + Phenotype + Rarity Score")
+    ax1.set_ylim(0, 6.2)
+    ax1.tick_params(axis="x", rotation=20, labelsize=8.5)
+    ax1.grid(axis="y")
+    ax1.legend(fontsize=8.5, facecolor="#0B1120", edgecolor="#334155")
     for b, g, s in zip(bars, genes, scores):
-        lbl = f"Score {s}\n(Matched)" if s >= 5 else "Filtered"
-        ax.text(b.get_x() + b.get_width() / 2, s + 0.12, lbl, ha="center", va="bottom", fontsize=8, fontweight="bold")
+        lbl = f"Score {s}\nMatched" if s >= 5 else "Filtered"
+        ax1.text(b.get_x() + b.get_width() / 2, s + 0.12, lbl, ha="center", va="bottom", fontsize=7.5, fontweight="bold")
+
+    # Right panel: Score breakdown of matched variants (sig=3 + pheno=2 + rarity=0)
+    m_genes = [r["gene"] for r in ranked]
+    sig_pts = [3 for _ in ranked]
+    pheno_pts = [2 for _ in ranked]
+    x2 = np.arange(len(m_genes))
+    ax2.bar(x2, sig_pts, width=0.45, color="#3B82F6", label="ClinVar Pathogenicity (sig = +3)")
+    ax2.bar(x2, pheno_pts, bottom=sig_pts, width=0.45, color="#10B981", label="Phenotype Alignment (pheno = +2)")
+    ax2.set_title("Matched Variants: Deterministic Score Decomposition")
+    ax2.set_xticks(x2)
+    ax2.set_xticklabels([f"{r['gene']}\n({r['variant']})" for r in ranked], fontsize=9)
+    ax2.set_ylabel("Score Contribution")
+    ax2.set_ylim(0, 6.5)
+    ax2.grid(axis="y")
+    ax2.legend(fontsize=8, loc="upper right", facecolor="#0B1120", edgecolor="#334155")
+    for xi, r in zip(x2, ranked):
+        ax2.text(xi, 5.15, "AF <= 1%\nScore = 5", ha="center", va="bottom", fontsize=8, fontweight="bold")
     save_chart(fig, slug, "docs/images/clinvar_af_pathogenicity_landscape.png", "clinvar_af_pathogenicity_landscape.png")
 
 
@@ -544,20 +577,30 @@ def chart_nexushub() -> None:
     by_status = Counter(t.get("status", "unknown") for t in tix)
     by_type = Counter(t.get("main_issue_type", "general") for t in tix)
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.2, 4.8))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.6, 4.9))
+    fig.subplots_adjust(wspace=0.28)
     fig.suptitle(f"NexusHub Support Brain: Persisted Ticket Routing & {d.get('knowledge_base_articles_count', 16)}-Article KB Snapshot", fontsize=13, fontweight="bold", y=1.02)
 
     s_keys, s_vals = list(by_status.keys()), list(by_status.values())
-    ax1.bar([k.title() for k in s_keys], s_vals, color=["#3B82F6", "#10B981", "#F59E0B", "#A855F7"][:len(s_keys)], width=0.5)
+    bars1 = ax1.bar([k.title() for k in s_keys], s_vals, color=["#3B82F6", "#10B981", "#F59E0B", "#A855F7"][:len(s_keys)], width=0.5)
     ax1.set_title("Persisted Tickets by Resolution Status")
     ax1.set_ylabel("Ticket Count")
+    ax1.set_ylim(0, max(s_vals) + 1)
+    ax1.yaxis.set_major_locator(MaxNLocator(integer=True))
     ax1.grid(axis="y")
+    for b, v in zip(bars1, s_vals):
+        ax1.text(b.get_x() + b.get_width() / 2, v + 0.1, str(v), ha="center", va="bottom", fontsize=9, fontweight="bold")
 
     t_keys, t_vals = list(by_type.keys()), list(by_type.values())
-    ax2.barh([k.title() for k in t_keys], t_vals, color="#06B6D4", height=0.55)
+    t_lbls = [k.replace("_", " ").title() for k in t_keys]
+    bars2 = ax2.barh(t_lbls, t_vals, color="#06B6D4", height=0.55)
     ax2.set_title("Tickets by Issue Taxonomy")
     ax2.set_xlabel("Ticket Count")
+    ax2.set_xlim(0, max(t_vals) + 1)
+    ax2.xaxis.set_major_locator(MaxNLocator(integer=True))
     ax2.grid(axis="x")
+    for b, v in zip(bars2, t_vals):
+        ax2.text(v + 0.1, b.get_y() + b.get_height() / 2, str(v), va="center", fontsize=9, fontweight="bold")
     save_chart(fig, slug, "docs/images/03_ticket_channel_and_kb_coverage.png", "03_ticket_channel_and_kb_coverage.png")
 
 
@@ -566,26 +609,30 @@ def chart_gridpulse() -> None:
     conn = sqlite3.connect(SHOWCASE_ROOT / slug / "data/energy_data.db")
     rows = conn.execute("SELECT device_type, SUM(consumption_kwh), SUM(cost_usd) FROM energy_usage GROUP BY device_type ORDER BY SUM(cost_usd) DESC").fetchall()
     conn.close()
-    devs = [r[0].replace("_", " ").title() for r in rows]
+    name_map = {"ev": "EV Charger", "hvac": "HVAC System", "appliance": "Appliances"}
+    devs = [name_map.get(r[0].lower(), r[0].replace("_", " ").title()) for r in rows]
     kwh = [float(r[1]) for r in rows]
     usd = [float(r[2]) for r in rows]
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.5, 4.9))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.2, 4.9))
+    fig.subplots_adjust(wspace=0.35)
     fig.suptitle("GridPulse Energy Advisor: SQLite Telemetry (2,208 Usage Rows) by Device Class", fontsize=13, fontweight="bold", y=1.02)
 
-    ax1.barh(devs[::-1], kwh[::-1], color="#3B82F6", height=0.58)
+    ax1.barh(devs[::-1], kwh[::-1], color="#3B82F6", height=0.56)
     ax1.set_title("Cumulative Consumption (kWh)")
     ax1.set_xlabel("kWh")
+    ax1.set_xlim(0, max(kwh) * 1.28)
     ax1.grid(axis="x")
     for i, v in enumerate(kwh[::-1]):
-        ax1.text(v + max(kwh) * 0.015, i, f"{v:,.0f} kWh", va="center", fontsize=8.5, fontweight="bold")
+        ax1.text(v + max(kwh) * 0.02, i, f"{v:,.0f} kWh", va="center", fontsize=8.5, fontweight="bold")
 
-    ax2.barh(devs[::-1], usd[::-1], color="#10B981", height=0.58)
+    ax2.barh(devs[::-1], usd[::-1], color="#10B981", height=0.56)
     ax2.set_title("Cumulative TOU Tariff Cost ($ USD)")
     ax2.set_xlabel("USD ($)")
+    ax2.set_xlim(0, max(usd) * 1.25)
     ax2.grid(axis="x")
     for i, v in enumerate(usd[::-1]):
-        ax2.text(v + max(usd) * 0.015, i, f"${v:,.0f}", va="center", fontsize=8.5, fontweight="bold")
+        ax2.text(v + max(usd) * 0.02, i, f"${v:,.0f}", va="center", fontsize=8.5, fontweight="bold")
     save_chart(fig, slug, "docs/images/04_ev_battery_arbitrage_savings.png", "04_ev_battery_arbitrage_savings.png")
 
 
