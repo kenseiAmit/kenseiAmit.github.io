@@ -3,14 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Amit Kumar (@kenseiAmit) — AI, Data &amp; Cloud Systems Architect</title>
-  <meta name="description" content="Personal website of Amit Kumar (Stockholm, Sweden · IIT Kanpur): Architecting governed Agentic AI, AI Security &amp; EU AI Act guardrails, and Cloud MLOps platforms." />
+  <title>Amit Kumar (@kenseiAmit) — Principal AI, Agents &amp; MLOps Architect</title>
+  <meta name="description" content="Curated 10-system full-stack AI architecture portfolio across Multi-Agent Protocols, FinOps RAG &amp; Multimodal, AI Security, and GPU/RL MLOps." />
   <meta name="author" content="Amit Kumar" />
   <link rel="canonical" href="https://kenseiamit.github.io/" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
 
   <script>
-    // Preserve any existing shared ?track=... or ?system=... deep links seamlessly
     (function () {
       var q = new URLSearchParams(window.location.search);
       if (q.has("track") || q.has("system")) {
@@ -19,15 +18,14 @@
     })();
   </script>
 
-  <!-- OpenGraph / LinkedIn / Slack Preview -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://kenseiamit.github.io/" />
-  <meta property="og:title" content="Amit Kumar (@kenseiAmit) — AI, Data &amp; Cloud Architect" />
-  <meta property="og:description" content="Personal introduction, engineering craft, life outside the terminal, and 9 flagship production AI architectures." />
+  <meta property="og:title" content="Amit Kumar (@kenseiAmit) — Governed Agentic AI, Security &amp; Cloud MLOps" />
+  <meta property="og:description" content="Curated 10-system full-stack AI architecture portfolio across Multi-Agent Protocols, FinOps RAG &amp; Multimodal, AI Security, and GPU/RL MLOps." />
   <meta property="og:image" content="https://kenseiamit.github.io/assets/og-card.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Amit Kumar (@kenseiAmit)" />
-  <meta name="twitter:description" content="Governed Agentic AI, AI Security &amp; Cloud MLOps · Stockholm, Sweden." />
+  <meta name="twitter:title" content="Amit Kumar (@kenseiAmit) — Governed Agentic AI, Security &amp; Cloud MLOps" />
+  <meta name="twitter:description" content="Curated 10-system full-stack AI architecture portfolio across Multi-Agent Protocols, FinOps RAG &amp; Multimodal, AI Security, and GPU/RL MLOps." />
   <meta name="twitter:image" content="https://kenseiamit.github.io/assets/og-card.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -36,30 +34,8 @@
 
   <link rel="stylesheet" href="css/styles.css" />
   <link rel="stylesheet" href="css/home.css" />
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Amit Kumar",
-    "alternateName": "kenseiAmit",
-    "jobTitle": "Data, MLOps & Agentic AI Engineer",
-    "alumniOf": "Indian Institute of Technology Kanpur",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Stockholm",
-      "addressCountry": "SE"
-    },
-    "email": "mailto:kenseiamit@gmail.com",
-    "url": "https://kenseiamit.github.io/",
-    "sameAs": [
-      "https://www.linkedin.com/in/kenseiamit/",
-      "https://github.com/kenseiAmit"
-    ]
-  }
-  </script>
 </head>
-<body>
+<body data-edition="general" data-root=".">
   <header class="site-header">
     <div class="home-shell nav-inner">
       <a href="#top" class="brand" aria-label="Amit Kumar Home">
@@ -74,12 +50,12 @@
         <a href="#what-i-do">What I Do</a>
         <a href="#hobbies">Hobbies</a>
         <a href="blog/">Blog</a>
-        <a href="#flagships">9 Flagships</a>
-        <a href="portfolio/">Full Portfolio (45)</a>
+        <a href="#systems">Selected Work</a>
+        <a href="#trace-lab">Trace Lab</a>
       </nav>
 
       <div class="nav-actions">
-        <a href="portfolio/" class="btn btn-primary btn-sm">Full Portfolio →</a>
+        <a href="#systems" class="btn btn-primary btn-sm">Selected Work ↓</a>
         <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Toggle color theme" title="Toggle Light / Dark theme">
           <span id="themeIcon">☾</span>
         </button>
@@ -87,8 +63,7 @@
     </div>
   </header>
 
-  <main id="top" class="home-shell">
-    <!-- 01. Personal Introduction -->
+  <main id="top" class="home-shell" style="max-width:1180px;">
     <section class="home-hero">
       <div class="home-kicker mono">
         <span class="pulse-dot" style="width:8px;height:8px;border-radius:50%;background:var(--accent-emerald);display:inline-block;"></span>
@@ -110,9 +85,8 @@
       </div>
 
       <div class="home-cta-row">
-        <a href="#flagships" class="btn btn-primary">Explore 9 Flagship Projects ↓</a>
-        <a href="portfolio/" class="btn btn-secondary">Open Full 45-System Portfolio →</a>
-        <a href="https://huggingface.co/spaces/kenseiamit/agentops-governance-sandbox" target="_blank" rel="noopener" class="btn btn-ghost">Try Live Sandbox ↗</a>
+        <a href="#systems" class="btn btn-primary">Explore Selected Architectures ↓</a>
+        <a href="https://huggingface.co/spaces/kenseiamit/agentops-governance-sandbox" target="_blank" rel="noopener" class="btn btn-secondary">Try Live Sandbox ↗</a>
       </div>
 
       <div class="home-links-strip mono">
@@ -124,118 +98,56 @@
       </div>
     </section>
 
-    <!-- 02. What I Do -->
     <section class="home-section" id="what-i-do">
       <div class="home-sec-kicker mono">01 · What I Do</div>
       <h2 class="home-sec-title">Engineering Focus</h2>
-      <p class="home-sec-sub">
-        Three disciplines I combine to take AI and data systems from exploratory notebooks to dependable production infrastructure.
-      </p>
-
+      <p class="home-sec-sub">Three disciplines I combine to take AI and data systems from exploratory notebooks to dependable production infrastructure.</p>
       <div class="pillars-grid">
         <article class="pillar-card">
           <span class="pillar-num mono">PILLAR 01</span>
           <h3>Governed Agentic AI</h3>
-          <p>
-            Building multi-agent workflows (<code class="inline-code">MCP</code>, <code class="inline-code">A2A</code>, <code class="inline-code">LangGraph</code>, <code class="inline-code">Google ADK</code>, <code class="inline-code">Claude</code>) bounded by AST sandboxes, deterministic Python math, and human-in-the-loop gates.
-          </p>
+          <p>Building multi-agent workflows (<code class="inline-code">MCP</code>, <code class="inline-code">A2A</code>, <code class="inline-code">LangGraph</code>, <code class="inline-code">Google ADK</code>, <code class="inline-code">Claude</code>) bounded by AST sandboxes, deterministic Python math, and human-in-the-loop gates.</p>
         </article>
-
         <article class="pillar-card">
           <span class="pillar-num mono">PILLAR 02</span>
           <h3>AI Security, Privacy &amp; GRC</h3>
-          <p>
-            Hardening GenAI &amp; ML pipelines against prompt injection and data leaks (<code class="inline-code">STRIDE-ML</code>, <code class="inline-code">Bedrock Guardrails</code>), alongside <code class="inline-code">TreeSHAP</code> fairness audits and <code class="inline-code">EU AI Act</code> conformity.
-          </p>
+          <p>Hardening GenAI &amp; ML pipelines against prompt injection and data leaks (<code class="inline-code">STRIDE-ML</code>, <code class="inline-code">Bedrock Guardrails</code>), alongside <code class="inline-code">TreeSHAP</code> fairness audits and <code class="inline-code">EU AI Act</code> conformity.</p>
         </article>
-
         <article class="pillar-card">
           <span class="pillar-num mono">PILLAR 03</span>
-          <h3>FinOps LLMOps &amp; Cloud Data</h3>
-          <p>
-            Designing tiered model routers, sub-2ms semantic caches, <code class="inline-code">OpenTelemetry</code> tracing, and CI evaluation gates across <code class="inline-code">GCP</code>, <code class="inline-code">AWS</code>, and <code class="inline-code">Azure</code> to protect gross margin at scale.
-          </p>
+          <h3>GPU Serving &amp; Cloud MLOps</h3>
+          <p>Designing tiered model routers, sub-2ms semantic caches, <code class="inline-code">DeepSpeed</code> &amp; <code class="inline-code">vLLM/GRPO</code> optimization, and CI evaluation gates across <code class="inline-code">GCP</code>, <code class="inline-code">AWS</code>, and <code class="inline-code">Azure</code>.</p>
         </article>
       </div>
     </section>
 
-    <!-- 03. Hobbies & Life Outside Engineering -->
     <section class="home-section" id="hobbies">
       <div class="home-sec-kicker mono">02 · Beyond the Keyboard</div>
       <h2 class="home-sec-title">Life &amp; Hobbies</h2>
-      <p class="home-sec-sub">
-        Away from system topologies and evaluation harnesses, I spend my time on practices built around movement, musicality, breath, and exploring the world.
-      </p>
-
+      <p class="home-sec-sub">Away from system topologies and evaluation harnesses, I spend my time on practices built around movement, musicality, breath, and exploring the world.</p>
       <div class="hobbies-grid">
-        <article class="hobby-card">
-          <div class="hobby-icon" aria-hidden="true">🥋</div>
-          <div>
-            <h3>Martial Arts</h3>
-            <p>
-              Practicing discipline, balance, and calm precision under pressure—also the inspiration behind my <code class="inline-code">@kenseiAmit</code> handle, rooted in deliberate craft over brute force.
-            </p>
-          </div>
-        </article>
-
-        <article class="hobby-card">
-          <div class="hobby-icon" aria-hidden="true">💃</div>
-          <div>
-            <h3>Bachata &amp; Argentine Tango</h3>
-            <p>
-              Social partner dancing in Stockholm and at festivals—an endless study in musicality, subtle communication, and improvising cleanly within shared structure.
-            </p>
-          </div>
-        </article>
-
-        <article class="hobby-card">
-          <div class="hobby-icon" aria-hidden="true">🪈</div>
-          <div>
-            <h3>Bamboo Flute</h3>
-            <p>
-              Playing acoustic bamboo flute—a quiet, breath-centered creative counterbalance after deep sessions in distributed code and cloud infrastructure.
-            </p>
-          </div>
-        </article>
-
-        <article class="hobby-card">
-          <div class="hobby-icon" aria-hidden="true">✈️</div>
-          <div>
-            <h3>Travel</h3>
-            <p>
-              Exploring new cities, landscapes, local food scenes, and dance communities across Europe, Asia, and beyond whenever I get the chance to unplug.
-            </p>
-          </div>
-        </article>
+        <article class="hobby-card"><div class="hobby-icon" aria-hidden="true">🥋</div><div><h3>Martial Arts</h3><p>Practicing discipline, balance, and calm precision under pressure—also the inspiration behind my <code class="inline-code">@kenseiAmit</code> handle, rooted in deliberate craft over brute force.</p></div></article>
+        <article class="hobby-card"><div class="hobby-icon" aria-hidden="true">💃</div><div><h3>Bachata &amp; Argentine Tango</h3><p>Social partner dancing in Stockholm and at festivals—an endless study in musicality, subtle communication, and improvising cleanly within shared structure.</p></div></article>
+        <article class="hobby-card"><div class="hobby-icon" aria-hidden="true">🪈</div><div><h3>Bamboo Flute</h3><p>Playing acoustic bamboo flute—a quiet, breath-centered creative counterbalance after deep sessions in distributed code and cloud infrastructure.</p></div></article>
+        <article class="hobby-card"><div class="hobby-icon" aria-hidden="true">✈️</div><div><h3>Travel</h3><p>Exploring new cities, landscapes, local food scenes, and dance communities across Europe, Asia, and beyond whenever I get the chance to unplug.</p></div></article>
       </div>
     </section>
 
-    <!-- 03. Featured Engineering Essay -->
     <section class="home-section" id="writing">
       <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px;">
         <div class="home-sec-kicker mono">03 · Writing &amp; Field Notes</div>
         <a href="blog/" class="mono" style="font-size:0.78rem;color:var(--accent-blue);font-weight:700;">All Writing →</a>
       </div>
       <h2 class="home-sec-title">Latest Essay</h2>
-      <p class="home-sec-sub">
-        Long-form notes on operating governed AI systems, observability, and reliability engineering in production.
-      </p>
-
-      <article class="flagship-row-card">
+      <article class="flagship-row-card" style="margin-top:16px;">
         <div>
           <div class="fl-top mono">
             <span class="fl-rank" style="background:rgba(37,99,235,0.12);color:var(--accent-blue);">NEW · 14 MIN READ</span>
             <span class="fl-domain">Agentic AI · Site Reliability · Data Observability</span>
           </div>
           <h3 class="fl-title"><a href="blog/agentic-sre/">Agentic SRE: Seeing What’s Going On (and Fixing It Faster)</a></h3>
-          <p class="fl-desc">
-            Why streaming raw log firehoses to an LLM is an anti-pattern—and how to place governed agents between observability alerts and on-call engineers using canonical event contracts, a 6-stage hypothesis loop, <strong>G0–G6 × L0–L4</strong> earned autonomy, and a non-AI policy gate.
-          </p>
-          <div class="fl-metrics mono">
-            <span class="fl-chip">Signals &gt; Log Firehose</span>
-            <span class="fl-chip">G0–G6 Graded Response</span>
-            <span class="fl-chip">Interactive Risk Simulator</span>
-          </div>
+          <p class="fl-desc">Why streaming raw log firehoses to an LLM is an anti-pattern—and how to place governed agents between observability alerts and on-call engineers using canonical event contracts, a 6-stage hypothesis loop, <strong>G0–G6 × L0–L4</strong> earned autonomy, and a non-AI policy gate.</p>
+          <div class="fl-metrics mono"><span class="fl-chip">Signals &gt; Log Firehose</span><span class="fl-chip">G0–G6 Graded Response</span><span class="fl-chip">Interactive Risk Simulator</span></div>
         </div>
         <div class="fl-actions">
           <a href="blog/agentic-sre/" class="btn btn-primary btn-sm">Read Essay →</a>
@@ -244,208 +156,24 @@
       </article>
     </section>
 
-    <!-- 04. Choose a Flagship Project or Enter Full Portfolio -->
-    <section class="home-section" id="flagships" style="border-bottom:none;">
-      <div class="home-sec-kicker mono">04 · Selected Engineering Work</div>
-      <h2 class="home-sec-title">Explore a Flagship Project — or Open the Full Portfolio</h2>
-      <p class="home-sec-sub">
-        Each flagship pairs a code-linked <strong>Technical Architecture</strong> deep dive with a dedicated <strong>Business Value &amp; Unit Economics</strong> case study.
-      </p>
+    <section class="home-section" id="systems">
+      <div class="home-sec-kicker mono">04 · Curated Production Showcase (10 Systems · 4 Pillars)</div>
+      <h2 class="home-sec-title">Selected Engineering Architectures</h2>
+      <p class="home-sec-sub">Filter across all four full-stack engineering pillars—Agents &amp; MCP, RAG/Multimodal &amp; Eval, AI Security &amp; GRC, and GPU Serving/RL &amp; MLOps.</p>
+      <div class="filter-pills" id="editionPillarPills" style="margin-bottom:22px;"></div>
+      <div class="flagship-grid" id="editionSystemsGrid"></div>
+    </section>
 
-      <div class="flagship-list">
-        <article class="flagship-row-card">
-          <div>
-            <div class="fl-top mono">
-              <span class="fl-rank">FLAGSHIP #1</span>
-              <span class="fl-domain">AgentOps &amp; Runtime Security</span>
-            </div>
-            <h3 class="fl-title"><a href="projects/guarded-salesops-agent-runtime/">Guarded SalesOps Agent Runtime</a></h3>
-            <p class="fl-desc">B2B CRM agent runtime with 3-tier deterministic guardrails, AST-locked Python analytics, mandatory HITL outbound email gates, and pre-write PII trace scrubbing.</p>
-            <div class="fl-metrics mono">
-              <span class="fl-chip">14/14 Security Evals</span>
-              <span class="fl-chip">0 Bytes PII Leak</span>
-              <span class="fl-chip">&lt; 10 ms AST Sandbox</span>
-            </div>
-          </div>
-          <div class="fl-actions">
-            <a href="projects/guarded-salesops-agent-runtime/" class="btn btn-primary btn-sm">Tech Architecture →</a>
-            <a href="projects/guarded-salesops-agent-runtime/business/" class="btn btn-secondary btn-sm">Business Value &amp; ROI →</a>
-          </div>
-        </article>
-
-        <article class="flagship-row-card">
-          <div>
-            <div class="fl-top mono">
-              <span class="fl-rank">FLAGSHIP #2</span>
-              <span class="fl-domain">LLMOps, Evaluation &amp; FinOps</span>
-            </div>
-            <h3 class="fl-title"><a href="projects/rag-gateway-eval-cost-controls/">Production RAG Gateway &amp; Cost Controls</a></h3>
-            <p class="fl-desc">FastAPI SSE RAG gateway cutting inference COGS via complexity-tiered model routing and an embedded Chroma semantic cache with Arize Phoenix OTel tracing.</p>
-            <div class="fl-metrics mono">
-              <span class="fl-chip">61.9% Cost Reduction</span>
-              <span class="fl-chip">1.4 ms Cache Hit ($0)</span>
-              <span class="fl-chip">1.000 RAGAS Recall</span>
-            </div>
-          </div>
-          <div class="fl-actions">
-            <a href="projects/rag-gateway-eval-cost-controls/" class="btn btn-primary btn-sm">Tech Architecture →</a>
-            <a href="projects/rag-gateway-eval-cost-controls/business/" class="btn btn-secondary btn-sm">Business Value &amp; ROI →</a>
-          </div>
-        </article>
-
-        <article class="flagship-row-card">
-          <div>
-            <div class="fl-top mono">
-              <span class="fl-rank">FLAGSHIP #3</span>
-              <span class="fl-domain">Multi-Agent Protocols (A2A · MCP · LangGraph)</span>
-            </div>
-            <h3 class="fl-title"><a href="projects/multi-agent-banking-system/">Multi-Agent Retail Banking Microservices</a></h3>
-            <p class="fl-desc">Distributed Deposits, Lending, and Concierge services over Google ADK A2A JSON-RPC + MCP SQL Toolbox with zero-knowledge collateral checks and exact Python underwriting math.</p>
-            <div class="fl-metrics mono">
-              <span class="fl-chip">18/18 A2A Scenarios</span>
-              <span class="fl-chip">0 B Raw Balance Leak</span>
-              <span class="fl-chip">100% Exact Math</span>
-            </div>
-          </div>
-          <div class="fl-actions">
-            <a href="projects/multi-agent-banking-system/" class="btn btn-primary btn-sm">Tech Architecture →</a>
-            <a href="projects/multi-agent-banking-system/business/" class="btn btn-secondary btn-sm">Business Value &amp; ROI →</a>
-          </div>
-        </article>
-
-        <article class="flagship-row-card">
-          <div>
-            <div class="fl-top mono">
-              <span class="fl-rank">FLAGSHIP #4</span>
-              <span class="fl-domain">Multimodal AI Guardrails &amp; Observability</span>
-            </div>
-            <h3 class="fl-title"><a href="projects/voxcoach-multimodal-coaching-simulator/">VoxCoach: 4-Modality Coaching &amp; Guardrail Simulator</a></h3>
-            <p class="fl-desc">Zero-trust multimodal customer service simulator (Text, Image, Audio ASR+PII, Video) pairing HTTPBearer FastAPI guardrails with Pydantic AI, Gemini 2.5, Gradio 5, and Arize Phoenix OTel traces.</p>
-            <div class="fl-metrics mono">
-              <span class="fl-chip">4 Modalities · 55/55 CI</span>
-              <span class="fl-chip">100% Txt/Img/Aud Flag</span>
-              <span class="fl-chip">Phoenix OTel (:6006)</span>
-            </div>
-          </div>
-          <div class="fl-actions">
-            <a href="projects/voxcoach-multimodal-coaching-simulator/" class="btn btn-primary btn-sm">Tech Architecture →</a>
-            <a href="projects/voxcoach-multimodal-coaching-simulator/business/" class="btn btn-secondary btn-sm">Business Value &amp; ROI →</a>
-          </div>
-        </article>
-
-        <article class="flagship-row-card">
-          <div>
-            <div class="fl-top mono">
-              <span class="fl-rank">FLAGSHIP #5</span>
-              <span class="fl-domain">Hardware-Aware Medical Vision &amp; FP16 ONNX</span>
-            </div>
-            <h3 class="fl-title"><a href="projects/pulmoscan-hardware-aware-onnx-radiology/">PulmoScan: Hardware-Aware Radiology &amp; ONNX Suite</a></h3>
-            <p class="fl-desc">Eliminates 224×224 upsampling bloat, substitutes depthwise-separable convs + export-safe channels_last hooks, and compiles to a 2.77 MB FP16 ONNX model meeting 5/5 clinical SLAs.</p>
-            <div class="fl-metrics mono">
-              <span class="fl-chip">-98.46% FLOPs (2.77 MB)</span>
-              <span class="fl-chip">0.828 ms BS=1 · 27k sps</span>
-              <span class="fl-chip">98.97% Sensitivity</span>
-            </div>
-          </div>
-          <div class="fl-actions">
-            <a href="projects/pulmoscan-hardware-aware-onnx-radiology/" class="btn btn-primary btn-sm">Tech Architecture →</a>
-            <a href="projects/pulmoscan-hardware-aware-onnx-radiology/business/" class="btn btn-secondary btn-sm">Business Value &amp; ROI →</a>
-          </div>
-        </article>
-
-        <article class="flagship-row-card">
-          <div>
-            <div class="fl-top mono">
-              <span class="fl-rank">FLAGSHIP #6</span>
-              <span class="fl-domain">GPU LLM Inference &amp; Distributed Serving</span>
-            </div>
-            <h3 class="fl-title"><a href="projects/pulsewire-llm-inference-acceleration-engine/">PulseWire: Llama-3.2 Inference Acceleration Engine</a></h3>
-            <p class="fl-desc">9-stage T4 acceleration suite benchmarking GQA KV-caching, lm_head-safe L1 pruning, stage-isolated 4-bit NF4, 4-GPU DeepSpeed Tensor Parallelism, and lossless 3B+1B speculative decoding.</p>
-            <div class="fl-metrics mono">
-              <span class="fl-chip">94.11 tok/s DeepSpeed TP</span>
-              <span class="fl-chip">-56.4% NF4 Peak VRAM</span>
-              <span class="fl-chip">0.2187 R1 Speculative</span>
-            </div>
-          </div>
-          <div class="fl-actions">
-            <a href="projects/pulsewire-llm-inference-acceleration-engine/" class="btn btn-primary btn-sm">Tech Architecture →</a>
-            <a href="projects/pulsewire-llm-inference-acceleration-engine/business/" class="btn btn-secondary btn-sm">Business Value &amp; ROI →</a>
-          </div>
-        </article>
-
-        <article class="flagship-row-card">
-          <div>
-            <div class="fl-top mono">
-              <span class="fl-rank">FLAGSHIP #7</span>
-              <span class="fl-domain">Reasoning RL Post-Training (vLLM · QLoRA · GRPO)</span>
-            </div>
-            <h3 class="fl-title"><a href="projects/vericount-grpo-verifiable-reasoning-rl/">VeriCount: GRPO Verifiable-Reward Post-Training</a></h3>
-            <p class="fl-desc">Applies Unsloth 4-bit QLoRA (r=64), vLLM PagedAttention rollouts, and 5 deterministic verifiable rewards to lift Qwen2.5-3B character reasoning without a neural reward model.</p>
-            <div class="fl-metrics mono">
-              <span class="fl-chip">68.6% → 92.3% Acc</span>
-              <span class="fl-chip">1.000 XML Format</span>
-              <span class="fl-chip">KL = 0.203</span>
-            </div>
-          </div>
-          <div class="fl-actions">
-            <a href="projects/vericount-grpo-verifiable-reasoning-rl/" class="btn btn-primary btn-sm">Tech Architecture →</a>
-            <a href="projects/vericount-grpo-verifiable-reasoning-rl/business/" class="btn btn-secondary btn-sm">Business Value &amp; ROI →</a>
-          </div>
-        </article>
-
-        <article class="flagship-row-card">
-          <div>
-            <div class="fl-top mono">
-              <span class="fl-rank">FLAGSHIP #8</span>
-              <span class="fl-domain">Regulated FinTech &amp; Statutory Compliance</span>
-            </div>
-            <h3 class="fl-title"><a href="projects/trace-aml-sar-compliance-engine/">TRACE: BSA/AML &amp; FinCEN SAR Compliance Engine</a></h3>
-            <p class="fl-desc">Two-stage financial crime investigation and FinCEN Form 111 SAR synthesis gated by mandatory human authorization and sealed with cryptographic SHA-256 audit trails.</p>
-            <div class="fl-metrics mono">
-              <span class="fl-chip">50% Stage-2 Compute Saved</span>
-              <span class="fl-chip">31/31 Compliance Tests</span>
-              <span class="fl-chip">SHA-256 Audit Lineage</span>
-            </div>
-          </div>
-          <div class="fl-actions">
-            <a href="projects/trace-aml-sar-compliance-engine/" class="btn btn-primary btn-sm">Tech Architecture →</a>
-            <a href="projects/trace-aml-sar-compliance-engine/business/" class="btn btn-secondary btn-sm">Business Value &amp; ROI →</a>
-          </div>
-        </article>
-
-        <article class="flagship-row-card">
-          <div>
-            <div class="fl-top mono">
-              <span class="fl-rank">FLAGSHIP #9</span>
-              <span class="fl-domain">AI Governance, Fairness &amp; EU AI Act</span>
-            </div>
-            <h3 class="fl-title"><a href="projects/clinical-ai-governance-fairness-audit/">CarePulse: Clinical AI Fairness &amp; EU AI Act Audit</a></h3>
-            <p class="fl-desc">Intersectional clinical ML audit proving socioeconomic proxy bias with TreeSHAP and collapsing rural Medicaid under-triage disparity alongside an 8-artifact EU AI Act Annex III dossier.</p>
-            <div class="fl-metrics mono">
-              <span class="fl-chip">-31.4 pp FNR Gap</span>
-              <span class="fl-chip">0.807 AUC Retained</span>
-              <span class="fl-chip">EU AI Act Annex III</span>
-            </div>
-          </div>
-          <div class="fl-actions">
-            <a href="projects/clinical-ai-governance-fairness-audit/" class="btn btn-primary btn-sm">Tech Architecture →</a>
-            <a href="projects/clinical-ai-governance-fairness-audit/business/" class="btn btn-secondary btn-sm">Business Value &amp; ROI →</a>
-          </div>
-        </article>
-      </div>
-
-      <!-- Gateway to Full 45-System Interactive Portfolio -->
-      <div class="portfolio-gateway">
-        <div>
-          <h3>Explore the Full 45-System Engineering Hub</h3>
-          <p>
-            Filter all 45 MIT-licensed systems by hiring role lens, step through recorded runtime guardrail traces, inspect Mermaid topologies, or search across protocols with <code class="inline-code">⌘K</code>.
-          </p>
+    <section class="home-section" id="trace-lab" style="border-bottom:none;">
+      <div class="home-sec-kicker mono">05 · Zero-Latency Execution Evidence</div>
+      <h2 class="home-sec-title">Interactive Runtime Trace &amp; Guardrail Replay Lab</h2>
+      <p class="home-sec-sub">Inspect authentic recorded execution traces, guardrail interventions, FinOps cost ledgers, and GPU benchmarks directly from repository test runs.</p>
+      <div class="trace-workbench" style="margin-top:20px;">
+        <div class="trace-rail">
+          <div class="trace-rail-hdr mono" id="traceRailHdr">Recorded Scenarios</div>
+          <div id="traceRailList" style="display:flex;flex-direction:column;gap:8px;"></div>
         </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <a href="portfolio/" class="btn btn-primary">Open Full Portfolio →</a>
-          <a href="https://huggingface.co/spaces/kenseiamit/agentops-governance-sandbox" target="_blank" rel="noopener" class="btn btn-secondary">Live HF Sandbox ↗</a>
-        </div>
+        <div class="trace-stage" id="traceStage"></div>
       </div>
     </section>
   </main>
@@ -454,19 +182,39 @@
     <div class="home-shell footer-inner">
       <div>
         <div style="font-weight:800;font-size:1.02rem;">Amit Kumar (@kenseiAmit)</div>
-        <div class="mono" style="font-size:0.78rem;color:var(--text-muted);margin-top:4px;">
-          Stockholm, Sweden · IIT Kanpur · AI, Data &amp; Cloud Systems
-        </div>
+        <div class="mono" style="font-size:0.78rem;color:var(--text-muted);margin-top:4px;">Stockholm, Sweden · IIT Kanpur · AI, Data &amp; Cloud Systems</div>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;">
-        <a href="portfolio/" class="btn btn-secondary btn-sm">Full 45-System Portfolio →</a>
         <a href="mailto:kenseiamit@gmail.com" class="btn btn-primary btn-sm mono">kenseiamit@gmail.com</a>
         <a href="https://www.linkedin.com/in/kenseiamit/" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">LinkedIn ↗</a>
         <a href="https://github.com/kenseiAmit" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">GitHub ↗</a>
       </div>
     </div>
   </footer>
-
-  <script type="module" src="js/home.js"></script>
+  
+  <div class="modal-backdrop" id="caseModalBackdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="case-modal">
+      <div class="modal-header">
+        <div>
+          <div class="domain-tag mono" id="modalSubtitle"></div>
+          <h2 id="modalTitle" style="margin:4px 0 0;font-size:1.35rem;font-weight:800;">System Architecture</h2>
+        </div>
+        <button type="button" class="icon-btn" id="modalCloseBtn" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-tabs" id="caseModalTabs">
+        <button type="button" class="modal-tab active" data-tab="overview">Architecture &amp; Benchmarks</button>
+        <button type="button" class="modal-tab" data-tab="topology">Mermaid Topology</button>
+        <button type="button" class="modal-tab" data-tab="telemetry">Charts &amp; Demo</button>
+        <button type="button" class="modal-tab" data-tab="run">Quick Start</button>
+      </div>
+      <div class="modal-content" id="modalBody"></div>
+      <div class="modal-footer">
+        <div class="mono" style="font-size:0.75rem;color:var(--text-faint);">MIT Licensed · Source-Verified</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;" id="modalFooterLinks"></div>
+      </div>
+    </div>
+  </div>
+  <div id="toastContainer" aria-live="polite"></div>
+  <script type="module" src="js/edition.js"></script>
 </body>
 </html>

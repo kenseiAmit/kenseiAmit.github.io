@@ -1762,7 +1762,8 @@
           "caption": "FinBERT Pipeline & Quality Gates",
           "url": "https://raw.githubusercontent.com/kenseiAmit/finbert-sentiment-mlops-service/main/docs/images/finbert_pipeline_and_gates.png"
         }
-      ]
+      ],
+      "hasCaseStudy": true
     },
     {
       "slug": "nyc-rental-pricing-mlflow-pipeline",
@@ -2505,7 +2506,8 @@
         "assets/telemetry/thoraxiq-dicom-pneumonia-fda-triage-roc_pr_f1_curves.png",
         "assets/telemetry/thoraxiq-dicom-pneumonia-fda-triage-gradcam_examples.png",
         "assets/telemetry/thoraxiq-dicom-pneumonia-fda-triage-train_val_loss_comparison.png"
-      ]
+      ],
+      "hasCaseStudy": true
     },
     {
       "slug": "hippovolume-3d-mri-alzheimer-pacs",
@@ -2703,7 +2705,8 @@
         "assets/telemetry/vigilantrx-faers-pharmacovigilance-agents.png",
         "assets/telemetry/vigilantrx-faers-pharmacovigilance-agents-faers_ror_forest_plot.png",
         "assets/telemetry/vigilantrx-faers-pharmacovigilance-agents-qc_feedback_convergence.png"
-      ]
+      ],
+      "hasCaseStudy": true
     },
     {
       "slug": "mediscout-confidence-gated-pubmed-rag",
@@ -3728,6 +3731,172 @@
         "stepwise_count_reward": 0.985,
         "xml_format_reward": 1.0,
         "kl_divergence": 0.203
+      }
+    },
+    {
+      "id": "thoraxiq-dicom-gate",
+      "systemSlug": "thoraxiq-dicom-pneumonia-fda-triage",
+      "badge": "FDA 510(K) TRIAGE",
+      "badgeTone": "success",
+      "title": "DICOM Modality Gatekeeper & 28 ms CPU Pneumonia Triage + Grad-CAM",
+      "subtitle": "thoraxiq-dicom-pneumonia-fda-triage · PACS Worklist Triage",
+      "prompt": "thoraxiq triage --dicom data/samples/test1.dcm --threshold 0.50",
+      "outcome": "Modality DX Cleared · Pneumonia Score 0.81 -> High-Priority Queue (28 ms CPU + Grad-CAM Overlay)",
+      "kpis": [
+        {
+          "label": "DICOM Gatekeeper",
+          "value": "DX / CR Verified"
+        },
+        {
+          "label": "CPU Latency",
+          "value": "28 ms (No GPU)"
+        },
+        {
+          "label": "Patient-Split F1",
+          "value": "0.72 @ 0.50"
+        },
+        {
+          "label": "Explainability",
+          "value": "Grad-CAM Overlay"
+        }
+      ],
+      "steps": [
+        {
+          "stage": "01 · DICOM Header Gatekeeper",
+          "status": "ok",
+          "latency": "1.1 ms",
+          "detail": "Verified Modality=DX, BodyPartExamined=CHEST, and valid pixel shape before tensor prep."
+        },
+        {
+          "stage": "02 · VGG16 Windowed CPU Inference",
+          "status": "ok",
+          "latency": "26.9 ms",
+          "detail": "Scored normalized 224x224 chest radiograph against 0.50 clinical decision threshold (F1=0.72)."
+        },
+        {
+          "stage": "03 · Grad-CAM + FDA 510(k) Audit",
+          "status": "ok",
+          "latency": "4.2 ms",
+          "detail": "Generated pulmonary opacity heatmap and logged non-leaky PatientID audit record."
+        }
+      ],
+      "rawPayload": {
+        "study": "test1.dcm",
+        "modality": "DX",
+        "body_part": "CHEST",
+        "pneumonia_prob": 0.81,
+        "threshold": 0.5,
+        "cpu_latency_ms": 28,
+        "gradcam": true
+      }
+    },
+    {
+      "id": "vigilantrx-faers-allowlist",
+      "systemSlug": "vigilantrx-faers-pharmacovigilance-agents",
+      "badge": "ALLOWLIST QC 100%",
+      "badgeTone": "success",
+      "title": "21.05M FAERS Disproportionality Math & Numeric Allowlist QC Loop",
+      "subtitle": "vigilantrx-faers-pharmacovigilance-agents · openFDA + PubMed",
+      "prompt": "vigilantrx screen --drug METFORMIN --qc-allowlist",
+      "outcome": "METFORMIN Signal Confirmed (ROR = 86.28 across 21.05M Reports) · Numeric Allowlist QC = 100%",
+      "kpis": [
+        {
+          "label": "FAERS Corpus",
+          "value": "21.05M Reports"
+        },
+        {
+          "label": "Computed ROR",
+          "value": "86.28 (Exact Py)"
+        },
+        {
+          "label": "QC Convergence",
+          "value": "97–100%"
+        },
+        {
+          "label": "Hallucinated Numbers",
+          "value": "0 (Allowlist)"
+        }
+      ],
+      "steps": [
+        {
+          "stage": "01 · Python 2x2 Contingency Engine",
+          "status": "ok",
+          "latency": "14 ms",
+          "detail": "Computed exact ROR=86.28, PRR, and 95% CI from openFDA FAERS contingency counts."
+        },
+        {
+          "stage": "02 · PubMed Mechanistic Synthesis",
+          "status": "ok",
+          "latency": "420 ms",
+          "detail": "Drafted ICH E2B(R3) safety brief linking statistical signal to lactic acidosis mechanisms."
+        },
+        {
+          "stage": "03 · Numeric Allowlist QC Critic",
+          "status": "ok",
+          "latency": "3.1 ms",
+          "detail": "Verified 100% of numeric tokens in draft match Python allowlist; archived JSON audit log."
+        }
+      ],
+      "rawPayload": {
+        "drug": "METFORMIN",
+        "faers_reports": 21050000,
+        "ror": 86.28,
+        "qc_score": 100,
+        "unverified_numbers": 0
+      }
+    },
+    {
+      "id": "finbert-mlflow-drift-gate",
+      "systemSlug": "finbert-sentiment-mlops-service",
+      "badge": "GATED @PRODUCTION",
+      "badgeTone": "success",
+      "title": "DVC + Deepchecks NLP Drift + Gated MLflow @production Promotion",
+      "subtitle": "finbert-sentiment-mlops-service · AWS ECS CI/CD",
+      "prompt": "dvc repro && python scripts/run_deepchecks.py && python scripts/promote.py",
+      "outcome": "Deepchecks Drift Pass · Candidate FinBERT Exceeded Baseline F1 -> Promoted to @production + Prometheus Ready",
+      "kpis": [
+        {
+          "label": "Data Lineage",
+          "value": "dvc.yaml + dvc.lock"
+        },
+        {
+          "label": "Drift Check",
+          "value": "Deepchecks PASS"
+        },
+        {
+          "label": "Registry Alias",
+          "value": "@production"
+        },
+        {
+          "label": "Telemetry",
+          "value": "Prometheus /metrics"
+        }
+      ],
+      "steps": [
+        {
+          "stage": "01 · DVC Pipeline Reproduction",
+          "status": "ok",
+          "latency": "Repro",
+          "detail": "Executed load_data -> clean_data -> evaluate stages pinned by dvc.lock and params.yaml."
+        },
+        {
+          "stage": "02 · Deepchecks NLP Drift Gate",
+          "status": "ok",
+          "latency": "PASS",
+          "detail": "Verified train.csv vs stream.csv headline token & label distributions stay within bounds."
+        },
+        {
+          "stage": "03 · MLflow @production + ECS Container",
+          "status": "ok",
+          "latency": "Promoted",
+          "detail": "Assigned @production alias and verified FastAPI /metrics + Locust concurrency checks."
+        }
+      ],
+      "rawPayload": {
+        "pipeline": "dvc.yaml",
+        "deepchecks_drift": "passed",
+        "mlflow_alias": "@production",
+        "prometheus_endpoint": "/metrics"
       }
     }
   ]

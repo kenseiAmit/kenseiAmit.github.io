@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VigilantRx — FAERS Pharmacovigilance Agents — Business Value, Unit Economics &amp; ROI | Amit Kumar</title>
+  <meta name="description" content="Accelerating Drug-Safety Signal Reviews Across 21M FAERS Reports With Zero Hallucinated Statistics" />
+  <meta name="author" content="Amit Kumar" />
+  <link rel="canonical" href="https://kenseiamit.github.io/projects/vigilantrx-faers-pharmacovigilance-agents/business/" />
+  <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://kenseiamit.github.io/projects/vigilantrx-faers-pharmacovigilance-agents/business/" />
+  <meta property="og:title" content="VigilantRx — FAERS Pharmacovigilance Agents — Business Value, Unit Economics &amp; ROI | Amit Kumar" />
+  <meta property="og:description" content="Accelerating Drug-Safety Signal Reviews Across 21M FAERS Reports With Zero Hallucinated Statistics" />
+  <meta property="og:image" content="https://kenseiamit.github.io/assets/og/vigilantrx-faers-pharmacovigilance-agents-business.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="VigilantRx — FAERS Pharmacovigilance Agents — Business Value, Unit Economics &amp; ROI | Amit Kumar" />
+  <meta name="twitter:description" content="Accelerating Drug-Safety Signal Reviews Across 21M FAERS Reports With Zero Hallucinated Statistics" />
+  <meta name="twitter:image" content="https://kenseiamit.github.io/assets/og/vigilantrx-faers-pharmacovigilance-agents-business.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../../../css/styles.css" />
+  <link rel="stylesheet" href="../../../css/case-study.css" />
+</head>
+<body data-default-view="business" data-slug="vigilantrx-faers-pharmacovigilance-agents" data-proj-prefix="../.." data-root-prefix="../../..">
+  <header class="site-header">
+    <div class="container nav-inner">
+      <div class="cs-breadcrumb">
+        <a href="../../../" class="brand" style="gap:10px;" data-edition-back>
+          <span class="brand-mark mono" style="width:32px;height:32px;font-size:0.8rem;">AK</span>
+          <span>Portfolio</span>
+        </a>
+        <span>/</span>
+        <a href="../../../#systems" class="mono" id="csEditionCrumb" data-edition-back>systems</a>
+        <span>/</span>
+        <strong class="mono" style="color:var(--text-primary);">vigilantrx-faers-pharmacovigilance-agents</strong>
+      </div>
+
+      <div class="nav-actions">
+        <div class="cs-switcher">
+          <select id="flagshipSelect" class="cs-select mono" aria-label="Switch Flagship Case Study">
+            <option value="guarded-salesops-agent-runtime" >#1 · Guarded SalesOps Agent Runtime</option>
+<option value="rag-gateway-eval-cost-controls" >#2 · Production RAG Gateway &amp; Cost Controls</option>
+<option value="multi-agent-banking-system" >#3 · Multi-Agent Banking System (A2A + LangGraph)</option>
+<option value="voxcoach-multimodal-coaching-simulator" >#4 · VoxCoach: Multimodal Coaching &amp; Guardrail Simulator</option>
+<option value="pulmoscan-hardware-aware-onnx-radiology" >#5 · PulmoScan: Hardware-Aware Medical Vision &amp; FP16 ONNX</option>
+<option value="pulsewire-llm-inference-acceleration-engine" >#6 · PulseWire: LLM Inference Acceleration &amp; Speculative Engine</option>
+<option value="vericount-grpo-verifiable-reasoning-rl" >#7 · VeriCount: GRPO Verifiable-Reward Post-Training Engine</option>
+<option value="trace-aml-sar-compliance-engine" >#8 · TRACE: FinCEN AML &amp; SAR Compliance Engine</option>
+<option value="clinical-ai-governance-fairness-audit" >#9 · CarePulse: Clinical AI Governance &amp; EU AI Act Audit</option>
+          </select>
+        </div>
+        <button type="button" class="icon-btn" id="copyPageUrlBtn" title="Copy shareable link for active view">Share URL</button>
+        <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Toggle theme"><span id="themeIcon">☾</span></button>
+        <a href="https://github.com/kenseiAmit/vigilantrx-faers-pharmacovigilance-agents" target="_blank" rel="noopener" class="btn btn-primary btn-sm">GitHub Repo ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="cs-hero">
+    <div class="container">
+      <div class="cs-badge-row">
+        <span class="cs-rank-pill mono" data-lens-block="tech" hidden>LIFE-SCIENCES CASE STUDY · MULTI-AGENT PHARMACOVIGILANCE</span>
+        <span class="cs-rank-pill cs-rank-pill-biz mono" data-lens-block="business" >BUSINESS VALUE &amp; ROI · PHARMACOVIGILANCE &amp; SIGNAL VERIFICATION</span>
+        <a href="https://github.com/kenseiAmit/vigilantrx-faers-pharmacovigilance-agents/actions" target="_blank" rel="noopener" class="pill pill-ci mono">✓ GitHub Actions CI Passing ↗</a>
+        <span class="pill mono" style="background:var(--bg-subtle);border:1px solid var(--border-subtle);color:var(--text-secondary);">MIT License · Python</span>
+      </div>
+
+      <h1 class="cs-title">VigilantRx — FAERS Pharmacovigilance Agents</h1>
+      <p class="cs-subtitle" data-lens-block="tech" hidden>4-Agent openFDA FAERS Pharmacovigilance &amp; QC Feedback-Loop Engine Processing 21.05M Reports With 2x2 ROR/PRR Math, PubMed Grounding, ICH E2B(R3) Synthesis &amp; Numeric Allowlist Guard (13/13 CI)</p>
+      <p class="cs-subtitle cs-subtitle-biz" data-lens-block="business" >Accelerating Drug-Safety Signal Reviews Across 21M FAERS Reports With Zero Hallucinated Statistics</p>
+
+      <div class="lens-tabs-bar" role="tablist" aria-label="Case Study Perspective">
+        <button
+          type="button"
+          role="tab"
+          aria-selected="false"
+          class="lens-tab-btn "
+          data-switch-lens="tech"
+        >
+          <span class="lens-tab-icon">⚙</span>
+          <span>
+            <strong class="lens-tab-title">Technical Architecture &amp; Code</strong>
+            <small class="lens-tab-sub mono">Topology · 6 Source-Linked Features · ADRs · Traces</small>
+          </span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected="true"
+          class="lens-tab-btn lens-tab-biz active"
+          data-switch-lens="business"
+        >
+          <span class="lens-tab-icon">📈</span>
+          <span>
+            <strong class="lens-tab-title">Business Value &amp; Unit Economics</strong>
+            <small class="lens-tab-sub mono">Feature → ROI Matrix · Interactive Simulator · Exec Brief</small>
+          </span>
+        </button>
+      </div>
+
+      <div class="hero-ctas" style="margin-bottom:18px;" data-lens-block="tech" hidden>
+        <a href="https://github.com/kenseiAmit/vigilantrx-faers-pharmacovigilance-agents" target="_blank" rel="noopener" class="btn btn-primary">Inspect Source Code on GitHub ↗</a>
+        
+        <button type="button" class="btn btn-secondary" data-switch-lens="business">View Business Value &amp; ROI →</button>
+        <a href="#features" class="btn btn-ghost">6 Production Features ↓</a>
+      </div>
+
+      <div class="hero-ctas" style="margin-bottom:18px;" data-lens-block="business" >
+        <a href="#biz-matrix" class="btn btn-primary">Feature → Business Value Matrix ↓</a>
+        <a href="#biz-simulator" class="btn btn-secondary">Interactive ROI Simulator ↓</a>
+        
+        <button type="button" class="btn btn-ghost" data-switch-lens="tech">← Inspect Technical Architecture</button>
+      </div>
+
+      <div class="stack-row" style="margin-bottom:0;">
+        <span class="stack-chip mono">Python</span><span class="stack-chip mono">LangChain</span><span class="stack-chip mono">openFDA FAERS</span><span class="stack-chip mono">PubMed</span><span class="stack-chip mono">Pydantic</span><span class="stack-chip mono">GitHub Actions</span>
+      </div>
+
+      <div class="cs-kpi-grid" data-lens-block="tech" hidden>
+        
+        <div class="cs-kpi-card">
+          <div class="cs-kpi-val mono">21.05M</div>
+          <div class="cs-kpi-lbl">FAERS Reports Indexed</div>
+          <div class="cs-kpi-sub mono">Deterministic 2x2 ROR/PRR Math</div>
+        </div>
+        
+
+        <div class="cs-kpi-card">
+          <div class="cs-kpi-val mono">ROR = 86.28</div>
+          <div class="cs-kpi-lbl">Metformin Signal Caught</div>
+          <div class="cs-kpi-sub mono">High-Confidence Disproportionality</div>
+        </div>
+        
+
+        <div class="cs-kpi-card">
+          <div class="cs-kpi-val mono">97–100%</div>
+          <div class="cs-kpi-lbl">QC Loop Convergence</div>
+          <div class="cs-kpi-sub mono">Numeric Allowlist Anti-Hallucination</div>
+        </div>
+        
+
+        <div class="cs-kpi-card">
+          <div class="cs-kpi-val mono">13 / 13</div>
+          <div class="cs-kpi-lbl">Offline CI Pytest</div>
+          <div class="cs-kpi-sub mono">Signal Detector + QC Assertions</div>
+        </div>
+        
+      </div>
+
+      <div class="cs-kpi-grid" data-lens-block="business" >
+        
+        <div class="cs-kpi-card biz-kpi-card">
+          <div class="cs-kpi-val mono">21.05M</div>
+          <div class="cs-kpi-lbl">FAERS Reports Audited</div>
+          <div class="cs-kpi-sub mono">Automated 2x2 ROR / PRR Math</div>
+        </div>
+        
+
+        <div class="cs-kpi-card biz-kpi-card">
+          <div class="cs-kpi-val mono">0 Numbers</div>
+          <div class="cs-kpi-lbl">Hallucinated Metrics</div>
+          <div class="cs-kpi-sub mono">Numeric Allowlist Enforced</div>
+        </div>
+        
+
+        <div class="cs-kpi-card biz-kpi-card">
+          <div class="cs-kpi-val mono">97–100%</div>
+          <div class="cs-kpi-lbl">QC Loop Convergence</div>
+          <div class="cs-kpi-sub mono">ICH E2B(R3) Audit Lineage</div>
+        </div>
+        
+
+        <div class="cs-kpi-card biz-kpi-card">
+          <div class="cs-kpi-val mono">13 / 13</div>
+          <div class="cs-kpi-lbl">Offline CI Pytest</div>
+          <div class="cs-kpi-sub mono">Verified Biostat Invariants</div>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <div class="container cs-layout">
+    <aside class="cs-toc" aria-label="Case Study Sections">
+      <div class="toc-lens-mini mono">
+        <button type="button" class="toc-lens-chip " data-switch-lens="tech">⚙ Tech</button>
+        <button type="button" class="toc-lens-chip active" data-switch-lens="business">📈 Business</button>
+      </div>
+
+      <div data-lens-block="tech" hidden>
+        <div class="cs-toc-title mono">Technical Sections</div>
+        <nav class="cs-toc-nav" data-toc-nav="tech">
+          <a href="#readiness" class="active">01 · Production Readiness</a>
+          <a href="#topology">02 · Topology &amp; Lifecycles</a>
+          <a href="#features">03 · Technical Features (6)</a>
+          <a href="#adrs">04 · Architectural Decisions</a>
+          <a href="#telemetry">05 · Telemetry &amp; Traces</a>
+          <a href="#runbook">06 · Quick Start &amp; CI Gates</a>
+        </nav>
+      </div>
+
+      <div data-lens-block="business" >
+        <div class="cs-toc-title mono">Business &amp; ROI Sections</div>
+        <nav class="cs-toc-nav" data-toc-nav="business">
+          <a href="#biz-summary" class="active">01 · Executive Value Brief</a>
+          <a href="#biz-problem">02 · Pilot Trap vs. Production</a>
+          <a href="#biz-matrix">03 · Feature → Value Matrix</a>
+          <a href="#biz-flow">04 · Value-Chain Flow</a>
+          <a href="#biz-simulator">05 · Unit-Economics Simulator</a>
+          <a href="#biz-stakeholders">06 · Stakeholder Sign-Off</a>
+        </nav>
+      </div>
+
+      <div class="cs-toc-links">
+        <a href="https://github.com/kenseiAmit/vigilantrx-faers-pharmacovigilance-agents" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" style="justify-content:center;">View Repository ↗</a>
+        <a href="../../../#systems" class="btn btn-ghost btn-sm" style="justify-content:center;" data-edition-back>← Back to Portfolio</a>
+      </div>
+    </aside>
+
+    <main class="cs-main" data-lens-panel="tech" hidden>
+      <!-- 01. Production Readiness Scorecard -->
+      <section class="cs-section" id="readiness">
+        <div class="cs-sec-hdr">
+          <div class="cs-sec-kicker mono">01 · Production Engineering Scorecard</div>
+          <h2 class="cs-sec-title">Six-Pillar Production Readiness Matrix</h2>
+          <p class="cs-sec-desc">How this system enforces security, observability, fault isolation, unit economics, and automated verification beyond notebook prototypes.</p>
+        </div>
+        <div class="readiness-grid">
+          
+        <div class="readiness-card">
+          <div class="readiness-top">
+            <span class="readiness-pillar mono">Deterministic Biostats</span>
+            <span class="readiness-status mono">✓ 2X2 ROR / PRR</span>
+          </div>
+          <p class="readiness-detail"><code class="inline-code">detector.py</code> computes exact 2×2 contingency Reporting Odds Ratio (<code class="inline-code">ROR = 86.28</code>) &amp; PRR in Python—zero LLM arithmetic.</p>
+        </div>
+        
+
+        <div class="readiness-card">
+          <div class="readiness-top">
+            <span class="readiness-pillar mono">Numeric Allowlist Guard</span>
+            <span class="readiness-status mono">✓ 0 HALLUCINATION</span>
+          </div>
+          <p class="readiness-detail">QC agent enforces a strict numeric allowlist against narrative drafts so fabricated p-values or counts cannot pass.</p>
+        </div>
+        
+
+        <div class="readiness-card">
+          <div class="readiness-top">
+            <span class="readiness-pillar mono">Multi-Agent QC Feedback</span>
+            <span class="readiness-status mono">✓ 97–100% SCORE</span>
+          </div>
+          <p class="readiness-detail">Iterative critique loop converges drug safety dossiers (<code class="inline-code">MONTELUKAST</code>, <code class="inline-code">METFORMIN</code>, <code class="inline-code">ATORVASTATIN</code>) to <code class="inline-code">97–100%</code> QC.</p>
+        </div>
+        
+
+        <div class="readiness-card">
+          <div class="readiness-top">
+            <span class="readiness-pillar mono">Mechanistic Grounding</span>
+            <span class="readiness-status mono">✓ PUBMED + FAERS</span>
+          </div>
+          <p class="readiness-detail"><code class="inline-code">pharma_tools.py</code> pairs openFDA FAERS event tables with PubMed biological plausibility retrieval.</p>
+        </div>
+        
+
+        <div class="readiness-card">
+          <div class="readiness-top">
+            <span class="readiness-pillar mono">ICH E2B(R3) Audit Trails</span>
+            <span class="readiness-status mono">✓ JSONL LINEAGE</span>
+          </div>
+          <p class="readiness-detail"><code class="inline-code">audit_logger.py</code> persists complete pharmacovigilance inspection traces (<code class="inline-code">data/audit_logs/*.json</code>).</p>
+        </div>
+        
+
+        <div class="readiness-card">
+          <div class="readiness-top">
+            <span class="readiness-pillar mono">Offline Verification CI</span>
+            <span class="readiness-status mono">✓ 13/13 PASS</span>
+          </div>
+          <p class="readiness-detail">GitHub Actions verifies 2×2 contingency math, allowlist rejection, and CLI workflows offline.</p>
+        </div>
+        
+        </div>
+      </section>
+
+      <!-- 02. System Architecture Topology & Lifecycles -->
+      <section class="cs-section" id="topology">
+        <div class="cs-sec-hdr">
+          <div class="cs-sec-kicker mono">02 · Architecture &amp; Control Flow</div>
+          <h2 class="cs-sec-title">System Topology &amp; Failure-Mode Lifecycles</h2>
+          <p class="cs-sec-desc">End-to-end execution graph paired with nominal request flow and adversarial / degraded fault-handling paths.</p>
+        </div>
+
+        
+        <figure class="gallery-figure" style="margin-bottom:22px;">
+          <a href="../../../assets/telemetry/vigilantrx-faers-pharmacovigilance-agents.png" target="_blank" rel="noopener">
+            <img src="../../../assets/telemetry/vigilantrx-faers-pharmacovigilance-agents.png" alt="VigilantRx — FAERS Pharmacovigilance Agents Enterprise Cloud Architecture Blueprint" style="width:100%;display:block;" />
+          </a>
+          <figcaption class="gallery-caption mono">Enterprise Cloud Architecture Blueprint · vigilantrx-faers-pharmacovigilance-agents (Click for 2960×1760 Retina ↗)</figcaption>
+        </figure>
+        
+
+        
+        <div class="mermaid-stage" data-mermaid-src="flowchart LR
+  A[Statistical Agent: FAERS] --&gt; B[Clinical Agent: PubMed]
+  B --&gt; C[Regulatory Agent: E2B-R3]
+  C --&gt; D{QC &gt;= 95.0?}
+  D -- No --&gt; B
+  D -- Yes --&gt; E[Audit JSONL + Report]">
+          <pre class="mono" style="text-align:left;font-size:0.78rem;color:var(--text-muted);overflow:auto;">flowchart LR
+  A[Statistical Agent: FAERS] --&gt; B[Clinical Agent: PubMed]
+  B --&gt; C[Regulatory Agent: E2B-R3]
+  C --&gt; D{QC &gt;= 95.0?}
+  D -- No --&gt; B
+  D -- Yes --&gt; E[Audit JSONL + Report]</pre>
+        </div>
+        
+
+        <div class="lifecycle-grid">
+          <div class="lifecycle-box happy">
+            <h4 class="mono" style="color:var(--accent-emerald);">✓ Nominal Production Request Path</h4>
+            <ol class="lifecycle-list">
+              <li>User submits target drug (<code class="inline-code">METFORMIN</code>); <code class="inline-code">detector.py</code> builds 2×2 FAERS contingency counts across <code class="inline-code">21.05M</code> reports.</li>
+<li>Disproportionality engine computes exact <code class="inline-code">ROR</code>, <code class="inline-code">PRR</code>, and 95% confidence bounds deterministically in Python.</li>
+<li>Synthesis agent drafts safety brief grounded in PubMed mechanisms; QC agent verifies every numeric claim via allowlist.</li>
+<li><code class="inline-code">audit_logger.py</code> writes timestamped pharmacovigilance audit record (<code class="inline-code">QC 97–100%</code>).</li>
+            </ol>
+          </div>
+          <div class="lifecycle-box adversarial">
+            <h4 class="mono" style="color:var(--accent-red);">✕ Adversarial, Policy &amp; Fault-Handling Paths</h4>
+            <ul class="lifecycle-list">
+              <li>Any narrative sentence citing an unverified count or ROR outside the Python allowlist is rejected and returned for rewrite.</li>
+<li>Sparse/zero-cell drug-event pairs trigger Haldane-Anscombe smoothing checks cleanly without division-by-zero.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03. Production-Ready Technical Features -->
+      <section class="cs-section" id="features">
+        <div class="cs-sec-hdr">
+          <div class="cs-sec-kicker mono">03 · Code-Grounded Implementation</div>
+          <h2 class="cs-sec-title">Production-Ready Technical Features</h2>
+          <p class="cs-sec-desc">Every capability below links directly to the verified source module, policy configuration, or CI workflow in <code class="inline-code">kenseiAmit/vigilantrx-faers-pharmacovigilance-agents</code>.</p>
+        </div>
+        <div class="features-grid">
+          
+        <article class="feature-card">
+          <span class="feature-cat mono">Biostatistical Engine</span>
+          <h3>Deterministic 2×2 FAERS Disproportionality Calculator</h3>
+          <p>Computes exact ROR, PRR, chi-square, and confidence intervals across <code class="inline-code">21.05M</code> FAERS safety reports.</p>
+          <div class="source-links mono">
+            <a href="https://github.com/kenseiAmit/vigilantrx-faers-pharmacovigilance-agents/blob/main/src/vigilantrx/detector.py" target="_blank" rel="noopener" class="source-pill" title="View src/vigilantrx/detector.py on GitHub"><span>📄 src/vigilantrx/detector.py</span><span>↗</span></a><a href="https://github.com/kenseiAmit/vigilantrx-faers-pharmacovigilance-agents/blob/main/data/faers_signal_detection_dataset.csv" target="_blank" rel="noopener" class="source-pill" title="View data/faers_signal_detection_dataset.csv on GitHub"><span>📄 data/faers_signal_detection_dataset.csv</span><span>↗</span></a>
+          </div>
+        </article>
+        
+
+        <article class="feature-card">
+          <span class="feature-cat mono">Pharmacology Tools</span>
+          <h3>openFDA FAERS &amp; PubMed Plausibility Connectors</h3>
+          <p>Queries drug-event pairs and retrieves mechanistic pharmacology context cleanly.</p>
+          <div class="source-links mono">
+            <a href="https://github.com/kenseiAmit/vigilantrx-faers-pharmacovigilance-agents/blob/main/src/vigilantrx/pharma_tools.py" target="_blank" rel="noopener" class="source-pill" title="View src/vigilantrx/pharma_tools.py on GitHub"><span>📄 src/vigilantrx/pharma_tools.py</span><span>↗</span></a><a href="https://github.com/kenseiAmit/vigilantrx-faers-pharmacovigilance-agents/blob/main/docs/BENCHMARK_REPORT.md" target="_blank" rel="noopener" class="source-pill" title="View docs/BENCHMARK_REPORT.md on GitHub"><span>📄 docs/BENCHMARK_REPORT.md</span><span>↗</span></a>
+          </div>
+        </article>
+        
+
+        <article class="feature-card">
+          <span class="feature-cat mono">Anti-Hallucination QC</span>
+          <h3>Numeric Allowlist &amp; QC Convergence Loop</h3>
+          <p>Verifies every number in LLM-generated ICH E2B(R3) safety narratives against ground-truth Python stats.</p>
+          <div class="source-links mono">
+            <a href="https://github.com/kenseiAmit/vigilantrx-faers-pharmacovigilance-agents/blob/main/src/vigilantrx/audit_logger.py" target="_blank" rel="noopener" class="source-pill" title="View src/vigilantrx/audit_logger.py on GitHub"><span>📄 src/vigilantrx/audit_logger.py</span><span>↗</span></a><a href="https://github.com/kenseiAmit/vigilantrx-faers-pharmacovigilance-agents/blob/main/data/audit_logs/audit_20261223_113126_METFORMIN.json" target="_blank" rel="noopener" class="source-pill" title="View data/audit_logs/audit_20261223_113126_METFORMIN.json on GitHub"><span>📄 data/audit_logs/audit_20261223_113126_METFORMIN.json</span><span>↗</span></a>
+          </div>
+        </article>
+        
+
+        <article class="feature-card">
+          <span class="feature-cat mono">Empirical Plots</span>
+          <h3>FAERS ROR Forest Plot &amp; QC Convergence Charts</h3>
+          <p>Documents multi-drug signal detection and iterative QC score progression (<code class="inline-code">97–100%</code>).</p>
+          <div class="source-links mono">
+            <a href="https://github.com/kenseiAmit/vigilantrx-faers-pharmacovigilance-agents/blob/main/docs/images/faers_ror_forest_plot.png" target="_blank" rel="noopener" class="source-pill" title="View docs/images/faers_ror_forest_plot.png on GitHub"><span>📄 docs/images/faers_ror_forest_plot.png</span><span>↗</span></a><a href="https://github.com/kenseiAmit/vigilantrx-faers-pharmacovigilance-agents/blob/main/docs/images/qc_feedback_convergence.png" target="_blank" rel="noopener" class="source-pill" title="View docs/images/qc_feedback_convergence.png on GitHub"><span>📄 docs/images/qc_feedback_convergence.png</span><span>↗</span></a>
+          </div>
+        </article>
+        
+
+        <article class="feature-card">
+          <span class="feature-cat mono">CLI &amp; Reproducibility</span>
+          <h3><code class="inline-code">vigilantrx</code> Safety Signal CLI</h3>
+          <p>Exposes reproducible drug-signal screening and audit log export commands.</p>
+          <div class="source-links mono">
+            <a href="https://github.com/kenseiAmit/vigilantrx-faers-pharmacovigilance-agents/blob/main/src/vigilantrx/cli.py" target="_blank" rel="noopener" class="source-pill" title="View src/vigilantrx/cli.py on GitHub"><span>📄 src/vigilantrx/cli.py</span><span>↗</span></a><a href="https://github.com/kenseiAmit/vigilantrx-faers-pharmacovigilance-agents/blob/main/pyproject.toml" target="_blank" rel="noopener" class="source-pill" title="View pyproject.toml on GitHub"><span>📄 pyproject.toml</span><span>↗</span></a>
+          </div>
+        </article>
+        
+
+        <article class="feature-card">
+          <span class="feature-cat mono">Continuous Verification</span>
+          <h3>13-Gate Offline Pytest Suite</h3>
+          <p>Validates 2×2 contingency math, numeric allowlist guards, and audit logging in CI.</p>
+          <div class="source-links mono">
+            <a href="https://github.com/kenseiAmit/vigilantrx-faers-pharmacovigilance-agents/blob/main/tests/test_signal_detector.py" target="_blank" rel="noopener" class="source-pill" title="View tests/test_signal_detector.py on GitHub"><span>📄 tests/test_signal_detector.py</span><span>↗</span></a><a href="https://github.com/kenseiAmit/vigilantrx-faers-pharmacovigilance-agents/blob/main/.github/workflows/ci.yml" target="_blank" rel="noopener" class="source-pill" title="View .github/workflows/ci.yml on GitHub"><span>📄 .github/workflows/ci.yml</span><span>↗</span></a>
+          </div>
+        </article>
+        
+        </div>
+      </section>
+
+      <!-- 04. Architecture Decision Records -->
+      <section class="cs-section" id="adrs">
+        <div class="cs-sec-hdr">
+          <div class="cs-sec-kicker mono">04 · Engineering Trade-Offs (ADRs)</div>
+          <h2 class="cs-sec-title">Why This Architecture Over Naive Prototypes?</h2>
+          <p class="cs-sec-desc">Key architectural decisions balancing determinism, latency, cost, privacy, and operational maintainability.</p>
+        </div>
+        <div class="adr-wrap">
+          <table class="adr-table">
+            <thead>
+              <tr>
+                <th>Architectural Decision</th>
+                <th>Naive Prototype Anti-Pattern</th>
+                <th>Production Engineering Choice &amp; Outcome</th>
+              </tr>
+            </thead>
+            <tbody>
+              
+        <tr>
+          <td class="mono" style="font-weight:700;min-width:210px;">ADR-001 · Pure-Python 2×2 Disproportionality vs. LLM Math</td>
+          <td class="adr-anti">Asking an LLM to calculate Reporting Odds Ratios from raw contingency tables.</td>
+          <td class="adr-prod">Computing ROR/PRR in Python and restricting the LLM to clinical synthesis + mechanistic explanation.</td>
+        </tr>
+        
+
+        <tr>
+          <td class="mono" style="font-weight:700;min-width:210px;">ADR-002 · Numeric Allowlist Critic Gate on Safety Narratives</td>
+          <td class="adr-anti">Accepting raw LLM pharmacovigilance summaries unverified.</td>
+          <td class="adr-prod">Allowlist gate compares every numeric token in the draft against computed stats, preventing fabricated counts.</td>
+        </tr>
+        
+
+        <tr>
+          <td class="mono" style="font-weight:700;min-width:210px;">ADR-003 · Iterative QC Loop (<code class="inline-code">97–100%</code>) Before Archival</td>
+          <td class="adr-anti">Single-pass report generation with inconsistent E2B(R3) structure.</td>
+          <td class="adr-prod">Critic feedback loop enforces schema completeness and deterministic evidence citations.</td>
+        </tr>
+        
+
+        <tr>
+          <td class="mono" style="font-weight:700;min-width:210px;">ADR-004 · Per-Drug Timestamped Audit Logs</td>
+          <td class="adr-anti">Ephemeral stdout-only pharmacovigilance runs.</td>
+          <td class="adr-prod">Persists immutable JSON audit artifacts for every screened drug (<code class="inline-code">MONTELUKAST</code>, <code class="inline-code">METFORMIN</code>, <code class="inline-code">ATORVASTATIN</code>).</td>
+        </tr>
+        
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 05. Empirical Telemetry & Execution Traces -->
+      <section class="cs-section" id="telemetry">
+        <div class="cs-sec-hdr">
+          <div class="cs-sec-kicker mono">05 · Verified Execution Evidence</div>
+          <h2 class="cs-sec-title">Empirical Telemetry, Dashboards &amp; Runtime Traces</h2>
+          <p class="cs-sec-desc">Recorded execution traces, benchmark sweeps, and raw repository JSON artifacts.</p>
+        </div>
+
+        
+        <figure class="gallery-figure" style="margin-bottom:20px;">
+          <img src="../../../assets/demos/vigilantrx-faers-pharmacovigilance-agents.svg" alt="VigilantRx — FAERS Pharmacovigilance Agents live execution trace" />
+          <figcaption class="gallery-caption mono">Recorded Terminal Execution Trace · vigilantrx-faers-pharmacovigilance-agents</figcaption>
+        </figure>
+        
+
+        <div class="gallery-grid">
+          
+        <figure class="gallery-figure">
+          <a href="../../../assets/telemetry/vigilantrx-faers-pharmacovigilance-agents-faers_ror_forest_plot.png" target="_blank" rel="noopener">
+            <img src="../../../assets/telemetry/vigilantrx-faers-pharmacovigilance-agents-faers_ror_forest_plot.png" alt="Faers Ror Forest Plot" loading="lazy" />
+          </a>
+          <figcaption class="gallery-caption mono">Faers Ror Forest Plot (Full-Res ↗)</figcaption>
+        </figure>
+        
+
+        <figure class="gallery-figure">
+          <a href="../../../assets/telemetry/vigilantrx-faers-pharmacovigilance-agents-qc_feedback_convergence.png" target="_blank" rel="noopener">
+            <img src="../../../assets/telemetry/vigilantrx-faers-pharmacovigilance-agents-qc_feedback_convergence.png" alt="Qc Feedback Convergence" loading="lazy" />
+          </a>
+          <figcaption class="gallery-caption mono">Qc Feedback Convergence (Full-Res ↗)</figcaption>
+        </figure>
+        
+        </div>
+
+        
+        <div class="raw-json-panel" style="margin-top:20px;">
+          <div class="raw-json-bar mono">
+            <span>Verified Runtime Artifact · vigilantrx-faers-pharmacovigilance-agents · openFDA + PubMed</span>
+            <button type="button" class="icon-btn mono" style="height:26px;font-size:0.72rem;" data-copy-target="traceJsonPre" data-copy-label="Copied verified JSON artifact">Copy JSON</button>
+          </div>
+          <pre class="raw-json-pre mono" id="traceJsonPre" style="max-height:300px;">{
+  &quot;drug&quot;: &quot;METFORMIN&quot;,
+  &quot;faers_reports&quot;: 21050000,
+  &quot;ror&quot;: 86.28,
+  &quot;qc_score&quot;: 100,
+  &quot;unverified_numbers&quot;: 0
+}</pre>
+        </div>
+        
+      </section>
+
+      <!-- 06. Runbook, Quick Start & CI Gates -->
+      <section class="cs-section" id="runbook">
+        <div class="cs-sec-hdr">
+          <div class="cs-sec-kicker mono">06 · Reproduction &amp; Verification Gates</div>
+          <h2 class="cs-sec-title">Local Quick Start &amp; Continuous Integration</h2>
+          <p class="cs-sec-desc">GitHub Actions (<code class="inline-code">ci.yml</code>) executes all <code class="inline-code">13/13</code> offline <code class="inline-code">pytest</code> gates across <code class="inline-code">test_signal_detector.py</code>.</p>
+        </div>
+
+        <div class="raw-json-panel">
+          <div class="raw-json-bar mono">
+            <span>Clone, Seed &amp; Run Verification Suite</span>
+            <button type="button" class="icon-btn mono" style="height:26px;font-size:0.72rem;" data-copy-target="qsPre" data-copy-label="Copied setup commands">Copy Commands</button>
+          </div>
+          <pre class="raw-json-pre mono" id="qsPre" style="max-height:280px;">git clone https://github.com/kenseiAmit/vigilantrx-faers-pharmacovigilance-agents &amp;&amp; cd vigilantrx-faers-pharmacovigilance-agents &amp;&amp; PYTHONPATH=src pytest -q</pre>
+        </div>
+
+        <nav class="cs-pager" aria-label="Flagship Case Study Pagination">
+          <a href="../../clinical-ai-governance-fairness-audit/" class="cs-pager-card">
+            <span class="cs-pager-dir mono">← Previous Flagship (#9)</span>
+            <span class="cs-pager-name">CarePulse: Clinical AI Governance &amp; EU AI Act Audit</span>
+          </a>
+          <a href="../../guarded-salesops-agent-runtime/" class="cs-pager-card" style="text-align:right;">
+            <span class="cs-pager-dir mono">Next Flagship (#1) →</span>
+            <span class="cs-pager-name">Guarded SalesOps Agent Runtime</span>
+          </a>
+        </nav>
+      </section>
+    </main>
+
+    <main class="cs-main" data-lens-panel="business" >
+      <!-- 01. Executive Value Summary -->
+      <section class="cs-section" id="biz-summary">
+        <div class="cs-sec-hdr">
+          <div class="cs-sec-kicker cs-kicker-emerald mono">01 · Executive Value Brief</div>
+          <h2 class="cs-sec-title">Commercial Thesis &amp; P&amp;L Impact</h2>
+        </div>
+        <div class="exec-brief-card">
+          <p class="exec-brief-copy">Pharmaceutical safety teams spend days manually querying adverse-event databases, calculating disproportionality tables, and cross-checking PubMed literature for Periodic Benefit-Risk Evaluation Reports. VigilantRx automates 2×2 ROR/PRR biostatistics in deterministic Python while forcing LLM safety narratives through a strict numeric allowlist QC loop (97–100% score).</p>
+          <div class="exec-proof-bar mono">
+            <span>✓ 100% Grounded in Verified Repository Benchmarks</span>
+            <span>·</span>
+            <button type="button" class="link-btn mono" data-switch-lens="tech">Inspect Underlying Code &amp; Telemetry →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02. Pilot Trap vs Production Outcome -->
+      <section class="cs-section" id="biz-problem">
+        <div class="cs-sec-hdr">
+          <div class="cs-sec-kicker cs-kicker-emerald mono">02 · Commercial Risk vs. Production Unlock</div>
+          <h2 class="cs-sec-title">Why Prototype Pilots Stall — And How This Architecture Unblocks Launch</h2>
+          <p class="cs-sec-desc">Translating engineering guardrails, determinism, and cost controls into executive deployment readiness.</p>
+        </div>
+        <div class="lifecycle-grid">
+          <div class="lifecycle-box adversarial">
+            <h4 class="mono" style="color:var(--accent-red);">✕ Why Unconstrained GenAI Fails Pharma Drug-Safety &amp; GxP Review</h4>
+            <ul class="lifecycle-list">
+              <li>LLMs routinely hallucinate confidence intervals, patient counts, or p-values—a fatal compliance defect in pharmacovigilance.</li>
+<li>Manual ROR/PRR spreadsheet pulls across 21M FAERS records bottleneck post-market safety surveillance.</li>
+<li>Missing audit trails fail FDA/EMA Good Pharmacovigilance Practice (GVP) inspections.</li>
+            </ul>
+          </div>
+          <div class="lifecycle-box happy">
+            <h4 class="mono" style="color:var(--accent-emerald);">✓ Commercial Outcomes Delivered by This Architecture</h4>
+            <ul class="lifecycle-list">
+              <li>Python <code class="inline-code">detector.py</code> computes exact 2×2 disproportionality (<code class="inline-code">METFORMIN ROR = 86.28</code>) across <code class="inline-code">21.05M</code> reports.</li>
+<li>Numeric allowlist QC gate guarantees <code class="inline-code">0</code> ungrounded statistics appear in any safety narrative (<code class="inline-code">97–100%</code> QC).</li>
+<li>Timestamped JSON audit artifacts provide end-to-end traceability for regulatory inspections.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03. 1:1 Production Feature -> Business Value Traceability Matrix -->
+      <section class="cs-section" id="biz-matrix">
+        <div class="cs-sec-hdr">
+          <div class="cs-sec-kicker cs-kicker-emerald mono">03 · 1:1 Feature-to-Value Traceability</div>
+          <h2 class="cs-sec-title">Production Feature → Business Value Mapping</h2>
+          <p class="cs-sec-desc">Every production engineering feature in <code class="inline-code">kenseiAmit/vigilantrx-faers-pharmacovigilance-agents</code> mapped directly to the commercial risk it eliminates and the measurable value it delivers.</p>
+        </div>
+        <div class="adr-wrap fv-wrap">
+          <table class="adr-table fv-table">
+            <thead>
+              <tr>
+                <th>Production Engineering Feature (Source)</th>
+                <th>Business Risk / Bottleneck Eliminated</th>
+                <th>Value Lever</th>
+                <th>Quantified Business Outcome</th>
+              </tr>
+            </thead>
+            <tbody>
+              
+        <tr>
+          <td class="fv-col-feature">
+            <div class="fv-feat-name">Deterministic 2×2 FAERS ROR/PRR Engine</div>
+            <div class="fv-source-list mono">
+              <a href="https://github.com/kenseiAmit/vigilantrx-faers-pharmacovigilance-agents/blob/main/src/vigilantrx/detector.py" target="_blank" rel="noopener" class="source-pill" title="Inspect src/vigilantrx/detector.py on GitHub"><span>📄 detector.py</span><span>↗</span></a>
+            </div>
+          </td>
+          <td class="fv-col-risk">LLM arithmetic errors on post-market safety contingency tables.</td>
+          <td class="fv-col-lever">
+            <span class="lever-pill mono lever-emerald">GxP Integrity</span>
+          </td>
+          <td class="fv-col-impact">Exact disproportionality math across <strong><code class="inline-code">21.05M</code> FAERS reports</strong>.</td>
+        </tr>
+        
+
+        <tr>
+          <td class="fv-col-feature">
+            <div class="fv-feat-name">Numeric Allowlist Anti-Hallucination Guard</div>
+            <div class="fv-source-list mono">
+              <a href="https://github.com/kenseiAmit/vigilantrx-faers-pharmacovigilance-agents/blob/main/src/vigilantrx/audit_logger.py" target="_blank" rel="noopener" class="source-pill" title="Inspect src/vigilantrx/audit_logger.py on GitHub"><span>📄 audit_logger.py</span><span>↗</span></a>
+            </div>
+          </td>
+          <td class="fv-col-risk">Fabricated counts or odds ratios entering regulatory safety drafts.</td>
+          <td class="fv-col-lever">
+            <span class="lever-pill mono lever-amber">Compliance Shield</span>
+          </td>
+          <td class="fv-col-impact">Enforces <strong><code class="inline-code">0</code> ungrounded numbers</strong> via iterative QC (<code class="inline-code">97–100%</code>).</td>
+        </tr>
+        
+
+        <tr>
+          <td class="fv-col-feature">
+            <div class="fv-feat-name">PubMed Mechanistic Plausibility Agent</div>
+            <div class="fv-source-list mono">
+              <a href="https://github.com/kenseiAmit/vigilantrx-faers-pharmacovigilance-agents/blob/main/src/vigilantrx/pharma_tools.py" target="_blank" rel="noopener" class="source-pill" title="Inspect src/vigilantrx/pharma_tools.py on GitHub"><span>📄 pharma_tools.py</span><span>↗</span></a>
+            </div>
+          </td>
+          <td class="fv-col-risk">Statistical spikes reported without biological mechanism context.</td>
+          <td class="fv-col-lever">
+            <span class="lever-pill mono lever-blue">Medical Depth</span>
+          </td>
+          <td class="fv-col-impact">Pairs FAERS signals directly with peer-reviewed literature evidence.</td>
+        </tr>
+        
+
+        <tr>
+          <td class="fv-col-feature">
+            <div class="fv-feat-name">Per-Drug Immutable JSON Audit Logs</div>
+            <div class="fv-source-list mono">
+              <a href="https://github.com/kenseiAmit/vigilantrx-faers-pharmacovigilance-agents/blob/main/data/audit_logs/audit_20261223_113126_METFORMIN.json" target="_blank" rel="noopener" class="source-pill" title="Inspect data/audit_logs/audit_20261223_113126_METFORMIN.json on GitHub"><span>📄 audit_20261223_113126_METFORMIN.json</span><span>↗</span></a>
+            </div>
+          </td>
+          <td class="fv-col-risk">Unreproducible ad-hoc safety screening analyses.</td>
+          <td class="fv-col-lever">
+            <span class="lever-pill mono lever-purple">Audit Readiness</span>
+          </td>
+          <td class="fv-col-impact">Persists complete signal, QC, and critique lineage per drug.</td>
+        </tr>
+        
+
+        <tr>
+          <td class="fv-col-feature">
+            <div class="fv-feat-name">ROR Forest &amp; QC Convergence Visuals</div>
+            <div class="fv-source-list mono">
+              <a href="https://github.com/kenseiAmit/vigilantrx-faers-pharmacovigilance-agents/blob/main/docs/images/faers_ror_forest_plot.png" target="_blank" rel="noopener" class="source-pill" title="Inspect docs/images/faers_ror_forest_plot.png on GitHub"><span>📄 faers_ror_forest_plot.png</span><span>↗</span></a>
+            </div>
+          </td>
+          <td class="fv-col-risk">Dense raw tables slowing medical reviewer sign-off.</td>
+          <td class="fv-col-lever">
+            <span class="lever-pill mono lever-cyan">Reviewer Velocity</span>
+          </td>
+          <td class="fv-col-impact">Visualizes confidence bounds and QC convergence at a glance.</td>
+        </tr>
+        
+
+        <tr>
+          <td class="fv-col-feature">
+            <div class="fv-feat-name">13-Test Offline Biostat &amp; QC CI</div>
+            <div class="fv-source-list mono">
+              <a href="https://github.com/kenseiAmit/vigilantrx-faers-pharmacovigilance-agents/blob/main/tests/test_signal_detector.py" target="_blank" rel="noopener" class="source-pill" title="Inspect tests/test_signal_detector.py on GitHub"><span>📄 test_signal_detector.py</span><span>↗</span></a><a href="https://github.com/kenseiAmit/vigilantrx-faers-pharmacovigilance-agents/blob/main/.github/workflows/ci.yml" target="_blank" rel="noopener" class="source-pill" title="Inspect .github/workflows/ci.yml on GitHub"><span>📄 ci.yml</span><span>↗</span></a>
+            </div>
+          </td>
+          <td class="fv-col-risk">Silent regressions in contingency math or allowlist filters.</td>
+          <td class="fv-col-lever">
+            <span class="lever-pill mono lever-blue">Release Safety</span>
+          </td>
+          <td class="fv-col-impact"><strong><code class="inline-code">13/13</code> deterministic pytest gates</strong> in GitHub Actions.</td>
+        </tr>
+        
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 04. Value-Chain Flow Diagram -->
+      <section class="cs-section" id="biz-flow">
+        <div class="cs-sec-hdr">
+          <div class="cs-sec-kicker cs-kicker-emerald mono">04 · End-to-End Value Delivery Chain</div>
+          <h2 class="cs-sec-title">Engineering Control → Operational Mechanism → Business Outcome</h2>
+          <p class="cs-sec-desc">How architectural invariants convert directly into FinOps margin, SLA speed, and regulatory protection.</p>
+        </div>
+        <div class="mermaid-stage" data-mermaid-src="flowchart LR
+  subgraph Controls[&quot;Pharmacovigilance Controls&quot;]
+    P1[&quot;Python 2x2 ROR/PRR (21M FAERS)&quot;]
+    P2[&quot;Numeric Allowlist QC Critic&quot;]
+    P3[&quot;Immutable JSON Audit Trail&quot;]
+  end
+  subgraph Mech[&quot;Operational Mechanism&quot;]
+    M1[&quot;Exact Disproportionality Math&quot;]
+    M2[&quot;Blocks Any Ungrounded Statistic&quot;]
+    M3[&quot;Logs Full Signal + Critique&quot;]
+  end
+  subgraph ROI[&quot;Pharma Safety Value&quot;]
+    V1[&quot;Faster Signal Triage&quot;]
+    V2[&quot;Zero Metric Hallucinations&quot;]
+    V3[&quot;GVP Inspection Readiness&quot;]
+  end
+  P1 --&gt; M1 --&gt; V1
+  P2 --&gt; M2 --&gt; V2
+  P3 --&gt; M3 --&gt; V3">
+          <pre class="mono" style="text-align:left;font-size:0.78rem;color:var(--text-muted);overflow:auto;">flowchart LR
+  subgraph Controls[&quot;Pharmacovigilance Controls&quot;]
+    P1[&quot;Python 2x2 ROR/PRR (21M FAERS)&quot;]
+    P2[&quot;Numeric Allowlist QC Critic&quot;]
+    P3[&quot;Immutable JSON Audit Trail&quot;]
+  end
+  subgraph Mech[&quot;Operational Mechanism&quot;]
+    M1[&quot;Exact Disproportionality Math&quot;]
+    M2[&quot;Blocks Any Ungrounded Statistic&quot;]
+    M3[&quot;Logs Full Signal + Critique&quot;]
+  end
+  subgraph ROI[&quot;Pharma Safety Value&quot;]
+    V1[&quot;Faster Signal Triage&quot;]
+    V2[&quot;Zero Metric Hallucinations&quot;]
+    V3[&quot;GVP Inspection Readiness&quot;]
+  end
+  P1 --&gt; M1 --&gt; V1
+  P2 --&gt; M2 --&gt; V2
+  P3 --&gt; M3 --&gt; V3</pre>
+        </div>
+      </section>
+
+      <!-- 05. Interactive Unit-Economics & ROI Simulator -->
+      <section class="cs-section" id="biz-simulator">
+        <div class="cs-sec-hdr">
+          <div class="cs-sec-kicker cs-kicker-emerald mono">05 · Interactive Scale &amp; Unit-Economics Model</div>
+          <h2 class="cs-sec-title">Pharmacovigilance Signal Review &amp; QC Capacity Simulator</h2>
+          <p class="cs-sec-desc">Models annual medical-reviewer hours reclaimed across post-market drug-event signal screens.</p>
+        </div>
+
+        <div class="sim-panel" data-sim-type="vigilantrx">
+          <div class="sim-controls-grid">
+            
+        <div class="sim-control">
+          <div class="sim-control-top">
+            <label for="simSignals" class="sim-label">Monthly Drug-Event Signals Screened</label>
+            <span class="sim-readout mono" id="simSignals_val" data-unit="signals/mo">120</span>
+          </div>
+          <input
+            type="range"
+            id="simSignals"
+            class="sim-slider"
+            min="20"
+            max="1000"
+            step="20"
+            value="120"
+          />
+          <div class="sim-range-bounds mono">
+            <span>20 signals/mo</span>
+            <span>1,000 signals/mo</span>
+          </div>
+        </div>
+        
+
+        <div class="sim-control">
+          <div class="sim-control-top">
+            <label for="simHrsSignal" class="sim-label">Analyst Hours Saved per Signal Dossier</label>
+            <span class="sim-readout mono" id="simHrsSignal_val" data-unit="hrs">3</span>
+          </div>
+          <input
+            type="range"
+            id="simHrsSignal"
+            class="sim-slider"
+            min="1"
+            max="8"
+            step="1"
+            value="3"
+          />
+          <div class="sim-range-bounds mono">
+            <span>1 hrs</span>
+            <span>8 hrs</span>
+          </div>
+        </div>
+        
+          </div>
+
+          <div class="sim-results-grid" id="simOutputs"></div>
+
+          <div class="sim-comparison-bar-wrap">
+            <div class="sim-bar-labels mono">
+              <span id="simBarLeftLabel">Baseline vs. Production Comparison</span>
+              <span id="simBarRightLabel"></span>
+            </div>
+            <div class="sim-bar-track">
+              <div class="sim-bar-fill" id="simBarFill" style="width:62%;"></div>
+            </div>
+          </div>
+
+          <div class="sim-footnote">
+            <strong class="mono">Benchmark Formula Basis:</strong> Grounded in repo benchmarks: <code class="inline-code">21.05M</code> FAERS reports, deterministic ROR/PRR calculation, <code class="inline-code">97–100%</code> QC loop convergence, and <code class="inline-code">13/13</code> CI gates.
+          </div>
+        </div>
+      </section>
+
+      <!-- 06. Executive Stakeholder Sign-Off Grid -->
+      <section class="cs-section" id="biz-stakeholders">
+        <div class="cs-sec-hdr">
+          <div class="cs-sec-kicker cs-kicker-emerald mono">06 · Cross-Functional Buyer Alignment</div>
+          <h2 class="cs-sec-title">Why Every Enterprise Stakeholder Signs Off</h2>
+          <p class="cs-sec-desc">How this single architecture aligns Engineering, Finance, Security, Legal/Compliance, and Business Operations.</p>
+        </div>
+
+        <div class="stakeholders-grid">
+          
+        <article class="stakeholder-card">
+          <div class="stakeholder-top">
+            <span class="stakeholder-role mono">VP Pharmacovigilance</span>
+            <span class="stakeholder-metric mono">97–100% QC · 0 Hallucinations</span>
+          </div>
+          <p class="stakeholder-pitch">Cuts signal dossier turnaround from days to minutes without risking fabricated statistics.</p>
+        </article>
+        
+
+        <article class="stakeholder-card">
+          <div class="stakeholder-top">
+            <span class="stakeholder-role mono">Regulatory / GxP QA</span>
+            <span class="stakeholder-metric mono">Immutable JSON Lineage</span>
+          </div>
+          <p class="stakeholder-pitch">Every drug screen writes an auditable numeric allowlist and critique log.</p>
+        </article>
+        
+
+        <article class="stakeholder-card">
+          <div class="stakeholder-top">
+            <span class="stakeholder-role mono">Medical Affairs Lead</span>
+            <span class="stakeholder-metric mono">FAERS + PubMed Synthesis</span>
+          </div>
+          <p class="stakeholder-pitch">Combines statistical disproportionality directly with biological plausibility evidence.</p>
+        </article>
+        
+
+        <article class="stakeholder-card">
+          <div class="stakeholder-top">
+            <span class="stakeholder-role mono">Head of Bio-AI Platform</span>
+            <span class="stakeholder-metric mono">13/13 Offline CI Gates</span>
+          </div>
+          <p class="stakeholder-pitch">Deterministic biostat tests prevent numerical or schema drift across releases.</p>
+        </article>
+        
+        </div>
+
+        <nav class="cs-pager" aria-label="Flagship Business Case Pagination" style="margin-top:32px;">
+          <a href="../../clinical-ai-governance-fairness-audit/business/" class="cs-pager-card">
+            <span class="cs-pager-dir mono">← Previous Business Case (#9)</span>
+            <span class="cs-pager-name">CarePulse: Clinical AI Governance &amp; EU AI Act Audit</span>
+          </a>
+          <a href="../../guarded-salesops-agent-runtime/business/" class="cs-pager-card" style="text-align:right;">
+            <span class="cs-pager-dir mono">Next Business Case (#1) →</span>
+            <span class="cs-pager-name">Guarded SalesOps Agent Runtime</span>
+          </a>
+        </nav>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div style="font-weight:800;font-size:1.02rem;">Amit Kumar (@kenseiAmit)</div>
+        <div class="mono" style="font-size:0.78rem;color:var(--text-muted);margin-top:4px;">
+          Data, MLOps &amp; Agentic AI Engineer · IIT Kanpur · Stockholm, Sweden
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a href="../../../#systems" class="btn btn-secondary btn-sm" data-edition-back>← Back to Portfolio</a>
+        <a href="https://github.com/kenseiAmit/vigilantrx-faers-pharmacovigilance-agents" target="_blank" rel="noopener" class="btn btn-primary btn-sm">GitHub Repository ↗</a>
+        <a href="https://www.linkedin.com/in/kenseiamit/" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">LinkedIn ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toastContainer" aria-live="polite"></div>
+  <script type="module" src="../../../js/case-study.js"></script>
+</body>
+</html>

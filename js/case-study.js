@@ -527,6 +527,93 @@ function initSimulator() {
         `Frontier Reasoning API Cost: ${fmtUsd(frontierYr)}/yr`,
         pctCut
       );
+    } else if (simType === "thoraxiq") {
+      const studiesMo = Number(document.getElementById("simXrays")?.value || 25000);
+      const posPct = Number(document.getElementById("simPosPct")?.value || 12) / 100;
+
+      const urgentYr = studiesMo * posPct * 12;
+      const cpuHrsYr = (studiesMo * 12 * 0.028) / 3600;
+
+      renderSimCards(
+        [
+          {
+            val: `${fmtInt(urgentYr)} / yr`,
+            lbl: "Urgent Pneumonia Studies Prioritized",
+            sub: "F1 = 0.72 @ 0.50 Threshold (Patient Split)"
+          },
+          {
+            val: "28 ms CPU",
+            lbl: "Per-DICOM Inference Latency",
+            sub: `~${Math.max(1, Math.round(cpuHrsYr))} CPU hrs/yr · $0 GPU Retrofit`
+          },
+          {
+            val: "Grad-CAM + 510k",
+            lbl: "Explainability & SaMD Readiness",
+            sub: "Modality Gatekeeper Prevents Misrouting"
+          }
+        ],
+        `DICOM Gatekeeper (DX/CR) Safety: 100% Enforced`,
+        `Radiologist Visual Grounding: Grad-CAM Enabled`,
+        88
+      );
+    } else if (simType === "vigilantrx") {
+      const signalsMo = Number(document.getElementById("simSignals")?.value || 120);
+      const hrsPerSig = Number(document.getElementById("simHrsSignal")?.value || 3);
+
+      const hrsSavedYr = signalsMo * hrsPerSig * 12;
+      const reportsCov = "21.05M";
+
+      renderSimCards(
+        [
+          {
+            val: `${fmtInt(hrsSavedYr)} hrs / yr`,
+            lbl: "Medical Reviewer Capacity Unlocked",
+            sub: "Automated 2x2 ROR/PRR + PubMed Synthesis"
+          },
+          {
+            val: "0 Hallucinations",
+            lbl: "Numeric Allowlist QC Guarantee",
+            sub: "97–100% QC Convergence · 13/13 CI Gates"
+          },
+          {
+            val: `${reportsCov} FAERS`,
+            lbl: "Deterministic Signal Surveillance",
+            sub: "Immutable Per-Drug JSON Audit Trails"
+          }
+        ],
+        `Deterministic Python Biostatistics: 100% ROR/PRR Accuracy`,
+        `Narrative Metric Grounding: Numeric Allowlist Locked`,
+        94
+      );
+    } else if (simType === "finbert") {
+      const headlinesMo = Number(document.getElementById("simHeadlines")?.value || 500000);
+      const retrainsMo = Number(document.getElementById("simRetrains")?.value || 12);
+
+      const annualScored = headlinesMo * 12;
+      const gatesYr = retrainsMo * 12;
+
+      renderSimCards(
+        [
+          {
+            val: `${(annualScored / 1e6).toFixed(1)}M / yr`,
+            lbl: "Financial Headlines Scored",
+            sub: "FastAPI + Prometheus /metrics Telemetry"
+          },
+          {
+            val: `${fmtInt(gatesYr)} Gates / yr`,
+            lbl: "Automated MLflow & Drift Checks",
+            sub: "Deepchecks + @production Threshold"
+          },
+          {
+            val: "DVC.lock",
+            lbl: "Byte-Reproducible Data Lineage",
+            sub: "Docker + Locust Verified for AWS ECS"
+          }
+        ],
+        `Gated @production Promotion: 0 Regressed Deploys`,
+        `NLP Drift Monitoring: Deepchecks Pre-Deploy Active`,
+        90
+      );
     }
   };
 
@@ -537,6 +624,115 @@ function initSimulator() {
 /* ==========================================================================
    Bootstrapping
    ========================================================================== */
+
+function buildEditionReturnHref(ed, rootPrefix) {
+  if (ed === "fintech" || ed === "healthcare" || ed === "enterprise") {
+    return `${rootPrefix}/${ed}/`;
+  }
+  if (ed === "brief") {
+    const q = sessionStorage.getItem("ak_brief_query") || "";
+    return `${rootPrefix}/brief/${q}`;
+  }
+  return `${rootPrefix}/#systems`;
+}
+
+async function applyEditionLock() {
+  const params = new URLSearchParams(window.location.search);
+  let ed = params.get("ed");
+  if (!ed) {
+    try {
+      ed = sessionStorage.getItem("ak_active_edition") || "";
+    } catch {
+      ed = "";
+    }
+  }
+  if (!ed) return;
+
+  try {
+    sessionStorage.setItem("ak_active_edition", ed);
+  } catch {
+    // ignore
+  }
+
+  const rootPrefix = document.body.dataset.rootPrefix || "../..";
+  const projPrefix = document.body.dataset.projPrefix || "..";
+  const currentSlug = document.body.dataset.slug || "";
+  const returnHref = buildEditionReturnHref(ed, rootPrefix);
+
+  document.querySelectorAll("[data-edition-back]").forEach((a) => {
+    a.setAttribute("href", returnHref);
+  });
+  const crumb = document.getElementById("csEditionCrumb");
+  if (crumb) {
+    crumb.setAttribute("href", returnHref);
+    crumb.textContent = ed === "general" ? "systems" : ed;
+  }
+
+  try {
+    const [edRes, pRes] = await Promise.all([
+      fetch(`${rootPrefix}/data/editions.json`),
+      fetch(`${rootPrefix}/data/portfolio.json`)
+    ]);
+    if (!edRes.ok || !pRes.ok) return;
+    const edCfg = await edRes.json();
+    const port = await pRes.json();
+
+    let allowedSlugs = [];
+    if (ed === "brief") {
+      const q = new URLSearchParams(sessionStorage.getItem("ak_brief_query") || "");
+      const raw = (q.get("s") || q.get("systems") || "").split(",").map((x) => x.trim().toLowerCase()).filter(Boolean);
+      for (const tok of raw) {
+        const m = port.systems.find((s) => s.slug.toLowerCase() === tok || s.slug.toLowerCase().startsWith(tok));
+        if (m && (m.flagship || m.hasCaseStudy) && !allowedSlugs.includes(m.slug)) allowedSlugs.push(m.slug);
+      }
+    } else if (edCfg.editions[ed]) {
+      allowedSlugs = edCfg.editions[ed].items
+        .map((it) => it.slug)
+        .filter((sl) => {
+          const s = port.systems.find((x) => x.slug === sl);
+          return s && (s.flagship || s.hasCaseStudy);
+        });
+    }
+
+    if (!allowedSlugs.length) return;
+    const edSuffix = `?ed=${encodeURIComponent(ed)}`;
+
+    const sel = document.getElementById("flagshipSelect");
+    if (sel) {
+      sel.innerHTML = allowedSlugs
+        .map((sl, i) => {
+          const sys = port.systems.find((x) => x.slug === sl);
+          const selected = sl === currentSlug ? "selected" : "";
+          return `<option value="${escHtml(sl)}" ${selected}>#${i + 1} · ${escHtml(sys ? sys.title : sl)}</option>`;
+        })
+        .join("");
+    }
+
+    const idx = allowedSlugs.indexOf(currentSlug);
+    const prevSlug = allowedSlugs[(idx - 1 + allowedSlugs.length) % allowedSlugs.length];
+    const nextSlug = allowedSlugs[(idx + 1) % allowedSlugs.length];
+    const prevSys = port.systems.find((x) => x.slug === prevSlug);
+    const nextSys = port.systems.find((x) => x.slug === nextSlug);
+    const isBiz = (document.body.dataset.defaultView || "tech") === "business";
+    const sub = isBiz ? "business/" : "";
+
+    document.querySelectorAll(".cs-pager").forEach((nav) => {
+      const cards = nav.querySelectorAll("a.cs-pager-card");
+      if (cards[0] && prevSys) {
+        cards[0].setAttribute("href", `${projPrefix}/${prevSlug}/${sub}${edSuffix}`);
+        const nameEl = cards[0].querySelector(".cs-pager-name");
+        if (nameEl) nameEl.textContent = prevSys.title;
+      }
+      if (cards[1] && nextSys) {
+        cards[1].setAttribute("href", `${projPrefix}/${nextSlug}/${sub}${edSuffix}`);
+        const nameEl = cards[1].querySelector(".cs-pager-name");
+        if (nameEl) nameEl.textContent = nextSys.title;
+      }
+    });
+  } catch {
+    // non-fatal offline
+  }
+}
 
 function bootCaseStudy() {
   localStorage.removeItem("ak_portfolio_theme");
@@ -576,7 +772,9 @@ function bootCaseStudy() {
   document.getElementById("copyPageUrlBtn")?.addEventListener("click", () => {
     const slug = document.body.dataset.slug;
     const projPrefix = document.body.dataset.projPrefix || "..";
-    const relTarget = activeView === "business" ? `${projPrefix}/${slug}/business/` : `${projPrefix}/${slug}/`;
+    const ed = new URLSearchParams(window.location.search).get("ed");
+    const edQ = ed ? `?ed=${encodeURIComponent(ed)}` : "";
+    const relTarget = activeView === "business" ? `${projPrefix}/${slug}/business/${edQ}` : `${projPrefix}/${slug}/${edQ}`;
     const shareUrl = new URL(relTarget, window.location.href).href;
     copyText(
       shareUrl,
@@ -588,9 +786,13 @@ function bootCaseStudy() {
     const targetSlug = e.target.value;
     if (!targetSlug) return;
     const projPrefix = document.body.dataset.projPrefix || "..";
+    const ed = new URLSearchParams(window.location.search).get("ed") || sessionStorage.getItem("ak_active_edition") || "";
+    const edQ = ed ? `?ed=${encodeURIComponent(ed)}` : "";
     const suffix = activeView === "business" ? "business/" : "";
-    window.location.href = `${projPrefix}/${targetSlug}/${suffix}`;
+    window.location.href = `${projPrefix}/${targetSlug}/${suffix}${edQ}`;
   });
+
+  applyEditionLock();
 
   document.querySelectorAll("[data-copy-target]").forEach((btn) => {
     btn.addEventListener("click", () => {

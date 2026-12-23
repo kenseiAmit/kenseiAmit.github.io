@@ -1173,5 +1173,227 @@ BUSINESS_SPECS: dict[str, dict] = {
             {"role": "ML Platform Lead", "metric": "Zero-Critic GRPO Stack", "pitch": "Eliminates fragile neural reward models using 5 unit-tested deterministic Python verifiers."},
             {"role": "Applied AI Compliance Lead", "metric": "1.000 XML · KL=0.203", "pitch": "Guarantees parseable `<reasoning>/<answer>` audit outputs with bounded policy divergence."}
         ]
+    },
+    "thoraxiq-dicom-pneumonia-fda-triage": {
+        "bizKicker": "BUSINESS VALUE & ROI · FDA 510(K) RADIOLOGY WORKLIST TRIAGE",
+        "bizHeadline": "Prioritizing Acute Chest X-Rays in 28 ms on Standard Hardware With Grad-CAM & FDA 510(k) Auditability",
+        "executiveSummary": (
+            "Hospital radiology departments face growing chest X-ray backlogs where critical pneumonia cases sit behind routine outpatient scans. "
+            "ThoraxIQ screens raw PACS DICOM studies in 28 ms on standard CPU hardware, rejects corrupted or wrong-modality scans deterministically, "
+            "and provides spatial Grad-CAM overlays plus an FDA 510(k) validation dossier."
+        ),
+        "bizKpis": [
+            {"val": "28 ms CPU", "lbl": "Standard CPU Latency", "sub": "No Dedicated GPU Node Needed"},
+            {"val": "F1 = 0.72", "lbl": "Patient-Split Accuracy", "sub": "Zero Repeat-Patient Leakage"},
+            {"val": "Grad-CAM", "lbl": "Clinician Trust Overlay", "sub": "Lung-Field Visual Verification"},
+            {"val": "FDA 510(k)", "lbl": "SaMD Submission Pack", "sub": "Full Clinical Matrix Documented"}
+        ],
+        "pilotTrap": {
+            "title": "Why Unvalidated Academic Radiology Models Fail Hospital Procurement",
+            "points": [
+                "Random image splits leak repeat ICU patients into validation, inflating accuracy metrics before failing on new patients.",
+                "Lack of DICOM modality/body-part checks lets non-chest CT/MR studies crash preprocessing or produce nonsense scores.",
+                "Black-box probabilities without Grad-CAM visual grounding trigger radiologist rejection and SaMD regulatory delays."
+            ]
+        },
+        "prodOutcome": {
+            "title": "Commercial Outcomes Delivered by This Architecture",
+            "points": [
+                "28 ms CPU inference runs directly alongside existing hospital PACS/worklist servers without costly GPU retrofits.",
+                "Deterministic `dicom_gatekeeper.py` enforces `DX`/`CR` modality and patient metadata integrity before inference.",
+                "Bundled Grad-CAM overlays and `FDA_510k_Submission.md` accelerate clinical governance sign-off."
+            ]
+        },
+        "featureValueMap": [
+            {"feature": "DICOM Modality & Metadata Gatekeeper", "files": ["src/thoraxiq/dicom_gatekeeper.py"], "riskEliminated": "Wrong-modality DICOMs silently routed into pneumonia triage.", "lever": "Clinical Safety", "leverTone": "emerald", "impact": "Rejects non-`DX`/`CR` studies deterministically before tensor allocation."},
+            {"feature": "Patient-ID Leakage-Free Validation", "files": ["configs/vgg16_pneumonia_arch.json"], "riskEliminated": "Over-optimistic lab scores collapsing on unseen patients.", "lever": "Regulatory Trust", "leverTone": "blue", "impact": "Verified **`F1 = 0.72` at `0.50` threshold** across strict patient splits."},
+            {"feature": "28 ms CPU Inference Pipeline", "files": ["src/thoraxiq/preprocessing.py", "src/thoraxiq/cli.py"], "riskEliminated": "Expensive cloud GPU requirements blocking regional clinics.", "lever": "Infra TCO", "leverTone": "purple", "impact": "**`28 ms` CPU triage** cuts hardware cost vs. dedicated GPU clusters."},
+            {"feature": "Grad-CAM Saliency Overlays", "files": ["docs/images/gradcam_examples.png"], "riskEliminated": "Opaque model scores rejected by attending radiologists.", "lever": "Clinician Adoption", "leverTone": "amber", "impact": "Highlights pulmonary infiltrate regions directly on the X-ray."},
+            {"feature": "FDA 510(k) Validation Dossier", "files": ["docs/FDA_510k_Submission.md"], "riskEliminated": "Months of undocumented compliance back-and-forth.", "lever": "Time-to-Clearance", "leverTone": "cyan", "impact": "Pre-built SaMD intended-use, limits, and validation documentation."},
+            {"feature": "Offline DICOM & CLI Pytest CI", "files": ["tests/test_thoraxiq.py", ".github/workflows/ci.yml"], "riskEliminated": "Silent regressions in DICOM tag parsing or windowing.", "lever": "Release Quality", "leverTone": "blue", "impact": "Automated offline CI verification against bundled `.dcm` samples."}
+        ],
+        "valueMermaid": """flowchart LR
+  subgraph Controls["Clinical DICOM Controls"]
+    C1["DICOM Gatekeeper (DX/CR)"]
+    C2["28 ms CPU VGG16 + Grad-CAM"]
+    C3["FDA 510(k) Validation Pack"]
+  end
+  subgraph Mech["Operational Mechanism"]
+    M1["Blocks Wrong-Modality Studies"]
+    M2["Flags High-Risk Scans + Heatmaps"]
+    M3["Documents Bounds & Patient Splits"]
+  end
+  subgraph ROI["Hospital Value"]
+    V1["Zero Silent PACS Misrouting"]
+    V2["Faster Acute Pneumonia Turnaround"]
+    V3["Accelerated SaMD Governance"]
+  end
+  C1 --> M1 --> V1
+  C2 --> M2 --> V2
+  C3 --> M3 --> V3""",
+        "simulator": {
+            "id": "thoraxiq",
+            "title": "Hospital Radiology Worklist Triage & CPU TCO Simulator",
+            "subtitle": "Models annual chest X-ray screening hours and urgent pneumonia worklist prioritization at 28 ms CPU latency.",
+            "sliders": [
+                {"id": "simXrays", "label": "Monthly Chest DICOM Studies Processed", "min": 5000, "max": 200000, "step": 5000, "default": 25000, "unit": "studies/mo"},
+                {"id": "simPosPct", "label": "Acute Pneumonia Positivity Rate", "min": 5, "max": 25, "step": 1, "default": 12, "unit": "%"}
+            ],
+            "footnote": "Grounded in repo benchmarks: `28 ms` CPU inference per DICOM (`~35 studies/sec` single-core), `F1 = 0.72` at `0.50` threshold, and patient-level leakage-free validation."
+        },
+        "stakeholders": [
+            {"role": "Chief Radiology Officer", "metric": "28 ms + Grad-CAM", "pitch": "Elevates urgent pneumonia studies to the top of reading queues with visual lung-field confirmation."},
+            {"role": "Regulatory / QA Lead", "metric": "FDA 510(k) Pack Ready", "pitch": "Patient-grouped splits, ROC/PR curves, and SaMD documentation streamline clearance."},
+            {"role": "Hospital IT Director", "metric": "$0 GPU Retrofit", "pitch": "Runs cleanly on standard hospital CPU servers with strict DICOM modality gating."},
+            {"role": "Clinical Safety Officer", "metric": "Zero Leakage Splits", "pitch": "Deterministic header checks + CI prevent silent clinical regression."}
+        ]
+    },
+    "vigilantrx-faers-pharmacovigilance-agents": {
+        "bizKicker": "BUSINESS VALUE & ROI · PHARMACOVIGILANCE & SIGNAL VERIFICATION",
+        "bizHeadline": "Accelerating Drug-Safety Signal Reviews Across 21M FAERS Reports With Zero Hallucinated Statistics",
+        "executiveSummary": (
+            "Pharmaceutical safety teams spend days manually querying adverse-event databases, calculating disproportionality tables, and cross-checking "
+            "PubMed literature for Periodic Benefit-Risk Evaluation Reports. VigilantRx automates 2×2 ROR/PRR biostatistics in deterministic Python "
+            "while forcing LLM safety narratives through a strict numeric allowlist QC loop (97–100% score)."
+        ),
+        "bizKpis": [
+            {"val": "21.05M", "lbl": "FAERS Reports Audited", "sub": "Automated 2x2 ROR / PRR Math"},
+            {"val": "0 Numbers", "lbl": "Hallucinated Metrics", "sub": "Numeric Allowlist Enforced"},
+            {"val": "97–100%", "lbl": "QC Loop Convergence", "sub": "ICH E2B(R3) Audit Lineage"},
+            {"val": "13 / 13", "lbl": "Offline CI Pytest", "sub": "Verified Biostat Invariants"}
+        ],
+        "pilotTrap": {
+            "title": "Why Unconstrained GenAI Fails Pharma Drug-Safety & GxP Review",
+            "points": [
+                "LLMs routinely hallucinate confidence intervals, patient counts, or p-values—a fatal compliance defect in pharmacovigilance.",
+                "Manual ROR/PRR spreadsheet pulls across 21M FAERS records bottleneck post-market safety surveillance.",
+                "Missing audit trails fail FDA/EMA Good Pharmacovigilance Practice (GVP) inspections."
+            ]
+        },
+        "prodOutcome": {
+            "title": "Commercial Outcomes Delivered by This Architecture",
+            "points": [
+                "Python `detector.py` computes exact 2×2 disproportionality (`METFORMIN ROR = 86.28`) across `21.05M` reports.",
+                "Numeric allowlist QC gate guarantees `0` ungrounded statistics appear in any safety narrative (`97–100%` QC).",
+                "Timestamped JSON audit artifacts provide end-to-end traceability for regulatory inspections."
+            ]
+        },
+        "featureValueMap": [
+            {"feature": "Deterministic 2×2 FAERS ROR/PRR Engine", "files": ["src/vigilantrx/detector.py"], "riskEliminated": "LLM arithmetic errors on post-market safety contingency tables.", "lever": "GxP Integrity", "leverTone": "emerald", "impact": "Exact disproportionality math across **`21.05M` FAERS reports**."},
+            {"feature": "Numeric Allowlist Anti-Hallucination Guard", "files": ["src/vigilantrx/audit_logger.py"], "riskEliminated": "Fabricated counts or odds ratios entering regulatory safety drafts.", "lever": "Compliance Shield", "leverTone": "amber", "impact": "Enforces **`0` ungrounded numbers** via iterative QC (`97–100%`)."},
+            {"feature": "PubMed Mechanistic Plausibility Agent", "files": ["src/vigilantrx/pharma_tools.py"], "riskEliminated": "Statistical spikes reported without biological mechanism context.", "lever": "Medical Depth", "leverTone": "blue", "impact": "Pairs FAERS signals directly with peer-reviewed literature evidence."},
+            {"feature": "Per-Drug Immutable JSON Audit Logs", "files": ["data/audit_logs/audit_20261223_113126_METFORMIN.json"], "riskEliminated": "Unreproducible ad-hoc safety screening analyses.", "lever": "Audit Readiness", "leverTone": "purple", "impact": "Persists complete signal, QC, and critique lineage per drug."},
+            {"feature": "ROR Forest & QC Convergence Visuals", "files": ["docs/images/faers_ror_forest_plot.png"], "riskEliminated": "Dense raw tables slowing medical reviewer sign-off.", "lever": "Reviewer Velocity", "leverTone": "cyan", "impact": "Visualizes confidence bounds and QC convergence at a glance."},
+            {"feature": "13-Test Offline Biostat & QC CI", "files": ["tests/test_signal_detector.py", ".github/workflows/ci.yml"], "riskEliminated": "Silent regressions in contingency math or allowlist filters.", "lever": "Release Safety", "leverTone": "blue", "impact": "**`13/13` deterministic pytest gates** in GitHub Actions."}
+        ],
+        "valueMermaid": """flowchart LR
+  subgraph Controls["Pharmacovigilance Controls"]
+    P1["Python 2x2 ROR/PRR (21M FAERS)"]
+    P2["Numeric Allowlist QC Critic"]
+    P3["Immutable JSON Audit Trail"]
+  end
+  subgraph Mech["Operational Mechanism"]
+    M1["Exact Disproportionality Math"]
+    M2["Blocks Any Ungrounded Statistic"]
+    M3["Logs Full Signal + Critique"]
+  end
+  subgraph ROI["Pharma Safety Value"]
+    V1["Faster Signal Triage"]
+    V2["Zero Metric Hallucinations"]
+    V3["GVP Inspection Readiness"]
+  end
+  P1 --> M1 --> V1
+  P2 --> M2 --> V2
+  P3 --> M3 --> V3""",
+        "simulator": {
+            "id": "vigilantrx",
+            "title": "Pharmacovigilance Signal Review & QC Capacity Simulator",
+            "subtitle": "Models annual medical-reviewer hours reclaimed across post-market drug-event signal screens.",
+            "sliders": [
+                {"id": "simSignals", "label": "Monthly Drug-Event Signals Screened", "min": 20, "max": 1000, "step": 20, "default": 120, "unit": "signals/mo"},
+                {"id": "simHrsSignal", "label": "Analyst Hours Saved per Signal Dossier", "min": 1, "max": 8, "step": 1, "default": 3, "unit": "hrs"}
+            ],
+            "footnote": "Grounded in repo benchmarks: `21.05M` FAERS reports, deterministic ROR/PRR calculation, `97–100%` QC loop convergence, and `13/13` CI gates."
+        },
+        "stakeholders": [
+            {"role": "VP Pharmacovigilance", "metric": "97–100% QC · 0 Hallucinations", "pitch": "Cuts signal dossier turnaround from days to minutes without risking fabricated statistics."},
+            {"role": "Regulatory / GxP QA", "metric": "Immutable JSON Lineage", "pitch": "Every drug screen writes an auditable numeric allowlist and critique log."},
+            {"role": "Medical Affairs Lead", "metric": "FAERS + PubMed Synthesis", "pitch": "Combines statistical disproportionality directly with biological plausibility evidence."},
+            {"role": "Head of Bio-AI Platform", "metric": "13/13 Offline CI Gates", "pitch": "Deterministic biostat tests prevent numerical or schema drift across releases."}
+        ]
+    },
+    "finbert-sentiment-mlops-service": {
+        "bizKicker": "BUSINESS VALUE & ROI · GATED FINTECH MLOPS & DRIFT SHIELD",
+        "bizHeadline": "Preventing Stale or Drifted Market Sentiment Models From Reaching Trading & Risk APIs",
+        "executiveSummary": (
+            "In capital-markets NLP, deploying an unvalidated sentiment model or letting market-regime vocabulary drift go unnoticed corrupts downstream "
+            "alpha signals and risk alerts. FinBERT pairs DVC data reproducibility, MLflow `@production` metric gates, Deepchecks NLP drift checks, "
+            "and Prometheus latency/confidence telemetry inside an ECS-ready CI/CD pipeline."
+        ),
+        "bizKpis": [
+            {"val": "0 Bad Deploys", "lbl": "MLflow @prod Gating", "sub": "Blocks Sub-Baseline Models"},
+            {"val": "Deepchecks", "lbl": "Pre-Release Drift Gate", "sub": "Catches Regime Vocabulary Shift"},
+            {"val": "DVC.lock", "lbl": "Byte-Exact Lineage", "sub": "Reproducible Headline Splits"},
+            {"val": "Prom + Locust", "lbl": "SLA & Load Verified", "sub": "ECS Fargate Ready Container"}
+        ],
+        "pilotTrap": {
+            "title": "Why Notebook-Trained Financial NLP Services Break in Live Markets",
+            "points": [
+                "Auto-deploying the newest checkpoint without metric/drift gates silently degrades live trading sentiment accuracy.",
+                "Untracked CSV edits make it impossible to reproduce why yesterday's model behaved differently from today's.",
+                "Standard HTTP 200 monitoring misses confidence collapse when new market events shift headline vocabulary."
+            ]
+        },
+        "prodOutcome": {
+            "title": "Commercial Outcomes Delivered by This Architecture",
+            "points": [
+                "`promote.py` + `run_deepchecks.py` block regressions and drifted splits before `@production` promotion.",
+                "`dvc.yaml` + `dvc.lock` guarantee full data-to-checkpoint auditability for model risk teams.",
+                "Prometheus `/metrics` exposes real-time inference latency and confidence histograms alongside Locust load verification."
+            ]
+        },
+        "featureValueMap": [
+            {"feature": "DVC Data & Parameter Lineage", "files": ["dvc.yaml", "dvc.lock", "params.yaml"], "riskEliminated": "Unreproducible training splits in regulated FinTech model audits.", "lever": "Model Risk Audit", "leverTone": "emerald", "impact": "100% deterministic headline dataset & split lineage."},
+            {"feature": "Gated MLflow `@production` Promotion", "files": ["scripts/evaluate.py", "scripts/promote.py"], "riskEliminated": "Worse-performing candidate models overwriting production endpoints.", "lever": "Signal Integrity", "leverTone": "blue", "impact": "Promotes strictly when candidate beats baseline F1."},
+            {"feature": "Deepchecks NLP Drift Gate", "files": ["scripts/run_deepchecks.py"], "riskEliminated": "Silent accuracy collapse during market-regime headline shifts.", "lever": "Drift Resilience", "leverTone": "amber", "impact": "Halts drifted batches pre-deploy inside automated CI."},
+            {"feature": "FastAPI + Prometheus `/metrics`", "files": ["app/main.py", "prometheus.yml"], "riskEliminated": "Blind NLP endpoints lacking latency/confidence visibility.", "lever": "Observability", "leverTone": "purple", "impact": "Live latency and sentiment confidence telemetry."},
+            {"feature": "Docker + Locust Concurrency Verification", "files": ["Dockerfile", "scripts/locustfile.py"], "riskEliminated": "Production ECS bottlenecks under market-open traffic spikes.", "lever": "Serving Uptime", "leverTone": "cyan", "impact": "Load-tested container image ready for AWS ECS rollout."},
+            {"feature": "Automated CI/CD Workflow", "files": ["tests/test_api.py", ".github/workflows/ci-cd.yml"], "riskEliminated": "Broken API schemas or unverified releases shipping to prod.", "lever": "Release Velocity", "leverTone": "blue", "impact": "Automated unit & container build gates on every push."}
+        ],
+        "valueMermaid": """flowchart LR
+  subgraph Controls["Gated FinBERT MLOps Controls"]
+    F1["DVC Lineage + Deepchecks Drift"]
+    F2["MLflow @production Metric Gate"]
+    F3["FastAPI + Prometheus + Locust"]
+  end
+  subgraph Mech["Operational Mechanism"]
+    M1["Blocks Drifted Splits Pre-Train"]
+    M2["Blocks Sub-Baseline Checkpoints"]
+    M3["Tracks Latency & Confidence Live"]
+  end
+  subgraph ROI["FinTech Business Value"]
+    V1["Audit-Ready Model Governance"]
+    V2["Zero Degraded Trading Signals"]
+    V3["Predictable Market-Open SLAs"]
+  end
+  F1 --> M1 --> V1
+  F2 --> M2 --> V2
+  F3 --> M3 --> V3""",
+        "simulator": {
+            "id": "finbert",
+            "title": "Financial Sentiment API Scale & Bad-Deploy Avoidance Simulator",
+            "subtitle": "Models annual headline volume and automated drift/promotion gate checks across retraining cycles.",
+            "sliders": [
+                {"id": "simHeadlines", "label": "Monthly Financial Headlines Scored", "min": 50000, "max": 5000000, "step": 50000, "default": 500000, "unit": "items/mo"},
+                {"id": "simRetrains", "label": "Monthly Retrain / Candidate Evaluations", "min": 2, "max": 60, "step": 2, "default": 12, "unit": "runs/mo"}
+            ],
+            "footnote": "Grounded in repo architecture: `DVC` pipeline lineage, gated `MLflow @production` promotion, `Deepchecks` NLP drift checks, and Prometheus `/metrics` telemetry."
+        },
+        "stakeholders": [
+            {"role": "Head of Quant / Research", "metric": "0 Regressed Signal Deploys", "pitch": "Guarantees new FinBERT weights only go live when beating verified holdout F1."},
+            {"role": "Model Risk / Compliance", "metric": "DVC + MLflow Lineage", "pitch": "Full dataset, hyperparameter, and drift-report provenance for every production tag."},
+            {"role": "SRE / Platform Lead", "metric": "Prometheus + Locust SLA", "pitch": "Exposes latency/confidence histograms and load-tested ECS containers out of the box."},
+            {"role": "MLOps Lead", "metric": "CI/CD Automated Gates", "pitch": "Replaces manual notebook handoffs with deterministic DVC + GitHub Actions pipelines."}
+        ]
     }
 }

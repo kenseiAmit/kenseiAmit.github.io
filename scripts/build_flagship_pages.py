@@ -831,6 +831,138 @@ FLAGSHIP_SPECS: dict[str, dict] = {
             {"decision": "ADR-004 · Explicit KL Regularization & XML Tag Boundary Checks", "naive": "Allowing unbounded policy updates or free-form prose around final numeric answers.", "prod": "Maintains bounded `KL = 0.203` while enforcing `1.000` `<reasoning>/<answer>` XML schema compliance."}
         ],
         "ciGates": "GitHub Actions (`ci.yml`) runs offline `pytest` across all 5 verifiable reward functions, dataset builders, telemetry audits, and CLI subcommands."
+    },
+    "thoraxiq-dicom-pneumonia-fda-triage": {
+        "kicker": "HEALTHCARE CASE STUDY · FDA 510(K) DICOM RADIOLOGY TRIAGE",
+        "tagline": "Clinical DICOM Chest X-Ray Pneumonia Triage Engine With VGG16 Transfer Learning, Patient-Level Leakage-Free Splitting, Grad-CAM Explainability & FDA 510(k) Validation Dossier (28 ms CPU · F1 0.72)",
+        "hfSandboxTab": False,
+        "kpis": [
+            {"val": "F1 = 0.72", "lbl": "Patient-Level Test F1", "sub": "0.50 Optimal Decision Threshold"},
+            {"val": "28 ms CPU", "lbl": "Clinical CPU Latency", "sub": "Standalone DICOM Gatekeeper"},
+            {"val": "Grad-CAM", "lbl": "Radiologist Explainability", "sub": "Lung-Field Attention Overlays"},
+            {"val": "FDA 510(k)", "lbl": "SaMD Validation Dossier", "sub": "docs/FDA_510k_Submission.md"}
+        ],
+        "readiness": [
+            {"pillar": "DICOM Perimeter Gatekeeper", "status": "MODALITY SAFE", "detail": "`dicom_gatekeeper.py` enforces `DX`/`CR` X-ray modality, chest body-part tags, and age/view sanity before inference."},
+            {"pillar": "Zero Patient Leakage", "status": "PATIENT SPLIT", "detail": "Splits train/validation cohorts strictly by `PatientID` so repeat scans never leak across clinical evaluation sets."},
+            {"pillar": "Clinical Threshold Tuning", "status": "F1 = 0.72 @ 0.50", "detail": "ROC/PR threshold sweeps calibrate sensitivity vs. false-alarm triage burden (`F1 = 0.72` at `threshold = 0.50`)."},
+            {"pillar": "Radiologist Explainability", "status": "GRAD-CAM", "detail": "Generates spatial Grad-CAM heatmaps (`gradcam_examples.png`) verifying attention locks onto pulmonary opacities."},
+            {"pillar": "FDA 510(k) Documentation", "status": "SAMD DOSSIER", "detail": "Ships structured `FDA_510k_Submission.md/.pdf` covering intended use, subgroup limits, and clinical validation matrix."},
+            {"pillar": "Automated Offline CI", "status": "VERIFIED CI", "detail": "`tests/test_thoraxiq.py` validates DICOM header rejection, preprocessing tensors, and `thoraxiq` CLI offline."}
+        ],
+        "happyPath": [
+            "PACS routes raw chest `.dcm` object to `dicom_gatekeeper.py`; modality (`DX`/`CR`) and body-part tags clear validation.",
+            "`preprocessing.py` extracts window-leveled 224×224 RGB tensors normalized to training statistics.",
+            "`VGG16` binary triage head computes pneumonia probability against `0.50` threshold in `28 ms` on CPU.",
+            "System emits priority flag + Grad-CAM attention overlay into radiologist worklist."
+        ],
+        "failurePath": [
+            "Non-chest CT/MR DICOM or corrupted pixel array is rejected cleanly by `dicom_gatekeeper.py` before tensor allocation.",
+            "Missing required DICOM patient/modality tags trigger explicit schema error without silent misrouting."
+        ],
+        "features": [
+            {"cat": "DICOM Security & QA", "title": "Deterministic DICOM Header Gatekeeper", "desc": "Validates modality (`DX`/`CR`), chest body-part metadata, and pixel shape invariants prior to model inference.", "files": ["src/thoraxiq/dicom_gatekeeper.py", "tests/test_thoraxiq.py"]},
+            {"cat": "Preprocessing", "title": "Clinical Windowing & Tensor Pipeline", "desc": "Standardizes MONOCHROME1/2 DICOM pixel arrays into reproducible inference tensors.", "files": ["src/thoraxiq/preprocessing.py", "configs/vgg16_pneumonia_arch.json"]},
+            {"cat": "Clinical Explainability", "title": "Grad-CAM Visual Audit & ROC/PR Curves", "desc": "Produces clinical saliency maps and precision-recall operating curve documentation.", "files": ["docs/images/gradcam_examples.png", "docs/images/roc_pr_f1_curves.png"]},
+            {"cat": "Regulatory Readiness", "title": "FDA 510(k) Software as a Medical Device Dossier", "desc": "Documents intended use, predicate comparison, performance bounds, and failure modes.", "files": ["docs/FDA_510k_Submission.md", "docs/FDA_510k_Submission.pdf"]},
+            {"cat": "CLI & Worklist Tooling", "title": "`thoraxiq` Clinical DICOM CLI", "desc": "Runs batch/single DICOM verification and prints structured triage outputs cleanly.", "files": ["src/thoraxiq/cli.py", "data/sample_labels.csv"]},
+            {"cat": "Continuous Verification", "title": "GitHub Actions DICOM & CLI CI", "desc": "Executes offline pytest suite against bundled sample `.dcm` radiographs on every commit.", "files": [".github/workflows/ci.yml", "pyproject.toml"]}
+        ],
+        "adrs": [
+            {"decision": "ADR-001 · Patient-ID Grouping vs. Random Image Splitting", "naive": "Splitting radiographs randomly, leaking repeat ICU patients between train and validation.", "prod": "Strict `PatientID`-grouped splits prevent inflated F1 and match real hospital generalization."},
+            {"decision": "ADR-002 · Pre-Inference DICOM Gatekeeper vs. Blind Tensor Resizing", "naive": "Feeding any `.dcm` file straight into CNN preprocessing.", "prod": "`dicom_gatekeeper.py` rejects non-chest or invalid modalities deterministically before inference."},
+            {"decision": "ADR-003 · Grad-CAM Visual Evidence Alongside Scalar Probability", "naive": "Outputting an opaque `[0..1]` score that radiologists distrust.", "prod": "Spatial Grad-CAM heatmaps let clinicians verify lung-field focus in seconds."},
+            {"decision": "ADR-004 · Lightweight VGG16 Weight Release Artifact vs. Repo Bloat", "naive": "Committing 56.7 MB weights directly into git history.", "prod": "Publishes weights cleanly via GitHub Release `v1.0.0` while keeping CI fast offline."}
+        ],
+        "ciGates": "GitHub Actions (`ci.yml`) executes `pytest` against sample DICOMs, gatekeeper rules, preprocessing, and CLI."
+    },
+    "vigilantrx-faers-pharmacovigilance-agents": {
+        "kicker": "LIFE-SCIENCES CASE STUDY · MULTI-AGENT PHARMACOVIGILANCE",
+        "tagline": "4-Agent openFDA FAERS Pharmacovigilance & QC Feedback-Loop Engine Processing 21.05M Reports With 2x2 ROR/PRR Math, PubMed Grounding, ICH E2B(R3) Synthesis & Numeric Allowlist Guard (13/13 CI)",
+        "hfSandboxTab": False,
+        "kpis": [
+            {"val": "21.05M", "lbl": "FAERS Reports Indexed", "sub": "Deterministic 2x2 ROR/PRR Math"},
+            {"val": "ROR = 86.28", "lbl": "Metformin Signal Caught", "sub": "High-Confidence Disproportionality"},
+            {"val": "97–100%", "lbl": "QC Loop Convergence", "sub": "Numeric Allowlist Anti-Hallucination"},
+            {"val": "13 / 13", "lbl": "Offline CI Pytest", "sub": "Signal Detector + QC Assertions"}
+        ],
+        "readiness": [
+            {"pillar": "Deterministic Biostats", "status": "2X2 ROR / PRR", "detail": "`detector.py` computes exact 2×2 contingency Reporting Odds Ratio (`ROR = 86.28`) & PRR in Python—zero LLM arithmetic."},
+            {"pillar": "Numeric Allowlist Guard", "status": "0 HALLUCINATION", "detail": "QC agent enforces a strict numeric allowlist against narrative drafts so fabricated p-values or counts cannot pass."},
+            {"pillar": "Multi-Agent QC Feedback", "status": "97–100% SCORE", "detail": "Iterative critique loop converges drug safety dossiers (`MONTELUKAST`, `METFORMIN`, `ATORVASTATIN`) to `97–100%` QC."},
+            {"pillar": "Mechanistic Grounding", "status": "PUBMED + FAERS", "detail": "`pharma_tools.py` pairs openFDA FAERS event tables with PubMed biological plausibility retrieval."},
+            {"pillar": "ICH E2B(R3) Audit Trails", "status": "JSONL LINEAGE", "detail": "`audit_logger.py` persists complete pharmacovigilance inspection traces (`data/audit_logs/*.json`)."},
+            {"pillar": "Offline Verification CI", "status": "13/13 PASS", "detail": "GitHub Actions verifies 2×2 contingency math, allowlist rejection, and CLI workflows offline."}
+        ],
+        "happyPath": [
+            "User submits target drug (`METFORMIN`); `detector.py` builds 2×2 FAERS contingency counts across `21.05M` reports.",
+            "Disproportionality engine computes exact `ROR`, `PRR`, and 95% confidence bounds deterministically in Python.",
+            "Synthesis agent drafts safety brief grounded in PubMed mechanisms; QC agent verifies every numeric claim via allowlist.",
+            "`audit_logger.py` writes timestamped pharmacovigilance audit record (`QC 97–100%`)."
+        ],
+        "failurePath": [
+            "Any narrative sentence citing an unverified count or ROR outside the Python allowlist is rejected and returned for rewrite.",
+            "Sparse/zero-cell drug-event pairs trigger Haldane-Anscombe smoothing checks cleanly without division-by-zero."
+        ],
+        "features": [
+            {"cat": "Biostatistical Engine", "title": "Deterministic 2×2 FAERS Disproportionality Calculator", "desc": "Computes exact ROR, PRR, chi-square, and confidence intervals across `21.05M` FAERS safety reports.", "files": ["src/vigilantrx/detector.py", "data/faers_signal_detection_dataset.csv"]},
+            {"cat": "Pharmacology Tools", "title": "openFDA FAERS & PubMed Plausibility Connectors", "desc": "Queries drug-event pairs and retrieves mechanistic pharmacology context cleanly.", "files": ["src/vigilantrx/pharma_tools.py", "docs/BENCHMARK_REPORT.md"]},
+            {"cat": "Anti-Hallucination QC", "title": "Numeric Allowlist & QC Convergence Loop", "desc": "Verifies every number in LLM-generated ICH E2B(R3) safety narratives against ground-truth Python stats.", "files": ["src/vigilantrx/audit_logger.py", "data/audit_logs/audit_20261223_113126_METFORMIN.json"]},
+            {"cat": "Empirical Plots", "title": "FAERS ROR Forest Plot & QC Convergence Charts", "desc": "Documents multi-drug signal detection and iterative QC score progression (`97–100%`).", "files": ["docs/images/faers_ror_forest_plot.png", "docs/images/qc_feedback_convergence.png"]},
+            {"cat": "CLI & Reproducibility", "title": "`vigilantrx` Safety Signal CLI", "desc": "Exposes reproducible drug-signal screening and audit log export commands.", "files": ["src/vigilantrx/cli.py", "pyproject.toml"]},
+            {"cat": "Continuous Verification", "title": "13-Gate Offline Pytest Suite", "desc": "Validates 2×2 contingency math, numeric allowlist guards, and audit logging in CI.", "files": ["tests/test_signal_detector.py", ".github/workflows/ci.yml"]}
+        ],
+        "adrs": [
+            {"decision": "ADR-001 · Pure-Python 2×2 Disproportionality vs. LLM Math", "naive": "Asking an LLM to calculate Reporting Odds Ratios from raw contingency tables.", "prod": "Computing ROR/PRR in Python and restricting the LLM to clinical synthesis + mechanistic explanation."},
+            {"decision": "ADR-002 · Numeric Allowlist Critic Gate on Safety Narratives", "naive": "Accepting raw LLM pharmacovigilance summaries unverified.", "prod": "Allowlist gate compares every numeric token in the draft against computed stats, preventing fabricated counts."},
+            {"decision": "ADR-003 · Iterative QC Loop (`97–100%`) Before Archival", "naive": "Single-pass report generation with inconsistent E2B(R3) structure.", "prod": "Critic feedback loop enforces schema completeness and deterministic evidence citations."},
+            {"decision": "ADR-004 · Per-Drug Timestamped Audit Logs", "naive": "Ephemeral stdout-only pharmacovigilance runs.", "prod": "Persists immutable JSON audit artifacts for every screened drug (`MONTELUKAST`, `METFORMIN`, `ATORVASTATIN`)."}
+        ],
+        "ciGates": "GitHub Actions (`ci.yml`) executes all `13/13` offline `pytest` gates across `test_signal_detector.py`."
+    },
+    "finbert-sentiment-mlops-service": {
+        "kicker": "FINTECH MLOPS CASE STUDY · DVC + MLFLOW + DRIFT GATES",
+        "tagline": "Real-Time Financial Headline Sentiment MLOps Service (`FinBERT`) Featuring DVC Data Lineage, Gated MLflow `@production` Promotion, FastAPI + Prometheus Telemetry, Deepchecks NLP Drift & AWS ECS CI/CD",
+        "hfSandboxTab": False,
+        "kpis": [
+            {"val": "DVC + MLflow", "lbl": "Reproducible Lineage", "sub": "Gated @production Promotion"},
+            {"val": "Deepchecks", "lbl": "Automated NLP Drift", "sub": "Pre-Deploy CI Quality Gate"},
+            {"val": "FastAPI + Prom", "lbl": "Real-Time Telemetry", "sub": "Latency & Confidence Metrics"},
+            {"val": "ECS CI/CD", "lbl": "Containerized Serving", "sub": "Docker + Locust Load Verified"}
+        ],
+        "readiness": [
+            {"pillar": "DVC Data Versioning", "status": "DVC.LOCK", "detail": "`dvc.yaml` + `dvc.lock` pin raw/cleaned financial headline splits and training parameters reproducibly."},
+            {"pillar": "Gated Model Promotion", "status": "MLFLOW @PROD", "detail": "`scripts/promote.py` promotes `FinBERT` checkpoints to `@production` only after beating baseline F1 gates."},
+            {"pillar": "NLP Drift Prevention", "status": "DEEPCHECKS", "detail": "`scripts/run_deepchecks.py` inspects train-vs-stream headline drift and label integrity before release."},
+            {"pillar": "FastAPI + Prometheus", "status": "OTEL / PROM", "detail": "`app/main.py` exposes sentiment predictions alongside live Prometheus request latency & confidence histograms."},
+            {"pillar": "Load & Smoke Tested", "status": "LOCUST + CI", "detail": "`locustfile.py` & `smoke_test.py` validate concurrency SLAs inside Docker Compose before ECS rollout."},
+            {"pillar": "Automated CI/CD", "status": "VERIFIED CI/CD", "detail": "GitHub Actions runs `test_api.py` unit gates and builds production containers on every push."}
+        ],
+        "happyPath": [
+            "`load_data.py` & `clean_data.py` ingest and normalize financial news headlines via `dvc.yaml`.",
+            "`evaluate.py` & `run_deepchecks.py` validate F1 and NLP drift against `test.csv` and `stream.csv`.",
+            "`promote.py` tags qualifying model runs `@production` in MLflow Model Registry.",
+            "`app/main.py` serves low-latency FastAPI sentiment classifications with live Prometheus scraping."
+        ],
+        "failurePath": [
+            "Candidate model failing `promote.py` F1 threshold is blocked from `@production` alias assignment.",
+            "Malformed or drifted streaming headline batches trigger Deepchecks failure before ECS deployment."
+        ],
+        "features": [
+            {"cat": "Reproducible DAG", "title": "DVC Pipeline & Parameterized Data Cleaning", "desc": "Tracks dataset splits (`train.csv`, `test.csv`, `stream.csv`) and hyperparameters deterministically.", "files": ["dvc.yaml", "dvc.lock", "params.yaml", "scripts/clean_data.py"]},
+            {"cat": "Gated Registry", "title": "MLflow `@production` Promotion Gate", "desc": "Separates experiment evaluation from production promotion via deterministic metric comparisons.", "files": ["scripts/evaluate.py", "scripts/promote.py"]},
+            {"cat": "NLP Drift & QA", "title": "Deepchecks Financial Text Drift Monitoring", "desc": "Detects vocabulary/confidence shifts between historical training headlines and live news streams.", "files": ["scripts/run_deepchecks.py", "monitoring/stream.py"]},
+            {"cat": "Serving & Telemetry", "title": "FastAPI Inference Service & Prometheus Metrics", "desc": "Serves FinBERT sentiment predictions with `/metrics` latency and confidence instrumentation.", "files": ["app/main.py", "app/utils.py", "prometheus.yml"]},
+            {"cat": "Container & Load", "title": "Docker Compose & Locust Load Harness", "desc": "Packages API + Prometheus cleanly and validates concurrency behavior via automated load/smoke tests.", "files": ["Dockerfile", "docker-compose.yml", "scripts/locustfile.py", "scripts/smoke_test.py"]},
+            {"cat": "Continuous Delivery", "title": "GitHub Actions CI/CD Workflow", "desc": "Executes `tests/test_api.py` and ECS deployment pipeline checks on push.", "files": ["tests/test_api.py", ".github/workflows/ci-cd.yml"]}
+        ],
+        "adrs": [
+            {"decision": "ADR-001 · Gated MLflow Alias Promotion vs. Auto-Deploy Latest", "naive": "Pushing every retrained FinBERT checkpoint straight to serving.", "prod": "`promote.py` enforces holdout F1 + Deepchecks drift gates before flipping `@production`."},
+            {"decision": "ADR-002 · DVC + `params.yaml` Lineage vs. Ad-Hoc CSV Scripts", "naive": "Untracked local notebooks overwriting training CSVs.", "prod": "`dvc.yaml` + `dvc.lock` guarantee byte-reproducible training & evaluation splits."},
+            {"decision": "ADR-003 · Embedded Prometheus Confidence Histograms", "naive": "Monitoring only HTTP 200 status codes on NLP APIs.", "prod": "Tracks prediction confidence distributions to catch silent market-regime drift early."},
+            {"decision": "ADR-004 · Pre-Deploy Locust + Smoke Verification", "naive": "Discovering OOM or slow tokenization only after production ECS rollout.", "prod": "Validates container startup, `/metrics`, and concurrency in Docker Compose before deploy."}
+        ],
+        "ciGates": "GitHub Actions (`ci-cd.yml`) executes `pytest tests/test_api.py` and Docker/ECS build verification."
     }
 }
 
@@ -1123,9 +1255,17 @@ def build_flagship_html(
         </figure>
         """
 
-    rem_gallery = [g for g in sys_obj.get("gallery", []) if g["url"] != sys_obj.get("primaryImage")]
+    rem_gallery = []
+    for g in sys_obj.get("gallery", []):
+        g_url = g["url"] if isinstance(g, dict) else str(g)
+        g_cap = g.get("caption", Path(g_url).stem.replace("_", " ").replace("-", " ")) if isinstance(g, dict) else Path(g_url).stem.replace(f"{slug}-", "").replace("_", " ").replace("-", " ").title()
+        if g_url != sys_obj.get("primaryImage"):
+            rem_gallery.append({"url": g_url, "caption": g_cap})
     if not rem_gallery:
-        rem_gallery = sys_obj.get("gallery", [])
+        for g in sys_obj.get("gallery", []):
+            g_url = g["url"] if isinstance(g, dict) else str(g)
+            g_cap = g.get("caption", slug) if isinstance(g, dict) else Path(g_url).stem.replace("-", " ").title()
+            rem_gallery.append({"url": g_url, "caption": g_cap})
 
     gallery_html = "\n".join(
         f"""
@@ -1219,9 +1359,11 @@ def build_flagship_html(
 
     quickstart = sys_obj.get("quickStart") or f"git clone {repo_url}.git\ncd {slug}"
 
+    ci_obj = sys_obj.get("ci")
+    ci_url = ci_obj["url"] if isinstance(ci_obj, dict) else f"{repo_url}/actions"
     ci_badge_html = (
-        f'<a href="{esc(sys_obj["ci"]["url"])}" target="_blank" rel="noopener" class="pill pill-ci mono">✓ GitHub Actions CI Passing ↗</a>'
-        if sys_obj.get("ci")
+        f'<a href="{esc(ci_url)}" target="_blank" rel="noopener" class="pill pill-ci mono">✓ GitHub Actions CI Passing ↗</a>'
+        if ci_obj
         else '<span class="pill pill-ci mono">✓ Verified v1.0 Release</span>'
     )
 
@@ -1283,16 +1425,16 @@ def build_flagship_html(
   <link rel="stylesheet" href="{root_prefix}/css/styles.css" />
   <link rel="stylesheet" href="{root_prefix}/css/case-study.css" />
 </head>
-<body data-default-view="{esc(default_view)}" data-slug="{esc(slug)}" data-proj-prefix="{esc(proj_prefix)}">
+<body data-default-view="{esc(default_view)}" data-slug="{esc(slug)}" data-proj-prefix="{esc(proj_prefix)}" data-root-prefix="{esc(root_prefix)}">
   <header class="site-header">
     <div class="container nav-inner">
       <div class="cs-breadcrumb">
-        <a href="{root_prefix}/" class="brand" style="gap:10px;">
+        <a href="{root_prefix}/" class="brand" style="gap:10px;" data-edition-back>
           <span class="brand-mark mono" style="width:32px;height:32px;font-size:0.8rem;">AK</span>
-          <span>Home</span>
+          <span>Portfolio</span>
         </a>
         <span>/</span>
-        <a href="{root_prefix}/portfolio/" class="mono">portfolio</a>
+        <a href="{root_prefix}/#systems" class="mono" id="csEditionCrumb" data-edition-back>systems</a>
         <span>/</span>
         <strong class="mono" style="color:var(--text-primary);">{esc(slug)}</strong>
       </div>
@@ -1413,8 +1555,7 @@ def build_flagship_html(
 
       <div class="cs-toc-links">
         <a href="{esc(repo_url)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" style="justify-content:center;">View Repository ↗</a>
-        <a href="{root_prefix}/#flagships" class="btn btn-ghost btn-sm" style="justify-content:center;">← Home &amp; {len(all_flagships)} Flagships</a>
-        <a href="{root_prefix}/portfolio/" class="btn btn-ghost btn-sm" style="justify-content:center;">Full Portfolio (37) →</a>
+        <a href="{root_prefix}/#systems" class="btn btn-ghost btn-sm" style="justify-content:center;" data-edition-back>← Back to Portfolio</a>
       </div>
     </aside>
 
@@ -1682,8 +1823,7 @@ def build_flagship_html(
         </div>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;">
-        <a href="{root_prefix}/" class="btn btn-ghost btn-sm">← Personal Home</a>
-        <a href="{root_prefix}/portfolio/" class="btn btn-secondary btn-sm">Full Portfolio (37 Systems) →</a>
+        <a href="{root_prefix}/#systems" class="btn btn-secondary btn-sm" data-edition-back>← Back to Portfolio</a>
         <a href="{esc(repo_url)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">GitHub Repository ↗</a>
         <a href="https://www.linkedin.com/in/kenseiamit/" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">LinkedIn ↗</a>
       </div>

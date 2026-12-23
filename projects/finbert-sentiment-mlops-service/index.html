@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinBERT Real-Time Sentiment MLOps Service — Production Architecture Case Study | Amit Kumar</title>
+  <meta name="description" content="Real-Time Financial Headline Sentiment MLOps Service (`FinBERT`) Featuring DVC Data Lineage, Gated MLflow `@production` Promotion, FastAPI + Prometheus Telemetry, Deepchecks NLP Drift &amp; AWS ECS CI/CD" />
+  <meta name="author" content="Amit Kumar" />
+  <link rel="canonical" href="https://kenseiamit.github.io/projects/finbert-sentiment-mlops-service/" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://kenseiamit.github.io/projects/finbert-sentiment-mlops-service/" />
+  <meta property="og:title" content="FinBERT Real-Time Sentiment MLOps Service — Production Architecture Case Study | Amit Kumar" />
+  <meta property="og:description" content="Real-Time Financial Headline Sentiment MLOps Service (`FinBERT`) Featuring DVC Data Lineage, Gated MLflow `@production` Promotion, FastAPI + Prometheus Telemetry, Deepchecks NLP Drift &amp; AWS ECS CI/CD" />
+  <meta property="og:image" content="https://kenseiamit.github.io/assets/og/finbert-sentiment-mlops-service.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="FinBERT Real-Time Sentiment MLOps Service — Production Architecture Case Study | Amit Kumar" />
+  <meta name="twitter:description" content="Real-Time Financial Headline Sentiment MLOps Service (`FinBERT`) Featuring DVC Data Lineage, Gated MLflow `@production` Promotion, FastAPI + Prometheus Telemetry, Deepchecks NLP Drift &amp; AWS ECS CI/CD" />
+  <meta name="twitter:image" content="https://kenseiamit.github.io/assets/og/finbert-sentiment-mlops-service.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../../css/styles.css" />
+  <link rel="stylesheet" href="../../css/case-study.css" />
+</head>
+<body data-default-view="tech" data-slug="finbert-sentiment-mlops-service" data-proj-prefix=".." data-root-prefix="../..">
+  <header class="site-header">
+    <div class="container nav-inner">
+      <div class="cs-breadcrumb">
+        <a href="../../" class="brand" style="gap:10px;" data-edition-back>
+          <span class="brand-mark mono" style="width:32px;height:32px;font-size:0.8rem;">AK</span>
+          <span>Portfolio</span>
+        </a>
+        <span>/</span>
+        <a href="../../#systems" class="mono" id="csEditionCrumb" data-edition-back>systems</a>
+        <span>/</span>
+        <strong class="mono" style="color:var(--text-primary);">finbert-sentiment-mlops-service</strong>
+      </div>
+
+      <div class="nav-actions">
+        <div class="cs-switcher">
+          <select id="flagshipSelect" class="cs-select mono" aria-label="Switch Flagship Case Study">
+            <option value="guarded-salesops-agent-runtime" >#1 · Guarded SalesOps Agent Runtime</option>
+<option value="rag-gateway-eval-cost-controls" >#2 · Production RAG Gateway &amp; Cost Controls</option>
+<option value="multi-agent-banking-system" >#3 · Multi-Agent Banking System (A2A + LangGraph)</option>
+<option value="voxcoach-multimodal-coaching-simulator" >#4 · VoxCoach: Multimodal Coaching &amp; Guardrail Simulator</option>
+<option value="pulmoscan-hardware-aware-onnx-radiology" >#5 · PulmoScan: Hardware-Aware Medical Vision &amp; FP16 ONNX</option>
+<option value="pulsewire-llm-inference-acceleration-engine" >#6 · PulseWire: LLM Inference Acceleration &amp; Speculative Engine</option>
+<option value="vericount-grpo-verifiable-reasoning-rl" >#7 · VeriCount: GRPO Verifiable-Reward Post-Training Engine</option>
+<option value="trace-aml-sar-compliance-engine" >#8 · TRACE: FinCEN AML &amp; SAR Compliance Engine</option>
+<option value="clinical-ai-governance-fairness-audit" >#9 · CarePulse: Clinical AI Governance &amp; EU AI Act Audit</option>
+          </select>
+        </div>
+        <button type="button" class="icon-btn" id="copyPageUrlBtn" title="Copy shareable link for active view">Share URL</button>
+        <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Toggle theme"><span id="themeIcon">☾</span></button>
+        <a href="https://github.com/kenseiAmit/finbert-sentiment-mlops-service" target="_blank" rel="noopener" class="btn btn-primary btn-sm">GitHub Repo ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="cs-hero">
+    <div class="container">
+      <div class="cs-badge-row">
+        <span class="cs-rank-pill mono" data-lens-block="tech" >FINTECH MLOPS CASE STUDY · DVC + MLFLOW + DRIFT GATES</span>
+        <span class="cs-rank-pill cs-rank-pill-biz mono" data-lens-block="business" hidden>BUSINESS VALUE &amp; ROI · GATED FINTECH MLOPS &amp; DRIFT SHIELD</span>
+        <a href="https://github.com/kenseiAmit/finbert-sentiment-mlops-service/actions/workflows/ci-cd.yml" target="_blank" rel="noopener" class="pill pill-ci mono">✓ GitHub Actions CI Passing ↗</a>
+        <span class="pill mono" style="background:var(--bg-subtle);border:1px solid var(--border-subtle);color:var(--text-secondary);">MIT License · Python</span>
+      </div>
+
+      <h1 class="cs-title">FinBERT Real-Time Sentiment MLOps Service</h1>
+      <p class="cs-subtitle" data-lens-block="tech" >Real-Time Financial Headline Sentiment MLOps Service (<code class="inline-code">FinBERT</code>) Featuring DVC Data Lineage, Gated MLflow <code class="inline-code">@production</code> Promotion, FastAPI + Prometheus Telemetry, Deepchecks NLP Drift &amp; AWS ECS CI/CD</p>
+      <p class="cs-subtitle cs-subtitle-biz" data-lens-block="business" hidden>Preventing Stale or Drifted Market Sentiment Models From Reaching Trading &amp; Risk APIs</p>
+
+      <div class="lens-tabs-bar" role="tablist" aria-label="Case Study Perspective">
+        <button
+          type="button"
+          role="tab"
+          aria-selected="true"
+          class="lens-tab-btn active"
+          data-switch-lens="tech"
+        >
+          <span class="lens-tab-icon">⚙</span>
+          <span>
+            <strong class="lens-tab-title">Technical Architecture &amp; Code</strong>
+            <small class="lens-tab-sub mono">Topology · 6 Source-Linked Features · ADRs · Traces</small>
+          </span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected="false"
+          class="lens-tab-btn lens-tab-biz "
+          data-switch-lens="business"
+        >
+          <span class="lens-tab-icon">📈</span>
+          <span>
+            <strong class="lens-tab-title">Business Value &amp; Unit Economics</strong>
+            <small class="lens-tab-sub mono">Feature → ROI Matrix · Interactive Simulator · Exec Brief</small>
+          </span>
+        </button>
+      </div>
+
+      <div class="hero-ctas" style="margin-bottom:18px;" data-lens-block="tech" >
+        <a href="https://github.com/kenseiAmit/finbert-sentiment-mlops-service" target="_blank" rel="noopener" class="btn btn-primary">Inspect Source Code on GitHub ↗</a>
+        
+        <button type="button" class="btn btn-secondary" data-switch-lens="business">View Business Value &amp; ROI →</button>
+        <a href="#features" class="btn btn-ghost">6 Production Features ↓</a>
+      </div>
+
+      <div class="hero-ctas" style="margin-bottom:18px;" data-lens-block="business" hidden>
+        <a href="#biz-matrix" class="btn btn-primary">Feature → Business Value Matrix ↓</a>
+        <a href="#biz-simulator" class="btn btn-secondary">Interactive ROI Simulator ↓</a>
+        
+        <button type="button" class="btn btn-ghost" data-switch-lens="tech">← Inspect Technical Architecture</button>
+      </div>
+
+      <div class="stack-row" style="margin-bottom:0;">
+        <span class="stack-chip mono">FinBERT</span><span class="stack-chip mono">MLflow</span><span class="stack-chip mono">DVC</span><span class="stack-chip mono">FastAPI</span><span class="stack-chip mono">Prometheus</span><span class="stack-chip mono">Deepchecks</span><span class="stack-chip mono">AWS ECS</span><span class="stack-chip mono">GitHub Actions</span>
+      </div>
+
+      <div class="cs-kpi-grid" data-lens-block="tech" >
+        
+        <div class="cs-kpi-card">
+          <div class="cs-kpi-val mono">DVC + MLflow</div>
+          <div class="cs-kpi-lbl">Reproducible Lineage</div>
+          <div class="cs-kpi-sub mono">Gated @production Promotion</div>
+        </div>
+        
+
+        <div class="cs-kpi-card">
+          <div class="cs-kpi-val mono">Deepchecks</div>
+          <div class="cs-kpi-lbl">Automated NLP Drift</div>
+          <div class="cs-kpi-sub mono">Pre-Deploy CI Quality Gate</div>
+        </div>
+        
+
+        <div class="cs-kpi-card">
+          <div class="cs-kpi-val mono">FastAPI + Prom</div>
+          <div class="cs-kpi-lbl">Real-Time Telemetry</div>
+          <div class="cs-kpi-sub mono">Latency &amp; Confidence Metrics</div>
+        </div>
+        
+
+        <div class="cs-kpi-card">
+          <div class="cs-kpi-val mono">ECS CI/CD</div>
+          <div class="cs-kpi-lbl">Containerized Serving</div>
+          <div class="cs-kpi-sub mono">Docker + Locust Load Verified</div>
+        </div>
+        
+      </div>
+
+      <div class="cs-kpi-grid" data-lens-block="business" hidden>
+        
+        <div class="cs-kpi-card biz-kpi-card">
+          <div class="cs-kpi-val mono">0 Bad Deploys</div>
+          <div class="cs-kpi-lbl">MLflow @prod Gating</div>
+          <div class="cs-kpi-sub mono">Blocks Sub-Baseline Models</div>
+        </div>
+        
+
+        <div class="cs-kpi-card biz-kpi-card">
+          <div class="cs-kpi-val mono">Deepchecks</div>
+          <div class="cs-kpi-lbl">Pre-Release Drift Gate</div>
+          <div class="cs-kpi-sub mono">Catches Regime Vocabulary Shift</div>
+        </div>
+        
+
+        <div class="cs-kpi-card biz-kpi-card">
+          <div class="cs-kpi-val mono">DVC.lock</div>
+          <div class="cs-kpi-lbl">Byte-Exact Lineage</div>
+          <div class="cs-kpi-sub mono">Reproducible Headline Splits</div>
+        </div>
+        
+
+        <div class="cs-kpi-card biz-kpi-card">
+          <div class="cs-kpi-val mono">Prom + Locust</div>
+          <div class="cs-kpi-lbl">SLA &amp; Load Verified</div>
+          <div class="cs-kpi-sub mono">ECS Fargate Ready Container</div>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <div class="container cs-layout">
+    <aside class="cs-toc" aria-label="Case Study Sections">
+      <div class="toc-lens-mini mono">
+        <button type="button" class="toc-lens-chip active" data-switch-lens="tech">⚙ Tech</button>
+        <button type="button" class="toc-lens-chip " data-switch-lens="business">📈 Business</button>
+      </div>
+
+      <div data-lens-block="tech" >
+        <div class="cs-toc-title mono">Technical Sections</div>
+        <nav class="cs-toc-nav" data-toc-nav="tech">
+          <a href="#readiness" class="active">01 · Production Readiness</a>
+          <a href="#topology">02 · Topology &amp; Lifecycles</a>
+          <a href="#features">03 · Technical Features (6)</a>
+          <a href="#adrs">04 · Architectural Decisions</a>
+          <a href="#telemetry">05 · Telemetry &amp; Traces</a>
+          <a href="#runbook">06 · Quick Start &amp; CI Gates</a>
+        </nav>
+      </div>
+
+      <div data-lens-block="business" hidden>
+        <div class="cs-toc-title mono">Business &amp; ROI Sections</div>
+        <nav class="cs-toc-nav" data-toc-nav="business">
+          <a href="#biz-summary" class="active">01 · Executive Value Brief</a>
+          <a href="#biz-problem">02 · Pilot Trap vs. Production</a>
+          <a href="#biz-matrix">03 · Feature → Value Matrix</a>
+          <a href="#biz-flow">04 · Value-Chain Flow</a>
+          <a href="#biz-simulator">05 · Unit-Economics Simulator</a>
+          <a href="#biz-stakeholders">06 · Stakeholder Sign-Off</a>
+        </nav>
+      </div>
+
+      <div class="cs-toc-links">
+        <a href="https://github.com/kenseiAmit/finbert-sentiment-mlops-service" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" style="justify-content:center;">View Repository ↗</a>
+        <a href="../../#systems" class="btn btn-ghost btn-sm" style="justify-content:center;" data-edition-back>← Back to Portfolio</a>
+      </div>
+    </aside>
+
+    <main class="cs-main" data-lens-panel="tech" >
+      <!-- 01. Production Readiness Scorecard -->
+      <section class="cs-section" id="readiness">
+        <div class="cs-sec-hdr">
+          <div class="cs-sec-kicker mono">01 · Production Engineering Scorecard</div>
+          <h2 class="cs-sec-title">Six-Pillar Production Readiness Matrix</h2>
+          <p class="cs-sec-desc">How this system enforces security, observability, fault isolation, unit economics, and automated verification beyond notebook prototypes.</p>
+        </div>
+        <div class="readiness-grid">
+          
+        <div class="readiness-card">
+          <div class="readiness-top">
+            <span class="readiness-pillar mono">DVC Data Versioning</span>
+            <span class="readiness-status mono">✓ DVC.LOCK</span>
+          </div>
+          <p class="readiness-detail"><code class="inline-code">dvc.yaml</code> + <code class="inline-code">dvc.lock</code> pin raw/cleaned financial headline splits and training parameters reproducibly.</p>
+        </div>
+        
+
+        <div class="readiness-card">
+          <div class="readiness-top">
+            <span class="readiness-pillar mono">Gated Model Promotion</span>
+            <span class="readiness-status mono">✓ MLFLOW @PROD</span>
+          </div>
+          <p class="readiness-detail"><code class="inline-code">scripts/promote.py</code> promotes <code class="inline-code">FinBERT</code> checkpoints to <code class="inline-code">@production</code> only after beating baseline F1 gates.</p>
+        </div>
+        
+
+        <div class="readiness-card">
+          <div class="readiness-top">
+            <span class="readiness-pillar mono">NLP Drift Prevention</span>
+            <span class="readiness-status mono">✓ DEEPCHECKS</span>
+          </div>
+          <p class="readiness-detail"><code class="inline-code">scripts/run_deepchecks.py</code> inspects train-vs-stream headline drift and label integrity before release.</p>
+        </div>
+        
+
+        <div class="readiness-card">
+          <div class="readiness-top">
+            <span class="readiness-pillar mono">FastAPI + Prometheus</span>
+            <span class="readiness-status mono">✓ OTEL / PROM</span>
+          </div>
+          <p class="readiness-detail"><code class="inline-code">app/main.py</code> exposes sentiment predictions alongside live Prometheus request latency &amp; confidence histograms.</p>
+        </div>
+        
+
+        <div class="readiness-card">
+          <div class="readiness-top">
+            <span class="readiness-pillar mono">Load &amp; Smoke Tested</span>
+            <span class="readiness-status mono">✓ LOCUST + CI</span>
+          </div>
+          <p class="readiness-detail"><code class="inline-code">locustfile.py</code> &amp; <code class="inline-code">smoke_test.py</code> validate concurrency SLAs inside Docker Compose before ECS rollout.</p>
+        </div>
+        
+
+        <div class="readiness-card">
+          <div class="readiness-top">
+            <span class="readiness-pillar mono">Automated CI/CD</span>
+            <span class="readiness-status mono">✓ VERIFIED CI/CD</span>
+          </div>
+          <p class="readiness-detail">GitHub Actions runs <code class="inline-code">test_api.py</code> unit gates and builds production containers on every push.</p>
+        </div>
+        
+        </div>
+      </section>
+
+      <!-- 02. System Architecture Topology & Lifecycles -->
+      <section class="cs-section" id="topology">
+        <div class="cs-sec-hdr">
+          <div class="cs-sec-kicker mono">02 · Architecture &amp; Control Flow</div>
+          <h2 class="cs-sec-title">System Topology &amp; Failure-Mode Lifecycles</h2>
+          <p class="cs-sec-desc">End-to-end execution graph paired with nominal request flow and adversarial / degraded fault-handling paths.</p>
+        </div>
+
+        
+        <figure class="gallery-figure" style="margin-bottom:22px;">
+          <a href="../../assets/telemetry/finbert-sentiment-mlops-service.png" target="_blank" rel="noopener">
+            <img src="../../assets/telemetry/finbert-sentiment-mlops-service.png" alt="FinBERT Real-Time Sentiment MLOps Service Enterprise Cloud Architecture Blueprint" style="width:100%;display:block;" />
+          </a>
+          <figcaption class="gallery-caption mono">Enterprise Cloud Architecture Blueprint · finbert-sentiment-mlops-service (Click for 2960×1760 Retina ↗)</figcaption>
+        </figure>
+        
+
+        
+        <div class="mermaid-stage" data-mermaid-src="flowchart LR
+    A[&quot;Bluesky Market Stream&lt;br/&gt;(500 raw -&gt; 444 clean)&quot;] --&gt; B[&quot;DVC Pipeline&lt;br/&gt;(dvc.yaml + dvc.lock)&quot;]
+    B --&gt; C[&quot;MLflow Registry Gate&lt;br/&gt;(f1_weighted &gt;= 0.56 -&gt; @production)&quot;]
+    C --&gt; D[&quot;FastAPI + Prometheus&lt;br/&gt;(/predict, /predict/batch, /metrics)&quot;]
+    B --&gt; E[&quot;GitHub Actions CI&lt;br/&gt;(Ruff + Pytest + Deepchecks NLP)&quot;]
+    E --&gt; F[&quot;AWS ECR Build -&gt; ECS Fargate&quot;]
+    D --&gt; G[&quot;Sliding-Window Monitor (50 msgs)&lt;br/&gt;(monitoring/stream.py -&gt; MLflow)&quot;]">
+          <pre class="mono" style="text-align:left;font-size:0.78rem;color:var(--text-muted);overflow:auto;">flowchart LR
+    A[&quot;Bluesky Market Stream&lt;br/&gt;(500 raw -&gt; 444 clean)&quot;] --&gt; B[&quot;DVC Pipeline&lt;br/&gt;(dvc.yaml + dvc.lock)&quot;]
+    B --&gt; C[&quot;MLflow Registry Gate&lt;br/&gt;(f1_weighted &gt;= 0.56 -&gt; @production)&quot;]
+    C --&gt; D[&quot;FastAPI + Prometheus&lt;br/&gt;(/predict, /predict/batch, /metrics)&quot;]
+    B --&gt; E[&quot;GitHub Actions CI&lt;br/&gt;(Ruff + Pytest + Deepchecks NLP)&quot;]
+    E --&gt; F[&quot;AWS ECR Build -&gt; ECS Fargate&quot;]
+    D --&gt; G[&quot;Sliding-Window Monitor (50 msgs)&lt;br/&gt;(monitoring/stream.py -&gt; MLflow)&quot;]</pre>
+        </div>
+        
+
+        <div class="lifecycle-grid">
+          <div class="lifecycle-box happy">
+            <h4 class="mono" style="color:var(--accent-emerald);">✓ Nominal Production Request Path</h4>
+            <ol class="lifecycle-list">
+              <li><code class="inline-code">load_data.py</code> &amp; <code class="inline-code">clean_data.py</code> ingest and normalize financial news headlines via <code class="inline-code">dvc.yaml</code>.</li>
+<li><code class="inline-code">evaluate.py</code> &amp; <code class="inline-code">run_deepchecks.py</code> validate F1 and NLP drift against <code class="inline-code">test.csv</code> and <code class="inline-code">stream.csv</code>.</li>
+<li><code class="inline-code">promote.py</code> tags qualifying model runs <code class="inline-code">@production</code> in MLflow Model Registry.</li>
+<li><code class="inline-code">app/main.py</code> serves low-latency FastAPI sentiment classifications with live Prometheus scraping.</li>
+            </ol>
+          </div>
+          <div class="lifecycle-box adversarial">
+            <h4 class="mono" style="color:var(--accent-red);">✕ Adversarial, Policy &amp; Fault-Handling Paths</h4>
+            <ul class="lifecycle-list">
+              <li>Candidate model failing <code class="inline-code">promote.py</code> F1 threshold is blocked from <code class="inline-code">@production</code> alias assignment.</li>
+<li>Malformed or drifted streaming headline batches trigger Deepchecks failure before ECS deployment.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03. Production-Ready Technical Features -->
+      <section class="cs-section" id="features">
+        <div class="cs-sec-hdr">
+          <div class="cs-sec-kicker mono">03 · Code-Grounded Implementation</div>
+          <h2 class="cs-sec-title">Production-Ready Technical Features</h2>
+          <p class="cs-sec-desc">Every capability below links directly to the verified source module, policy configuration, or CI workflow in <code class="inline-code">kenseiAmit/finbert-sentiment-mlops-service</code>.</p>
+        </div>
+        <div class="features-grid">
+          
+        <article class="feature-card">
+          <span class="feature-cat mono">Reproducible DAG</span>
+          <h3>DVC Pipeline &amp; Parameterized Data Cleaning</h3>
+          <p>Tracks dataset splits (<code class="inline-code">train.csv</code>, <code class="inline-code">test.csv</code>, <code class="inline-code">stream.csv</code>) and hyperparameters deterministically.</p>
+          <div class="source-links mono">
+            <a href="https://github.com/kenseiAmit/finbert-sentiment-mlops-service/blob/main/dvc.yaml" target="_blank" rel="noopener" class="source-pill" title="View dvc.yaml on GitHub"><span>📄 dvc.yaml</span><span>↗</span></a><a href="https://github.com/kenseiAmit/finbert-sentiment-mlops-service/blob/main/dvc.lock" target="_blank" rel="noopener" class="source-pill" title="View dvc.lock on GitHub"><span>📄 dvc.lock</span><span>↗</span></a><a href="https://github.com/kenseiAmit/finbert-sentiment-mlops-service/blob/main/params.yaml" target="_blank" rel="noopener" class="source-pill" title="View params.yaml on GitHub"><span>📄 params.yaml</span><span>↗</span></a><a href="https://github.com/kenseiAmit/finbert-sentiment-mlops-service/blob/main/scripts/clean_data.py" target="_blank" rel="noopener" class="source-pill" title="View scripts/clean_data.py on GitHub"><span>📄 scripts/clean_data.py</span><span>↗</span></a>
+          </div>
+        </article>
+        
+
+        <article class="feature-card">
+          <span class="feature-cat mono">Gated Registry</span>
+          <h3>MLflow <code class="inline-code">@production</code> Promotion Gate</h3>
+          <p>Separates experiment evaluation from production promotion via deterministic metric comparisons.</p>
+          <div class="source-links mono">
+            <a href="https://github.com/kenseiAmit/finbert-sentiment-mlops-service/blob/main/scripts/evaluate.py" target="_blank" rel="noopener" class="source-pill" title="View scripts/evaluate.py on GitHub"><span>📄 scripts/evaluate.py</span><span>↗</span></a><a href="https://github.com/kenseiAmit/finbert-sentiment-mlops-service/blob/main/scripts/promote.py" target="_blank" rel="noopener" class="source-pill" title="View scripts/promote.py on GitHub"><span>📄 scripts/promote.py</span><span>↗</span></a>
+          </div>
+        </article>
+        
+
+        <article class="feature-card">
+          <span class="feature-cat mono">NLP Drift &amp; QA</span>
+          <h3>Deepchecks Financial Text Drift Monitoring</h3>
+          <p>Detects vocabulary/confidence shifts between historical training headlines and live news streams.</p>
+          <div class="source-links mono">
+            <a href="https://github.com/kenseiAmit/finbert-sentiment-mlops-service/blob/main/scripts/run_deepchecks.py" target="_blank" rel="noopener" class="source-pill" title="View scripts/run_deepchecks.py on GitHub"><span>📄 scripts/run_deepchecks.py</span><span>↗</span></a><a href="https://github.com/kenseiAmit/finbert-sentiment-mlops-service/blob/main/monitoring/stream.py" target="_blank" rel="noopener" class="source-pill" title="View monitoring/stream.py on GitHub"><span>📄 monitoring/stream.py</span><span>↗</span></a>
+          </div>
+        </article>
+        
+
+        <article class="feature-card">
+          <span class="feature-cat mono">Serving &amp; Telemetry</span>
+          <h3>FastAPI Inference Service &amp; Prometheus Metrics</h3>
+          <p>Serves FinBERT sentiment predictions with <code class="inline-code">/metrics</code> latency and confidence instrumentation.</p>
+          <div class="source-links mono">
+            <a href="https://github.com/kenseiAmit/finbert-sentiment-mlops-service/blob/main/app/main.py" target="_blank" rel="noopener" class="source-pill" title="View app/main.py on GitHub"><span>📄 app/main.py</span><span>↗</span></a><a href="https://github.com/kenseiAmit/finbert-sentiment-mlops-service/blob/main/app/utils.py" target="_blank" rel="noopener" class="source-pill" title="View app/utils.py on GitHub"><span>📄 app/utils.py</span><span>↗</span></a><a href="https://github.com/kenseiAmit/finbert-sentiment-mlops-service/blob/main/prometheus.yml" target="_blank" rel="noopener" class="source-pill" title="View prometheus.yml on GitHub"><span>📄 prometheus.yml</span><span>↗</span></a>
+          </div>
+        </article>
+        
+
+        <article class="feature-card">
+          <span class="feature-cat mono">Container &amp; Load</span>
+          <h3>Docker Compose &amp; Locust Load Harness</h3>
+          <p>Packages API + Prometheus cleanly and validates concurrency behavior via automated load/smoke tests.</p>
+          <div class="source-links mono">
+            <a href="https://github.com/kenseiAmit/finbert-sentiment-mlops-service/blob/main/Dockerfile" target="_blank" rel="noopener" class="source-pill" title="View Dockerfile on GitHub"><span>📄 Dockerfile</span><span>↗</span></a><a href="https://github.com/kenseiAmit/finbert-sentiment-mlops-service/blob/main/docker-compose.yml" target="_blank" rel="noopener" class="source-pill" title="View docker-compose.yml on GitHub"><span>📄 docker-compose.yml</span><span>↗</span></a><a href="https://github.com/kenseiAmit/finbert-sentiment-mlops-service/blob/main/scripts/locustfile.py" target="_blank" rel="noopener" class="source-pill" title="View scripts/locustfile.py on GitHub"><span>📄 scripts/locustfile.py</span><span>↗</span></a><a href="https://github.com/kenseiAmit/finbert-sentiment-mlops-service/blob/main/scripts/smoke_test.py" target="_blank" rel="noopener" class="source-pill" title="View scripts/smoke_test.py on GitHub"><span>📄 scripts/smoke_test.py</span><span>↗</span></a>
+          </div>
+        </article>
+        
+
+        <article class="feature-card">
+          <span class="feature-cat mono">Continuous Delivery</span>
+          <h3>GitHub Actions CI/CD Workflow</h3>
+          <p>Executes <code class="inline-code">tests/test_api.py</code> and ECS deployment pipeline checks on push.</p>
+          <div class="source-links mono">
+            <a href="https://github.com/kenseiAmit/finbert-sentiment-mlops-service/blob/main/tests/test_api.py" target="_blank" rel="noopener" class="source-pill" title="View tests/test_api.py on GitHub"><span>📄 tests/test_api.py</span><span>↗</span></a><a href="https://github.com/kenseiAmit/finbert-sentiment-mlops-service/blob/main/.github/workflows/ci-cd.yml" target="_blank" rel="noopener" class="source-pill" title="View .github/workflows/ci-cd.yml on GitHub"><span>📄 .github/workflows/ci-cd.yml</span><span>↗</span></a>
+          </div>
+        </article>
+        
+        </div>
+      </section>
+
+      <!-- 04. Architecture Decision Records -->
+      <section class="cs-section" id="adrs">
+        <div class="cs-sec-hdr">
+          <div class="cs-sec-kicker mono">04 · Engineering Trade-Offs (ADRs)</div>
+          <h2 class="cs-sec-title">Why This Architecture Over Naive Prototypes?</h2>
+          <p class="cs-sec-desc">Key architectural decisions balancing determinism, latency, cost, privacy, and operational maintainability.</p>
+        </div>
+        <div class="adr-wrap">
+          <table class="adr-table">
+            <thead>
+              <tr>
+                <th>Architectural Decision</th>
+                <th>Naive Prototype Anti-Pattern</th>
+                <th>Production Engineering Choice &amp; Outcome</th>
+              </tr>
+            </thead>
+            <tbody>
+              
+        <tr>
+          <td class="mono" style="font-weight:700;min-width:210px;">ADR-001 · Gated MLflow Alias Promotion vs. Auto-Deploy Latest</td>
+          <td class="adr-anti">Pushing every retrained FinBERT checkpoint straight to serving.</td>
+          <td class="adr-prod"><code class="inline-code">promote.py</code> enforces holdout F1 + Deepchecks drift gates before flipping <code class="inline-code">@production</code>.</td>
+        </tr>
+        
+
+        <tr>
+          <td class="mono" style="font-weight:700;min-width:210px;">ADR-002 · DVC + <code class="inline-code">params.yaml</code> Lineage vs. Ad-Hoc CSV Scripts</td>
+          <td class="adr-anti">Untracked local notebooks overwriting training CSVs.</td>
+          <td class="adr-prod"><code class="inline-code">dvc.yaml</code> + <code class="inline-code">dvc.lock</code> guarantee byte-reproducible training &amp; evaluation splits.</td>
+        </tr>
+        
+
+        <tr>
+          <td class="mono" style="font-weight:700;min-width:210px;">ADR-003 · Embedded Prometheus Confidence Histograms</td>
+          <td class="adr-anti">Monitoring only HTTP 200 status codes on NLP APIs.</td>
+          <td class="adr-prod">Tracks prediction confidence distributions to catch silent market-regime drift early.</td>
+        </tr>
+        
+
+        <tr>
+          <td class="mono" style="font-weight:700;min-width:210px;">ADR-004 · Pre-Deploy Locust + Smoke Verification</td>
+          <td class="adr-anti">Discovering OOM or slow tokenization only after production ECS rollout.</td>
+          <td class="adr-prod">Validates container startup, <code class="inline-code">/metrics</code>, and concurrency in Docker Compose before deploy.</td>
+        </tr>
+        
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 05. Empirical Telemetry & Execution Traces -->
+      <section class="cs-section" id="telemetry">
+        <div class="cs-sec-hdr">
+          <div class="cs-sec-kicker mono">05 · Verified Execution Evidence</div>
+          <h2 class="cs-sec-title">Empirical Telemetry, Dashboards &amp; Runtime Traces</h2>
+          <p class="cs-sec-desc">Recorded execution traces, benchmark sweeps, and raw repository JSON artifacts.</p>
+        </div>
+
+        
+
+        <div class="gallery-grid">
+          
+        <figure class="gallery-figure">
+          <a href="https://raw.githubusercontent.com/kenseiAmit/finbert-sentiment-mlops-service/main/docs/images/finbert_pipeline_and_gates.png" target="_blank" rel="noopener">
+            <img src="https://raw.githubusercontent.com/kenseiAmit/finbert-sentiment-mlops-service/main/docs/images/finbert_pipeline_and_gates.png" alt="FinBERT Pipeline &amp; Quality Gates" loading="lazy" />
+          </a>
+          <figcaption class="gallery-caption mono">FinBERT Pipeline &amp; Quality Gates (Full-Res ↗)</figcaption>
+        </figure>
+        
+        </div>
+
+        
+        <div class="raw-json-panel" style="margin-top:20px;">
+          <div class="raw-json-bar mono">
+            <span>Verified Runtime Artifact · finbert-sentiment-mlops-service · AWS ECS CI/CD</span>
+            <button type="button" class="icon-btn mono" style="height:26px;font-size:0.72rem;" data-copy-target="traceJsonPre" data-copy-label="Copied verified JSON artifact">Copy JSON</button>
+          </div>
+          <pre class="raw-json-pre mono" id="traceJsonPre" style="max-height:300px;">{
+  &quot;pipeline&quot;: &quot;dvc.yaml&quot;,
+  &quot;deepchecks_drift&quot;: &quot;passed&quot;,
+  &quot;mlflow_alias&quot;: &quot;@production&quot;,
+  &quot;prometheus_endpoint&quot;: &quot;/metrics&quot;
+}</pre>
+        </div>
+        
+      </section>
+
+      <!-- 06. Runbook, Quick Start & CI Gates -->
+      <section class="cs-section" id="runbook">
+        <div class="cs-sec-hdr">
+          <div class="cs-sec-kicker mono">06 · Reproduction &amp; Verification Gates</div>
+          <h2 class="cs-sec-title">Local Quick Start &amp; Continuous Integration</h2>
+          <p class="cs-sec-desc">GitHub Actions (<code class="inline-code">ci-cd.yml</code>) executes <code class="inline-code">pytest tests/test_api.py</code> and Docker/ECS build verification.</p>
+        </div>
+
+        <div class="raw-json-panel">
+          <div class="raw-json-bar mono">
+            <span>Clone, Seed &amp; Run Verification Suite</span>
+            <button type="button" class="icon-btn mono" style="height:26px;font-size:0.72rem;" data-copy-target="qsPre" data-copy-label="Copied setup commands">Copy Commands</button>
+          </div>
+          <pre class="raw-json-pre mono" id="qsPre" style="max-height:280px;">python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+
+# Reproduce DVC data preparation &amp; cleaning pipeline
+dvc repro
+
+# Execute FastAPI unit &amp; integration test suite
+MODEL_SOURCE=huggingface HF_MODEL_ID=baptle/FinBERT_market_based pytest tests/ -v
+
+# Run Deepchecks NLP property &amp; prediction drift suite
+MODEL_SOURCE=huggingface HF_MODEL_ID=baptle/FinBERT_market_based python scripts/run_deepchecks.py
+
+# Launch complete FastAPI + MLflow + Prometheus stack
+docker compose up --build</pre>
+        </div>
+
+        <nav class="cs-pager" aria-label="Flagship Case Study Pagination">
+          <a href="../clinical-ai-governance-fairness-audit/" class="cs-pager-card">
+            <span class="cs-pager-dir mono">← Previous Flagship (#9)</span>
+            <span class="cs-pager-name">CarePulse: Clinical AI Governance &amp; EU AI Act Audit</span>
+          </a>
+          <a href="../guarded-salesops-agent-runtime/" class="cs-pager-card" style="text-align:right;">
+            <span class="cs-pager-dir mono">Next Flagship (#1) →</span>
+            <span class="cs-pager-name">Guarded SalesOps Agent Runtime</span>
+          </a>
+        </nav>
+      </section>
+    </main>
+
+    <main class="cs-main" data-lens-panel="business" hidden>
+      <!-- 01. Executive Value Summary -->
+      <section class="cs-section" id="biz-summary">
+        <div class="cs-sec-hdr">
+          <div class="cs-sec-kicker cs-kicker-emerald mono">01 · Executive Value Brief</div>
+          <h2 class="cs-sec-title">Commercial Thesis &amp; P&amp;L Impact</h2>
+        </div>
+        <div class="exec-brief-card">
+          <p class="exec-brief-copy">In capital-markets NLP, deploying an unvalidated sentiment model or letting market-regime vocabulary drift go unnoticed corrupts downstream alpha signals and risk alerts. FinBERT pairs DVC data reproducibility, MLflow <code class="inline-code">@production</code> metric gates, Deepchecks NLP drift checks, and Prometheus latency/confidence telemetry inside an ECS-ready CI/CD pipeline.</p>
+          <div class="exec-proof-bar mono">
+            <span>✓ 100% Grounded in Verified Repository Benchmarks</span>
+            <span>·</span>
+            <button type="button" class="link-btn mono" data-switch-lens="tech">Inspect Underlying Code &amp; Telemetry →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02. Pilot Trap vs Production Outcome -->
+      <section class="cs-section" id="biz-problem">
+        <div class="cs-sec-hdr">
+          <div class="cs-sec-kicker cs-kicker-emerald mono">02 · Commercial Risk vs. Production Unlock</div>
+          <h2 class="cs-sec-title">Why Prototype Pilots Stall — And How This Architecture Unblocks Launch</h2>
+          <p class="cs-sec-desc">Translating engineering guardrails, determinism, and cost controls into executive deployment readiness.</p>
+        </div>
+        <div class="lifecycle-grid">
+          <div class="lifecycle-box adversarial">
+            <h4 class="mono" style="color:var(--accent-red);">✕ Why Notebook-Trained Financial NLP Services Break in Live Markets</h4>
+            <ul class="lifecycle-list">
+              <li>Auto-deploying the newest checkpoint without metric/drift gates silently degrades live trading sentiment accuracy.</li>
+<li>Untracked CSV edits make it impossible to reproduce why yesterday&#x27;s model behaved differently from today&#x27;s.</li>
+<li>Standard HTTP 200 monitoring misses confidence collapse when new market events shift headline vocabulary.</li>
+            </ul>
+          </div>
+          <div class="lifecycle-box happy">
+            <h4 class="mono" style="color:var(--accent-emerald);">✓ Commercial Outcomes Delivered by This Architecture</h4>
+            <ul class="lifecycle-list">
+              <li><code class="inline-code">promote.py</code> + <code class="inline-code">run_deepchecks.py</code> block regressions and drifted splits before <code class="inline-code">@production</code> promotion.</li>
+<li><code class="inline-code">dvc.yaml</code> + <code class="inline-code">dvc.lock</code> guarantee full data-to-checkpoint auditability for model risk teams.</li>
+<li>Prometheus <code class="inline-code">/metrics</code> exposes real-time inference latency and confidence histograms alongside Locust load verification.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03. 1:1 Production Feature -> Business Value Traceability Matrix -->
+      <section class="cs-section" id="biz-matrix">
+        <div class="cs-sec-hdr">
+          <div class="cs-sec-kicker cs-kicker-emerald mono">03 · 1:1 Feature-to-Value Traceability</div>
+          <h2 class="cs-sec-title">Production Feature → Business Value Mapping</h2>
+          <p class="cs-sec-desc">Every production engineering feature in <code class="inline-code">kenseiAmit/finbert-sentiment-mlops-service</code> mapped directly to the commercial risk it eliminates and the measurable value it delivers.</p>
+        </div>
+        <div class="adr-wrap fv-wrap">
+          <table class="adr-table fv-table">
+            <thead>
+              <tr>
+                <th>Production Engineering Feature (Source)</th>
+                <th>Business Risk / Bottleneck Eliminated</th>
+                <th>Value Lever</th>
+                <th>Quantified Business Outcome</th>
+              </tr>
+            </thead>
+            <tbody>
+              
+        <tr>
+          <td class="fv-col-feature">
+            <div class="fv-feat-name">DVC Data &amp; Parameter Lineage</div>
+            <div class="fv-source-list mono">
+              <a href="https://github.com/kenseiAmit/finbert-sentiment-mlops-service/blob/main/dvc.yaml" target="_blank" rel="noopener" class="source-pill" title="Inspect dvc.yaml on GitHub"><span>📄 dvc.yaml</span><span>↗</span></a><a href="https://github.com/kenseiAmit/finbert-sentiment-mlops-service/blob/main/dvc.lock" target="_blank" rel="noopener" class="source-pill" title="Inspect dvc.lock on GitHub"><span>📄 dvc.lock</span><span>↗</span></a><a href="https://github.com/kenseiAmit/finbert-sentiment-mlops-service/blob/main/params.yaml" target="_blank" rel="noopener" class="source-pill" title="Inspect params.yaml on GitHub"><span>📄 params.yaml</span><span>↗</span></a>
+            </div>
+          </td>
+          <td class="fv-col-risk">Unreproducible training splits in regulated FinTech model audits.</td>
+          <td class="fv-col-lever">
+            <span class="lever-pill mono lever-emerald">Model Risk Audit</span>
+          </td>
+          <td class="fv-col-impact">100% deterministic headline dataset &amp; split lineage.</td>
+        </tr>
+        
+
+        <tr>
+          <td class="fv-col-feature">
+            <div class="fv-feat-name">Gated MLflow <code class="inline-code">@production</code> Promotion</div>
+            <div class="fv-source-list mono">
+              <a href="https://github.com/kenseiAmit/finbert-sentiment-mlops-service/blob/main/scripts/evaluate.py" target="_blank" rel="noopener" class="source-pill" title="Inspect scripts/evaluate.py on GitHub"><span>📄 evaluate.py</span><span>↗</span></a><a href="https://github.com/kenseiAmit/finbert-sentiment-mlops-service/blob/main/scripts/promote.py" target="_blank" rel="noopener" class="source-pill" title="Inspect scripts/promote.py on GitHub"><span>📄 promote.py</span><span>↗</span></a>
+            </div>
+          </td>
+          <td class="fv-col-risk">Worse-performing candidate models overwriting production endpoints.</td>
+          <td class="fv-col-lever">
+            <span class="lever-pill mono lever-blue">Signal Integrity</span>
+          </td>
+          <td class="fv-col-impact">Promotes strictly when candidate beats baseline F1.</td>
+        </tr>
+        
+
+        <tr>
+          <td class="fv-col-feature">
+            <div class="fv-feat-name">Deepchecks NLP Drift Gate</div>
+            <div class="fv-source-list mono">
+              <a href="https://github.com/kenseiAmit/finbert-sentiment-mlops-service/blob/main/scripts/run_deepchecks.py" target="_blank" rel="noopener" class="source-pill" title="Inspect scripts/run_deepchecks.py on GitHub"><span>📄 run_deepchecks.py</span><span>↗</span></a>
+            </div>
+          </td>
+          <td class="fv-col-risk">Silent accuracy collapse during market-regime headline shifts.</td>
+          <td class="fv-col-lever">
+            <span class="lever-pill mono lever-amber">Drift Resilience</span>
+          </td>
+          <td class="fv-col-impact">Halts drifted batches pre-deploy inside automated CI.</td>
+        </tr>
+        
+
+        <tr>
+          <td class="fv-col-feature">
+            <div class="fv-feat-name">FastAPI + Prometheus <code class="inline-code">/metrics</code></div>
+            <div class="fv-source-list mono">
+              <a href="https://github.com/kenseiAmit/finbert-sentiment-mlops-service/blob/main/app/main.py" target="_blank" rel="noopener" class="source-pill" title="Inspect app/main.py on GitHub"><span>📄 main.py</span><span>↗</span></a><a href="https://github.com/kenseiAmit/finbert-sentiment-mlops-service/blob/main/prometheus.yml" target="_blank" rel="noopener" class="source-pill" title="Inspect prometheus.yml on GitHub"><span>📄 prometheus.yml</span><span>↗</span></a>
+            </div>
+          </td>
+          <td class="fv-col-risk">Blind NLP endpoints lacking latency/confidence visibility.</td>
+          <td class="fv-col-lever">
+            <span class="lever-pill mono lever-purple">Observability</span>
+          </td>
+          <td class="fv-col-impact">Live latency and sentiment confidence telemetry.</td>
+        </tr>
+        
+
+        <tr>
+          <td class="fv-col-feature">
+            <div class="fv-feat-name">Docker + Locust Concurrency Verification</div>
+            <div class="fv-source-list mono">
+              <a href="https://github.com/kenseiAmit/finbert-sentiment-mlops-service/blob/main/Dockerfile" target="_blank" rel="noopener" class="source-pill" title="Inspect Dockerfile on GitHub"><span>📄 Dockerfile</span><span>↗</span></a><a href="https://github.com/kenseiAmit/finbert-sentiment-mlops-service/blob/main/scripts/locustfile.py" target="_blank" rel="noopener" class="source-pill" title="Inspect scripts/locustfile.py on GitHub"><span>📄 locustfile.py</span><span>↗</span></a>
+            </div>
+          </td>
+          <td class="fv-col-risk">Production ECS bottlenecks under market-open traffic spikes.</td>
+          <td class="fv-col-lever">
+            <span class="lever-pill mono lever-cyan">Serving Uptime</span>
+          </td>
+          <td class="fv-col-impact">Load-tested container image ready for AWS ECS rollout.</td>
+        </tr>
+        
+
+        <tr>
+          <td class="fv-col-feature">
+            <div class="fv-feat-name">Automated CI/CD Workflow</div>
+            <div class="fv-source-list mono">
+              <a href="https://github.com/kenseiAmit/finbert-sentiment-mlops-service/blob/main/tests/test_api.py" target="_blank" rel="noopener" class="source-pill" title="Inspect tests/test_api.py on GitHub"><span>📄 test_api.py</span><span>↗</span></a><a href="https://github.com/kenseiAmit/finbert-sentiment-mlops-service/blob/main/.github/workflows/ci-cd.yml" target="_blank" rel="noopener" class="source-pill" title="Inspect .github/workflows/ci-cd.yml on GitHub"><span>📄 ci-cd.yml</span><span>↗</span></a>
+            </div>
+          </td>
+          <td class="fv-col-risk">Broken API schemas or unverified releases shipping to prod.</td>
+          <td class="fv-col-lever">
+            <span class="lever-pill mono lever-blue">Release Velocity</span>
+          </td>
+          <td class="fv-col-impact">Automated unit &amp; container build gates on every push.</td>
+        </tr>
+        
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 04. Value-Chain Flow Diagram -->
+      <section class="cs-section" id="biz-flow">
+        <div class="cs-sec-hdr">
+          <div class="cs-sec-kicker cs-kicker-emerald mono">04 · End-to-End Value Delivery Chain</div>
+          <h2 class="cs-sec-title">Engineering Control → Operational Mechanism → Business Outcome</h2>
+          <p class="cs-sec-desc">How architectural invariants convert directly into FinOps margin, SLA speed, and regulatory protection.</p>
+        </div>
+        <div class="mermaid-stage" data-mermaid-src="flowchart LR
+  subgraph Controls[&quot;Gated FinBERT MLOps Controls&quot;]
+    F1[&quot;DVC Lineage + Deepchecks Drift&quot;]
+    F2[&quot;MLflow @production Metric Gate&quot;]
+    F3[&quot;FastAPI + Prometheus + Locust&quot;]
+  end
+  subgraph Mech[&quot;Operational Mechanism&quot;]
+    M1[&quot;Blocks Drifted Splits Pre-Train&quot;]
+    M2[&quot;Blocks Sub-Baseline Checkpoints&quot;]
+    M3[&quot;Tracks Latency &amp; Confidence Live&quot;]
+  end
+  subgraph ROI[&quot;FinTech Business Value&quot;]
+    V1[&quot;Audit-Ready Model Governance&quot;]
+    V2[&quot;Zero Degraded Trading Signals&quot;]
+    V3[&quot;Predictable Market-Open SLAs&quot;]
+  end
+  F1 --&gt; M1 --&gt; V1
+  F2 --&gt; M2 --&gt; V2
+  F3 --&gt; M3 --&gt; V3">
+          <pre class="mono" style="text-align:left;font-size:0.78rem;color:var(--text-muted);overflow:auto;">flowchart LR
+  subgraph Controls[&quot;Gated FinBERT MLOps Controls&quot;]
+    F1[&quot;DVC Lineage + Deepchecks Drift&quot;]
+    F2[&quot;MLflow @production Metric Gate&quot;]
+    F3[&quot;FastAPI + Prometheus + Locust&quot;]
+  end
+  subgraph Mech[&quot;Operational Mechanism&quot;]
+    M1[&quot;Blocks Drifted Splits Pre-Train&quot;]
+    M2[&quot;Blocks Sub-Baseline Checkpoints&quot;]
+    M3[&quot;Tracks Latency &amp; Confidence Live&quot;]
+  end
+  subgraph ROI[&quot;FinTech Business Value&quot;]
+    V1[&quot;Audit-Ready Model Governance&quot;]
+    V2[&quot;Zero Degraded Trading Signals&quot;]
+    V3[&quot;Predictable Market-Open SLAs&quot;]
+  end
+  F1 --&gt; M1 --&gt; V1
+  F2 --&gt; M2 --&gt; V2
+  F3 --&gt; M3 --&gt; V3</pre>
+        </div>
+      </section>
+
+      <!-- 05. Interactive Unit-Economics & ROI Simulator -->
+      <section class="cs-section" id="biz-simulator">
+        <div class="cs-sec-hdr">
+          <div class="cs-sec-kicker cs-kicker-emerald mono">05 · Interactive Scale &amp; Unit-Economics Model</div>
+          <h2 class="cs-sec-title">Financial Sentiment API Scale &amp; Bad-Deploy Avoidance Simulator</h2>
+          <p class="cs-sec-desc">Models annual headline volume and automated drift/promotion gate checks across retraining cycles.</p>
+        </div>
+
+        <div class="sim-panel" data-sim-type="finbert">
+          <div class="sim-controls-grid">
+            
+        <div class="sim-control">
+          <div class="sim-control-top">
+            <label for="simHeadlines" class="sim-label">Monthly Financial Headlines Scored</label>
+            <span class="sim-readout mono" id="simHeadlines_val" data-unit="items/mo">500000</span>
+          </div>
+          <input
+            type="range"
+            id="simHeadlines"
+            class="sim-slider"
+            min="50000"
+            max="5000000"
+            step="50000"
+            value="500000"
+          />
+          <div class="sim-range-bounds mono">
+            <span>50,000 items/mo</span>
+            <span>5,000,000 items/mo</span>
+          </div>
+        </div>
+        
+
+        <div class="sim-control">
+          <div class="sim-control-top">
+            <label for="simRetrains" class="sim-label">Monthly Retrain / Candidate Evaluations</label>
+            <span class="sim-readout mono" id="simRetrains_val" data-unit="runs/mo">12</span>
+          </div>
+          <input
+            type="range"
+            id="simRetrains"
+            class="sim-slider"
+            min="2"
+            max="60"
+            step="2"
+            value="12"
+          />
+          <div class="sim-range-bounds mono">
+            <span>2 runs/mo</span>
+            <span>60 runs/mo</span>
+          </div>
+        </div>
+        
+          </div>
+
+          <div class="sim-results-grid" id="simOutputs"></div>
+
+          <div class="sim-comparison-bar-wrap">
+            <div class="sim-bar-labels mono">
+              <span id="simBarLeftLabel">Baseline vs. Production Comparison</span>
+              <span id="simBarRightLabel"></span>
+            </div>
+            <div class="sim-bar-track">
+              <div class="sim-bar-fill" id="simBarFill" style="width:62%;"></div>
+            </div>
+          </div>
+
+          <div class="sim-footnote">
+            <strong class="mono">Benchmark Formula Basis:</strong> Grounded in repo architecture: <code class="inline-code">DVC</code> pipeline lineage, gated <code class="inline-code">MLflow @production</code> promotion, <code class="inline-code">Deepchecks</code> NLP drift checks, and Prometheus <code class="inline-code">/metrics</code> telemetry.
+          </div>
+        </div>
+      </section>
+
+      <!-- 06. Executive Stakeholder Sign-Off Grid -->
+      <section class="cs-section" id="biz-stakeholders">
+        <div class="cs-sec-hdr">
+          <div class="cs-sec-kicker cs-kicker-emerald mono">06 · Cross-Functional Buyer Alignment</div>
+          <h2 class="cs-sec-title">Why Every Enterprise Stakeholder Signs Off</h2>
+          <p class="cs-sec-desc">How this single architecture aligns Engineering, Finance, Security, Legal/Compliance, and Business Operations.</p>
+        </div>
+
+        <div class="stakeholders-grid">
+          
+        <article class="stakeholder-card">
+          <div class="stakeholder-top">
+            <span class="stakeholder-role mono">Head of Quant / Research</span>
+            <span class="stakeholder-metric mono">0 Regressed Signal Deploys</span>
+          </div>
+          <p class="stakeholder-pitch">Guarantees new FinBERT weights only go live when beating verified holdout F1.</p>
+        </article>
+        
+
+        <article class="stakeholder-card">
+          <div class="stakeholder-top">
+            <span class="stakeholder-role mono">Model Risk / Compliance</span>
+            <span class="stakeholder-metric mono">DVC + MLflow Lineage</span>
+          </div>
+          <p class="stakeholder-pitch">Full dataset, hyperparameter, and drift-report provenance for every production tag.</p>
+        </article>
+        
+
+        <article class="stakeholder-card">
+          <div class="stakeholder-top">
+            <span class="stakeholder-role mono">SRE / Platform Lead</span>
+            <span class="stakeholder-metric mono">Prometheus + Locust SLA</span>
+          </div>
+          <p class="stakeholder-pitch">Exposes latency/confidence histograms and load-tested ECS containers out of the box.</p>
+        </article>
+        
+
+        <article class="stakeholder-card">
+          <div class="stakeholder-top">
+            <span class="stakeholder-role mono">MLOps Lead</span>
+            <span class="stakeholder-metric mono">CI/CD Automated Gates</span>
+          </div>
+          <p class="stakeholder-pitch">Replaces manual notebook handoffs with deterministic DVC + GitHub Actions pipelines.</p>
+        </article>
+        
+        </div>
+
+        <nav class="cs-pager" aria-label="Flagship Business Case Pagination" style="margin-top:32px;">
+          <a href="../clinical-ai-governance-fairness-audit/business/" class="cs-pager-card">
+            <span class="cs-pager-dir mono">← Previous Business Case (#9)</span>
+            <span class="cs-pager-name">CarePulse: Clinical AI Governance &amp; EU AI Act Audit</span>
+          </a>
+          <a href="../guarded-salesops-agent-runtime/business/" class="cs-pager-card" style="text-align:right;">
+            <span class="cs-pager-dir mono">Next Business Case (#1) →</span>
+            <span class="cs-pager-name">Guarded SalesOps Agent Runtime</span>
+          </a>
+        </nav>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div style="font-weight:800;font-size:1.02rem;">Amit Kumar (@kenseiAmit)</div>
+        <div class="mono" style="font-size:0.78rem;color:var(--text-muted);margin-top:4px;">
+          Data, MLOps &amp; Agentic AI Engineer · IIT Kanpur · Stockholm, Sweden
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a href="../../#systems" class="btn btn-secondary btn-sm" data-edition-back>← Back to Portfolio</a>
+        <a href="https://github.com/kenseiAmit/finbert-sentiment-mlops-service" target="_blank" rel="noopener" class="btn btn-primary btn-sm">GitHub Repository ↗</a>
+        <a href="https://www.linkedin.com/in/kenseiamit/" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">LinkedIn ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toastContainer" aria-live="polite"></div>
+  <script type="module" src="../../js/case-study.js"></script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+{
+  "pillars": [
+    {
+      "id": "all",
+      "num": "ALL",
+      "label": "All 4 Pillars",
+      "color": "#3B82F6"
+    },
+    {
+      "id": "agents",
+      "num": "01",
+      "label": "Agents & MCP",
+      "color": "#3B82F6"
+    },
+    {
+      "id": "rag-multimodal",
+      "num": "02",
+      "label": "RAG, Multimodal & Eval",
+      "color": "#A855F7"
+    },
+    {
+      "id": "security-grc",
+      "num": "03",
+      "label": "AI Security & GRC",
+      "color": "#EF4444"
+    },
+    {
+      "id": "infra-mlops",
+      "num": "04",
+      "label": "GPU Serving, RL & MLOps",
+      "color": "#10B981"
+    }
+  ],
+  "editions": {
+    "general": {
+      "id": "general",
+      "path": "/",
+      "title": "Amit Kumar (@kenseiAmit) — Principal AI, Agents & MLOps Architect",
+      "ogTitle": "Amit Kumar (@kenseiAmit) — Governed Agentic AI, Security & Cloud MLOps",
+      "ogDesc": "Curated 10-system full-stack AI architecture portfolio across Multi-Agent Protocols, FinOps RAG & Multimodal, AI Security, and GPU/RL MLOps.",
+      "ogImage": "assets/og-card.png",
+      "eyebrow": "GENERAL TECH & AI PLATFORMS · 10 CURATED SYSTEMS",
+      "headline": "Production Agentic AI, Security & GPU Infrastructure",
+      "subheadline": "End-to-end systems bridging multi-agent protocols (MCP, A2A, LangGraph), FinOps-calibrated RAG & multimodal guardrails, and high-throughput GPU/RL serving.",
+      "stats": [
+        {"val": "10 Systems", "lbl": "Curated Flagship Architectures", "sub": "4 Horizontal Pillars · End-to-End Code"},
+        {"val": "61.9%", "lbl": "Verified LLM Cost Reduction", "sub": "Tiered Routing + 1.4 ms Semantic Cache"},
+        {"val": "94.1 tok/s", "lbl": "4-GPU DeepSpeed & RLVR", "sub": "NF4 -56.4% VRAM · Qwen2.5 GRPO 92.3%"},
+        {"val": "0 Leaks", "lbl": "Deterministic Runtime Guardrails", "sub": "AST Sandbox · HITL · Bearer Multimodal"}
+      ],
+      "items": [
+        {"slug": "multi-agent-banking-system", "pillar": "agents"},
+        {"slug": "nexushub-autonomous-knowledge-agent", "pillar": "agents"},
+        {"slug": "claude-multiagent-pr-reviewer", "pillar": "agents"},
+        {"slug": "rag-gateway-eval-cost-controls", "pillar": "rag-multimodal"},
+        {"slug": "voxcoach-multimodal-coaching-simulator", "pillar": "rag-multimodal"},
+        {"slug": "guarded-salesops-agent-runtime", "pillar": "security-grc"},
+        {"slug": "bedrock-rag-threat-modeling-guardrails", "pillar": "security-grc"},
+        {"slug": "pulsewire-llm-inference-acceleration-engine", "pillar": "infra-mlops"},
+        {"slug": "vericount-grpo-verifiable-reasoning-rl", "pillar": "infra-mlops"},
+        {"slug": "optigpt-pruned-openvino-int8-engine", "pillar": "infra-mlops"}
+      ],
+      "traces": [
+        "salesops-injection-block",
+        "rag-gateway-finops",
+        "a2a-zero-knowledge-banking",
+        "voxcoach-audio-pii-block",
+        "pulsewire-deepspeed-tp",
+        "vericount-grpo-rlvr"
+      ]
+    },
+    "fintech": {
+      "id": "fintech",
+      "path": "/fintech/",
+      "title": "Amit Kumar (@kenseiAmit) — FinTech, Banking & Quantitative AI Portfolio",
+      "ogTitle": "Amit Kumar — FinTech, Banking & Regulatory AI Architecture Portfolio",
+      "ogDesc": "10 production FinTech AI systems: Zero-Knowledge A2A Banking, FinCEN AML/SAR Compliance, SWIFT MT103/OFAC Screening, SEC 10-K RAG & Gated FinBERT MLOps.",
+      "ogImage": "assets/og/edition-fintech.png",
+      "eyebrow": "BANKING, PAYMENTS & CAPITAL MARKETS EDITION · 10 SYSTEMS",
+      "headline": "Regulated FinTech, Banking & Quantitative Risk AI",
+      "subheadline": "Zero-knowledge A2A banking microservices, FinCEN Form 111 AML synthesis, SWIFT MT103 wire screening, SEC Form 10-K RAG, and gated MLOps for regulated financial institutions.",
+      "stats": [
+        {"val": "18 / 18", "lbl": "Zero-Knowledge A2A Banking", "sub": "0 Raw Balance Bytes · Exact Python Math"},
+        {"val": "50% Saved", "lbl": "Stage-2 AML Compute Cut", "sub": "FinCEN SAR + SHA-256 Audit Lineage"},
+        {"val": "10x Glue", "lbl": "Serverless Fraud & Sentiment", "sub": "PySpark MLlib + DVC/MLflow @prod"},
+        {"val": "36 / 36", "lbl": "Adversarial & SEC Reg M Gates", "sub": "STRIDE-ML + IAM Lockdown Verified"}
+      ],
+      "items": [
+        {"slug": "multi-agent-banking-system", "pillar": "agents"},
+        {"slug": "vectrabank-agentic-rag", "pillar": "agents"},
+        {"slug": "swiftguard-mt103-fraud-pipeline", "pillar": "agents"},
+        {"slug": "agentic-alpha-trading-system", "pillar": "agents"},
+        {"slug": "edgar-rag-financial-analyst-agent", "pillar": "rag-multimodal"},
+        {"slug": "claude-extraction-eval-observability", "pillar": "rag-multimodal"},
+        {"slug": "trace-aml-sar-compliance-engine", "pillar": "security-grc"},
+        {"slug": "bedrock-rag-threat-modeling-guardrails", "pillar": "security-grc"},
+        {"slug": "finbert-sentiment-mlops-service", "pillar": "infra-mlops"},
+        {"slug": "aws-serverless-fraud-ml-pipeline", "pillar": "infra-mlops"}
+      ],
+      "traces": [
+        "a2a-zero-knowledge-banking",
+        "fincen-sar-audit",
+        "bedrock-stride-redteam",
+        "finbert-mlflow-drift-gate"
+      ]
+    },
+    "healthcare": {
+      "id": "healthcare",
+      "path": "/healthcare/",
+      "title": "Amit Kumar (@kenseiAmit) — Healthcare, MedTech & Biotech AI Portfolio",
+      "ogTitle": "Amit Kumar — Healthcare, Medical Imaging & Life-Sciences AI Portfolio",
+      "ogDesc": "10 production Healthcare & Bio AI systems: FDA 510(k) DICOM Triage, 0.83ms FP16 ONNX, 3D MRI PACS, 21M FAERS Pharmacovigilance, ClinVar Trials & EU AI Act.",
+      "ogImage": "assets/og/edition-healthcare.png",
+      "eyebrow": "HEALTHCARE, MEDTECH & LIFE SCIENCES EDITION · 10 SYSTEMS",
+      "headline": "Clinical Imaging, Pharmacovigilance & Biotech AI",
+      "subheadline": "FDA 510(k) DICOM triage, sub-millisecond FP16 ONNX radiology, 3D MRI PACS segmentation, 21.05M-report FAERS pharmacovigilance, ClinVar trial matching, and EU AI Act fairness audits.",
+      "stats": [
+        {"val": "0.828 ms", "lbl": "FP16 ONNX Radiology SLA", "sub": "98.97% Sensitivity · -98.46% FLOPs"},
+        {"val": "21.05M", "lbl": "FAERS Drug-Safety Reports", "sub": "ROR 86.28 · 0 Hallucinated Metrics"},
+        {"val": "-31.4 pp", "lbl": "Clinical Under-Triage Gap", "sub": "TreeSHAP + EU AI Act Annex III"},
+        {"val": "0.892 Dice", "lbl": "3D MRI & FDA 510(k) SaMD", "sub": "Orthanc PACS · 28 ms DICOM Triage"}
+      ],
+      "items": [
+        {"slug": "vigilantrx-faers-pharmacovigilance-agents", "pillar": "agents"},
+        {"slug": "orphanmatch-clinvar-trial-multiagent", "pillar": "agents"},
+        {"slug": "repurposetx-chembl-evaluator-optimizer", "pillar": "agents"},
+        {"slug": "mediscout-confidence-gated-pubmed-rag", "pillar": "rag-multimodal"},
+        {"slug": "glycotrial-ehr-probabilistic-cohort-selector", "pillar": "rag-multimodal"},
+        {"slug": "clinical-ai-governance-fairness-audit", "pillar": "security-grc"},
+        {"slug": "pulmoscan-hardware-aware-onnx-radiology", "pillar": "infra-mlops"},
+        {"slug": "thoraxiq-dicom-pneumonia-fda-triage", "pillar": "infra-mlops"},
+        {"slug": "hippovolume-3d-mri-alzheimer-pacs", "pillar": "infra-mlops"},
+        {"slug": "cardiowave-ppg-imu-pulse-estimator", "pillar": "infra-mlops"}
+      ],
+      "traces": [
+        "pulmoscan-onnx-fp16-sla",
+        "thoraxiq-dicom-gate",
+        "vigilantrx-faers-allowlist"
+      ]
+    },
+    "enterprise": {
+      "id": "enterprise",
+      "path": "/enterprise/",
+      "title": "Amit Kumar (@kenseiAmit) — Enterprise AI, Retail & B2B SaaS Portfolio",
+      "ogTitle": "Amit Kumar — Enterprise Agentic AI, Retail & B2B Operations Portfolio",
+      "ogDesc": "10 production Enterprise & CX AI systems: -61.9% Tiered RAG FinOps, 4-Modality Guardrails, FastMCP Support Brain, AST-Sandboxed RevOps & DeepSpeed GPU Serving.",
+      "ogImage": "assets/og/edition-enterprise.png",
+      "eyebrow": "RETAIL, COMMERCE & ENTERPRISE B2B EDITION · 10 SYSTEMS",
+      "headline": "Enterprise AgentOps, Customer CX & FinOps AI",
+      "subheadline": "High-margin production AI for retail, commerce, energy, and B2B operations—combining tiered RAG cost controls, 4-modality CX guardrails, FastMCP support agents, and GPU/edge serving.",
+      "stats": [
+        {"val": "61.9%", "lbl": "LLM Inference COGS Cut", "sub": "1.4 ms Semantic Cache · 1.000 Recall"},
+        {"val": "4 Modalities", "lbl": "Text, Image, Audio & Video", "sub": "100% Txt/Img/Aud Flag · 55/55 CI"},
+        {"val": "14 / 14", "lbl": "AST Sandbox + HITL Gates", "sub": "0 Bytes PII Leak Across 237 Runs"},
+        {"val": "94.1 tok/s", "lbl": "DeepSpeed TP & Mobile Edge", "sub": "267 FPS MobileNetV3 XNNPACK"}
+      ],
+      "items": [
+        {"slug": "nexushub-autonomous-knowledge-agent", "pillar": "agents"},
+        {"slug": "adk-retail-concierge-agent", "pillar": "agents"},
+        {"slug": "gridpulse-energy-advisor-agent", "pillar": "agents"},
+        {"slug": "rag-gateway-eval-cost-controls", "pillar": "rag-multimodal"},
+        {"slug": "voxcoach-multimodal-coaching-simulator", "pillar": "rag-multimodal"},
+        {"slug": "claude-extraction-eval-observability", "pillar": "rag-multimodal"},
+        {"slug": "guarded-salesops-agent-runtime", "pillar": "security-grc"},
+        {"slug": "bedrock-rag-threat-modeling-guardrails", "pillar": "security-grc"},
+        {"slug": "pulsewire-llm-inference-acceleration-engine", "pillar": "infra-mlops"},
+        {"slug": "visionpulse-edge-cnn-compression-suite", "pillar": "infra-mlops"}
+      ],
+      "traces": [
+        "rag-gateway-finops",
+        "salesops-injection-block",
+        "salesops-hitl-approved",
+        "voxcoach-audio-pii-block",
+        "pulsewire-deepspeed-tp"
+      ]
+    }
+  }
+}
