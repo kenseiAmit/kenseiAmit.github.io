@@ -11,7 +11,7 @@
     "summary": "Engineering production-grade multi-agent systems (MCP, A2A, Google ADK, LangGraph, Claude Agent SDK, Semantic Kernel), adversarial AI security & EU AI Act governance, and FinOps-calibrated MLOps pipelines across GCP, AWS, and Azure.",
     "stats": [
       {
-        "value": "41",
+        "value": "45",
         "label": "Public Production Systems",
         "sub": "MIT Licensed · End-to-End Documented"
       },
@@ -23,7 +23,7 @@
       {
         "value": "600+",
         "label": "Automated Eval & Security Gates",
-        "sub": "24 Passing GitHub Actions CI Pipelines"
+        "sub": "28 Passing GitHub Actions CI Pipelines"
       },
       {
         "value": "3 Clouds",
@@ -80,32 +80,40 @@
       "shortName": "Cloud & SWE",
       "color": "#06B6D4",
       "description": "Multi-account AWS Organizations & Control Tower landing zones, distributed AWS Glue 4.0 PySpark MLlib, CloudFormation Bedrock serverless IaC, and clean OOP Python."
+    },
+    {
+      "id": "healthcare-lifesciences",
+      "num": "07",
+      "name": "Healthcare, Bioinformatics & Life-Sciences AI",
+      "shortName": "Healthcare & Bio AI",
+      "color": "#14B8A6",
+      "description": "Clinical SaMD imaging (DICOM/3D MRI/Grad-CAM), EHR fairness & uncertainty calibration, wearable PPG+IMU DSP, and multi-agent drug repurposing & pharmacovigilance."
     }
   ],
   "tracks": [
     {
       "id": "all",
       "label": "Executive Overview",
-      "badge": "All 41 Systems",
+      "badge": "All 45 Systems",
       "headline": "End-to-End Agentic AI, AI Security & Cloud MLOps Engineering",
       "pitch": "Curated view leading with 7 verified flagship architectures across multi-agent protocols (MCP, A2A, ADK, LangGraph), runtime AI security & EU AI Act governance, FinOps-optimized LLMOps gateways, and multi-cloud MLOps.",
-      "count": 41
+      "count": 45
     },
     {
       "id": "agentic-ai",
       "label": "Agentic AI & MCP",
-      "badge": "20 Systems",
+      "badge": "24 Systems",
       "headline": "Senior / Principal Agentic AI & Multi-Agent Systems Track",
       "pitch": "Production orchestration across Anthropic Claude Agent SDK, Google ADK (A2A JSON-RPC), LangGraph StateGraphs, Microsoft Semantic Kernel, PydanticAI, and custom FastMCP servers—combining deterministic math/SQL tools with bounded autonomy.",
-      "count": 20
+      "count": 24
     },
     {
       "id": "llmops",
       "label": "LLMOps & Reliability",
-      "badge": "17 Systems",
+      "badge": "20 Systems",
       "headline": "LLMOps, AgentOps, Evaluation & FinOps Platform Track",
       "pitch": "Focused on unit economics, latency, and post-deployment reliability: 61.9% tiered-routing cost savings, 1.4ms semantic caching, Arize Phoenix OpenTelemetry spans, RAGAS sweeps, AST sandboxes, and sliced Brier calibration.",
-      "count": 17
+      "count": 20
     },
     {
       "id": "fintech",
@@ -138,6 +146,14 @@
       "headline": "Multi-Cloud AI Infrastructure (AWS · GCP · Azure) & Software Architecture Track",
       "pitch": "Enterprise cloud governance and serverless AI across AWS Organizations/Control Tower SCPs, CloudFormation Bedrock dual-model resilience, ECS Fargate, GCP Vertex AI / Cloud SQL, and Azure AI Foundry.",
       "count": 16
+    },
+    {
+      "id": "healthcare",
+      "label": "Healthcare & Bio AI",
+      "badge": "10 Systems",
+      "headline": "Clinical SaMD, Bioinformatics & Life-Sciences Multi-Agent AI Track",
+      "pitch": "End-to-end medical imaging (DICOM, 3D UNet, ONNX), FDA 510(k) & EU AI Act fairness governance, EHR uncertainty calibration, wearable biosignal DSP, and agentic FAERS/PubMed/ChEMBL/ClinVar drug-discovery workflows.",
+      "count": 10
     }
   ],
   "systems": [
@@ -473,12 +489,13 @@
     {
       "slug": "clinical-ai-governance-fairness-audit",
       "title": "CarePulse: Clinical AI Governance & EU AI Act Audit",
-      "domainId": "ai-security-grc",
-      "domainName": "AI Security & GRC",
-      "domainColor": "#EF4444",
+      "domainId": "healthcare-lifesciences",
+      "domainName": "Healthcare & Bio AI",
+      "domainColor": "#14B8A6",
       "tracks": [
         "ai-security",
-        "mlops"
+        "mlops",
+        "healthcare"
       ],
       "flagship": true,
       "flagshipRank": 9,
@@ -2376,13 +2393,14 @@
     {
       "slug": "pulmoscan-hardware-aware-onnx-radiology",
       "title": "PulmoScan: Hardware-Aware Medical Vision & FP16 ONNX",
-      "domainId": "mlops-pipelines",
-      "domainName": "Production MLOps",
-      "domainColor": "#F59E0B",
+      "domainId": "healthcare-lifesciences",
+      "domainName": "Healthcare & Bio AI",
+      "domainColor": "#14B8A6",
       "tracks": [
         "mlops",
         "llmops",
-        "cloud"
+        "cloud",
+        "healthcare"
       ],
       "flagship": true,
       "flagshipRank": 5,
@@ -2442,12 +2460,13 @@
     {
       "slug": "thoraxiq-dicom-pneumonia-fda-triage",
       "title": "ThoraxIQ — DICOM Pneumonia FDA Triage",
-      "domainId": "mlops-pipelines",
-      "domainName": "Production MLOps",
-      "domainColor": "#F59E0B",
+      "domainId": "healthcare-lifesciences",
+      "domainName": "Healthcare & Bio AI",
+      "domainColor": "#14B8A6",
       "tracks": [
         "mlops",
-        "ai-security"
+        "ai-security",
+        "healthcare"
       ],
       "flagship": false,
       "metrics": [
@@ -2491,12 +2510,13 @@
     {
       "slug": "hippovolume-3d-mri-alzheimer-pacs",
       "title": "HippoVolume — 3D MRI Alzheimer's PACS",
-      "domainId": "mlops-pipelines",
-      "domainName": "Production MLOps",
-      "domainColor": "#F59E0B",
+      "domainId": "healthcare-lifesciences",
+      "domainName": "Healthcare & Bio AI",
+      "domainColor": "#14B8A6",
       "tracks": [
         "mlops",
-        "cloud"
+        "cloud",
+        "healthcare"
       ],
       "flagship": false,
       "metrics": [
@@ -2540,12 +2560,13 @@
     {
       "slug": "glycotrial-ehr-probabilistic-cohort-selector",
       "title": "GlycoTrial — EHR Probabilistic Cohort Selector",
-      "domainId": "mlops-pipelines",
-      "domainName": "Production MLOps",
-      "domainColor": "#F59E0B",
+      "domainId": "healthcare-lifesciences",
+      "domainName": "Healthcare & Bio AI",
+      "domainColor": "#14B8A6",
       "tracks": [
         "mlops",
-        "ai-security"
+        "ai-security",
+        "healthcare"
       ],
       "flagship": false,
       "metrics": [
@@ -2589,11 +2610,12 @@
     {
       "slug": "cardiowave-ppg-imu-pulse-estimator",
       "title": "CardioWave — PPG+IMU Pulse Rate Estimator",
-      "domainId": "mlops-pipelines",
-      "domainName": "Production MLOps",
-      "domainColor": "#F59E0B",
+      "domainId": "healthcare-lifesciences",
+      "domainName": "Healthcare & Bio AI",
+      "domainColor": "#14B8A6",
       "tracks": [
-        "mlops"
+        "mlops",
+        "healthcare"
       ],
       "flagship": false,
       "metrics": [
@@ -2632,6 +2654,201 @@
         "assets/telemetry/cardiowave-ppg-imu-pulse-estimator-troika_12_trial_mae.png",
         "assets/telemetry/cardiowave-ppg-imu-pulse-estimator-error_vs_availability.png",
         "assets/telemetry/cardiowave-ppg-imu-pulse-estimator-cast_resting_hr_by_age_sex.png"
+      ]
+    },
+    {
+      "slug": "vigilantrx-faers-pharmacovigilance-agents",
+      "title": "VigilantRx — FAERS Pharmacovigilance Agents",
+      "domainId": "healthcare-lifesciences",
+      "domainName": "Healthcare & Bio AI",
+      "domainColor": "#14B8A6",
+      "tracks": [
+        "agentic-ai",
+        "llmops",
+        "healthcare"
+      ],
+      "flagship": false,
+      "metrics": [
+        "21.05M Reports",
+        "ROR = 86.28",
+        "QC 97-100%",
+        "13/13 Pytest"
+      ],
+      "summary": "4-agent openFDA FAERS pharmacovigilance & QC feedback-loop engine combining 2x2 disproportionality math (ROR/PRR), PubMed mechanistic plausibility, ICH E2B(R3) safety synthesis, and numeric allowlist anti-hallucination verification.",
+      "tradeoff": "Enforced numeric allowlist validation and mandatory regulatory re-synthesis whenever upstream clinical agents revise, trading an extra QC loop iteration for zero fabricated safety statistics.",
+      "highlights": [
+        "Statistical Agent: Computes ROR + 95% CI and PRR across 21,054,159 live openFDA FAERS reports with deterministic 844 KB CSV fallback.",
+        "Clinical & Regulatory Agents: Grounds mechanistic plausibility in NCBI PubMed (max_results=25) and drafts ICH E2B(R3)-aligned risk briefs.",
+        "QC Feedback Loop: Converged across MONTELUKAST (92.5 -> 97.0), METFORMIN (100.0), and ATORVASTATIN (91.2 -> 100.0) with 13/13 offline tests passing."
+      ],
+      "mermaids": [
+        "flowchart LR\n  A[Statistical Agent: FAERS] --> B[Clinical Agent: PubMed]\n  B --> C[Regulatory Agent: E2B-R3]\n  C --> D{QC >= 95.0?}\n  D -- No --> B\n  D -- Yes --> E[Audit JSONL + Report]"
+      ],
+      "quickStart": "git clone https://github.com/kenseiAmit/vigilantrx-faers-pharmacovigilance-agents && cd vigilantrx-faers-pharmacovigilance-agents && PYTHONPATH=src pytest -q",
+      "stack": [
+        "Python",
+        "LangChain",
+        "openFDA FAERS",
+        "PubMed",
+        "Pydantic",
+        "GitHub Actions"
+      ],
+      "language": "Python",
+      "repoUrl": "https://github.com/kenseiAmit/vigilantrx-faers-pharmacovigilance-agents",
+      "liveUrl": null,
+      "ci": true,
+      "liveDemoSvg": "assets/demos/vigilantrx-faers-pharmacovigilance-agents.svg",
+      "primaryImage": "assets/telemetry/vigilantrx-faers-pharmacovigilance-agents.png",
+      "gallery": [
+        "assets/telemetry/vigilantrx-faers-pharmacovigilance-agents.png",
+        "assets/telemetry/vigilantrx-faers-pharmacovigilance-agents-faers_ror_forest_plot.png",
+        "assets/telemetry/vigilantrx-faers-pharmacovigilance-agents-qc_feedback_convergence.png"
+      ]
+    },
+    {
+      "slug": "mediscout-confidence-gated-pubmed-rag",
+      "title": "MediScout — Confidence-Gated PubMed RAG",
+      "domainId": "healthcare-lifesciences",
+      "domainName": "Healthcare & Bio AI",
+      "domainColor": "#14B8A6",
+      "tracks": [
+        "agentic-ai",
+        "llmops",
+        "healthcare"
+      ],
+      "flagship": false,
+      "metrics": [
+        "Tau = 0.660",
+        "1,489 -> 1,533",
+        "0 Hallucinations",
+        "ChromaDB RAG"
+      ],
+      "summary": "7-stage confidence-gated agentic PubMed RAG over ChromaDB (1,489 abstracts) with logistic-calibrated tau=0.660 fallback to live NCBI E-utilities, subset-invariant reranking, and strict PMID whitelist validation.",
+      "tradeoff": "Calibrated tau=0.660 via logistic regression between out-of-domain max (0.6550) and in-domain min (0.6645), avoiding costly live PubMed fetches on covered diseases while catching rare diseases like Ehlers-Danlos (+44 chunks).",
+      "highlights": [
+        "Logistic Tau=0.660 Confidence Gate: Separates 12 in-domain diseases (mean 0.6876) from 9 out-of-domain rare diseases (mean 0.6261).",
+        "Live PubMed Fallback: Lifted Ehlers-Danlos retrieval confidence from 0.6061 to 0.7233 (+0.1172) by upserting 25 live articles.",
+        "Zero-Hallucination Gates: Enforces reranker ID subset invariant, single-agent entity regex gating, and final PMID whitelist verification."
+      ],
+      "mermaids": [
+        "flowchart LR\n  A[ChromaDB 1,489 Chunks] --> B{Conf >= 0.660?}\n  B -- No --> C[Live PubMed Upsert]\n  C --> D[Subset Rerank + Entity Gate]\n  B -- Yes --> D\n  D --> E[PMID Whitelist Brief]"
+      ],
+      "quickStart": "git clone https://github.com/kenseiAmit/mediscout-confidence-gated-pubmed-rag && cd mediscout-confidence-gated-pubmed-rag && PYTHONPATH=src pytest -q",
+      "stack": [
+        "Python",
+        "ChromaDB",
+        "OpenAI Embeddings",
+        "PubMed E-utilities",
+        "scikit-learn",
+        "GitHub Actions"
+      ],
+      "language": "Python",
+      "repoUrl": "https://github.com/kenseiAmit/mediscout-confidence-gated-pubmed-rag",
+      "liveUrl": null,
+      "ci": true,
+      "liveDemoSvg": "assets/demos/mediscout-confidence-gated-pubmed-rag.svg",
+      "primaryImage": "assets/telemetry/mediscout-confidence-gated-pubmed-rag.png",
+      "gallery": [
+        "assets/telemetry/mediscout-confidence-gated-pubmed-rag.png",
+        "assets/telemetry/mediscout-confidence-gated-pubmed-rag-tau_calibration_separation.png",
+        "assets/telemetry/mediscout-confidence-gated-pubmed-rag-repurposing_guardrail_funnel.png"
+      ]
+    },
+    {
+      "slug": "repurposetx-chembl-evaluator-optimizer",
+      "title": "RepurposeTx — ChEMBL Evaluator-Optimizer",
+      "domainId": "healthcare-lifesciences",
+      "domainName": "Healthcare & Bio AI",
+      "domainColor": "#14B8A6",
+      "tracks": [
+        "agentic-ai",
+        "llmops",
+        "healthcare"
+      ],
+      "flagship": false,
+      "metrics": [
+        "TMEM97 / NASH",
+        "pChEMBL 9.92",
+        "[-2,+2] Critique",
+        "11/11 Pytest"
+      ],
+      "summary": "6-agent ChEMBL and Open Targets drug-repositioning workflow combining task decomposition, dynamic per-candidate routing, 2-step PubMed prompt chaining, FAERS safety checks, and bounded [-2, +2] evaluator-optimizer refinement.",
+      "tradeoff": "Constrained evaluator score adjustments to [-2, +2] per critique iteration with persistent component tracking, preventing runaway LLM score drift while allowing FAERS safety flags (HIGH_SERIOUS_RATIO) to demote risky candidates.",
+      "highlights": [
+        "Sequential ChEMBL + Open Targets Mining: Deduplicated 15 TMEM97 compounds sorted by (pchembl_value, max_phase).",
+        "Dynamic Routing & Prompt Chaining: Selects target_focused/disease_focused/broad PubMed strategies and comprehensive/faers_only safety profiles.",
+        "Evaluator-Optimizer Flip: Promoted SIRAMESINE (pChEMBL 9.92, 5.64 -> 5.86) over PITOLISANT (5.70 -> 5.26) across 2 critique iterations."
+      ],
+      "mermaids": [
+        "flowchart LR\n  A[ActionPlanningAgent] --> B[ChEMBL + OpenTargets]\n  B --> C[Dynamic RoutingAgent]\n  C --> D[PubMed Chain + FAERS]\n  D --> E[Evaluator-Optimizer [-2,+2]]"
+      ],
+      "quickStart": "git clone https://github.com/kenseiAmit/repurposetx-chembl-evaluator-optimizer && cd repurposetx-chembl-evaluator-optimizer && USE_MOCK_DATA=true PYTHONPATH=src pytest -q",
+      "stack": [
+        "Python",
+        "ChEMBL API",
+        "Open Targets",
+        "PubMed",
+        "openFDA FAERS",
+        "GitHub Actions"
+      ],
+      "language": "Python",
+      "repoUrl": "https://github.com/kenseiAmit/repurposetx-chembl-evaluator-optimizer",
+      "liveUrl": null,
+      "ci": true,
+      "liveDemoSvg": "assets/demos/repurposetx-chembl-evaluator-optimizer.svg",
+      "primaryImage": "assets/telemetry/repurposetx-chembl-evaluator-optimizer.png",
+      "gallery": [
+        "assets/telemetry/repurposetx-chembl-evaluator-optimizer.png",
+        "assets/telemetry/repurposetx-chembl-evaluator-optimizer-evaluator_optimizer_iterations.png",
+        "assets/telemetry/repurposetx-chembl-evaluator-optimizer-tmem97_candidate_scores.png"
+      ]
+    },
+    {
+      "slug": "orphanmatch-clinvar-trial-multiagent",
+      "title": "OrphanMatch — ClinVar Trial Multi-Agent",
+      "domainId": "healthcare-lifesciences",
+      "domainName": "Healthcare & Bio AI",
+      "domainColor": "#14B8A6",
+      "tracks": [
+        "agentic-ai",
+        "healthcare"
+      ],
+      "flagship": false,
+      "metrics": [
+        "Seed = 42",
+        "NCT07644325",
+        "24-Span JSONL",
+        "ClinVar + PubMed"
+      ],
+      "summary": "3-agent LangChain rare-disease variant-to-therapy matchmaker integrating ClinVar, PubMed, and ClinicalTrials.gov with deterministic seed=42 tie-breaking, anti-hallucination PMID/NCT post-conditions, and 24-span JSONL auditing.",
+      "tradeoff": "Combined deterministic multi-key scoring (significance 0-3 + phenotype 0-2 + MAF>1% rarity -1) with LLM synthesis strictly bounded to live API PMIDs/NCT IDs, guaranteeing 100% reproducible rankings.",
+      "highlights": [
+        "Deterministic Prioritization: Ranked TTR rs76992529 (5=3/2/0) and LRRK2 rs34637584 (5=3/2/0) ahead of CFTR rs113993960 (4=3/1/0).",
+        "Grounded Evidence & Trial Match: Linked PMID:43147156 and PMID:43171932 and matched recruiting interventional trial NCT07644325.",
+        "24-Span Audit Trail: Append-only run.jsonl captures every ClinVar, PubMed, and ClinicalTrials.gov call with zero hallucinated IDs."
+      ],
+      "mermaids": [
+        "flowchart LR\n  A[variants.csv Seed=42] --> B[VariantPrioritizer: ClinVar]\n  B --> C[EvidenceSynthesizer: PubMed]\n  C --> D[TrialMatcher: ClinicalTrials]\n  D --> E[NCT07644325 + 24-Span JSONL]"
+      ],
+      "quickStart": "git clone https://github.com/kenseiAmit/orphanmatch-clinvar-trial-multiagent && cd orphanmatch-clinvar-trial-multiagent && PYTHONPATH=src pytest -q",
+      "stack": [
+        "Python",
+        "LangChain",
+        "ClinVar",
+        "PubMed",
+        "ClinicalTrials.gov",
+        "GitHub Actions"
+      ],
+      "language": "Python",
+      "repoUrl": "https://github.com/kenseiAmit/orphanmatch-clinvar-trial-multiagent",
+      "liveUrl": null,
+      "ci": true,
+      "liveDemoSvg": "assets/demos/orphanmatch-clinvar-trial-multiagent.svg",
+      "primaryImage": "assets/telemetry/orphanmatch-clinvar-trial-multiagent.png",
+      "gallery": [
+        "assets/telemetry/orphanmatch-clinvar-trial-multiagent.png",
+        "assets/telemetry/orphanmatch-clinvar-trial-multiagent-variant_prioritization_scores.png",
+        "assets/telemetry/orphanmatch-clinvar-trial-multiagent-agent_audit_span_waterfall.png"
       ]
     }
   ],
