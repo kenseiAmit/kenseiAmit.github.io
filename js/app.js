@@ -469,7 +469,7 @@ function renderCatalogFilters() {
   if (!domWrap || !stackWrap) return;
 
   const domButtons = [
-    `<button type="button" class="filter-pill ${state.domainFilter === "all" ? "active" : ""}" data-dom="all">All 6 Domains (${state.data.systems.length})</button>`,
+    `<button type="button" class="filter-pill ${state.domainFilter === "all" ? "active" : ""}" data-dom="all">All ${state.data.domains.length} Domains (${state.data.systems.length})</button>`,
     ...state.data.domains.map((d) => {
       const cnt = state.data.systems.filter((s) => s.domainId === d.id).length;
       const active = state.domainFilter === d.id ? "active" : "";

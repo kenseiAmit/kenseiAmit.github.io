@@ -471,7 +471,7 @@
       "language": "Python",
       "repoUrl": "https://github.com/kenseiAmit/bedrock-rag-threat-modeling-guardrails",
       "liveUrl": null,
-      "ci": null,
+      "ci": true,
       "liveDemoSvg": "assets/demos/bedrock-rag-threat-modeling-guardrails.svg",
       "primaryImage": "assets/telemetry/bedrock-rag-threat-modeling-guardrails.png",
       "gallery": [
@@ -1468,7 +1468,7 @@
       "language": "Python",
       "repoUrl": "https://github.com/kenseiAmit/adversarial-ml-rag-redteam-suite",
       "liveUrl": null,
-      "ci": null,
+      "ci": true,
       "liveDemoSvg": "assets/demos/adversarial-ml-rag-redteam-suite.svg",
       "primaryImage": "assets/telemetry/adversarial-ml-rag-redteam-suite.png",
       "gallery": [
