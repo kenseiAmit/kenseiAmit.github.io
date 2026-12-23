@@ -478,9 +478,9 @@
           
         <figure class="gallery-figure">
           <a href="../../../assets/telemetry/charts/pulmoscan-hardware-aware-onnx-radiology/slas_vs_targets.png" target="_blank" rel="noopener">
-            <img src="../../../assets/telemetry/charts/pulmoscan-hardware-aware-onnx-radiology/slas_vs_targets.png" alt="Architecture Optimization Results vs 5 Production Clinical SLAs" loading="lazy" />
+            <img src="../../../assets/telemetry/charts/pulmoscan-hardware-aware-onnx-radiology/slas_vs_targets.png" alt="Architecture Optimization Results vs. 5 Production Clinical SLAs" loading="lazy" />
           </a>
-          <figcaption class="gallery-caption mono">Architecture Optimization Results vs 5 Production Clinical SLAs (Full-Res ↗)</figcaption>
+          <figcaption class="gallery-caption mono">Architecture Optimization Results vs. 5 Production Clinical SLAs (Full-Res ↗)</figcaption>
         </figure>
         
 
@@ -497,6 +497,22 @@
             <img src="../../../assets/telemetry/charts/pulmoscan-hardware-aware-onnx-radiology/batch_size_analysis.png" alt="Batch Size Latency, Throughput &amp; Scaling Efficiency Curves (BS=1..128)" loading="lazy" />
           </a>
           <figcaption class="gallery-caption mono">Batch Size Latency, Throughput &amp; Scaling Efficiency Curves (BS=1..128) (Full-Res ↗)</figcaption>
+        </figure>
+        
+
+        <figure class="gallery-figure">
+          <a href="../../../assets/telemetry/charts/pulmoscan-hardware-aware-onnx-radiology/ablation_waterfall_gflops_sensitivity.png" target="_blank" rel="noopener">
+            <img src="../../../assets/telemetry/charts/pulmoscan-hardware-aware-onnx-radiology/ablation_waterfall_gflops_sensitivity.png" alt="8-Experiment Hardware-Aware Ablation: GFLOPs (-98.46%) vs. Clinical Sensitivity (98.97%)" loading="lazy" />
+          </a>
+          <figcaption class="gallery-caption mono">8-Experiment Hardware-Aware Ablation: GFLOPs (-98.46%) vs. Clinical Sensitivity (98.97%) (Full-Res ↗)</figcaption>
+        </figure>
+        
+
+        <figure class="gallery-figure">
+          <a href="../../../assets/telemetry/charts/pulmoscan-hardware-aware-onnx-radiology/nb01_fig02_cell11.png" target="_blank" rel="noopener">
+            <img src="../../../assets/telemetry/charts/pulmoscan-hardware-aware-onnx-radiology/nb01_fig02_cell11.png" alt="Baseline ResNet-18 Layer Bottleneck &amp; Memory Footprint Diagnostic" loading="lazy" />
+          </a>
+          <figcaption class="gallery-caption mono">Baseline ResNet-18 Layer Bottleneck &amp; Memory Footprint Diagnostic (Full-Res ↗)</figcaption>
         </figure>
         
         </div>
@@ -825,6 +841,45 @@ pulmoscan sla-report</pre>
           <div class="sim-footnote">
             <strong class="mono">Benchmark Formula Basis:</strong> Grounded in repo benchmarks: Baseline T4 FP32 = <code class="inline-code">1,245 sps</code> (<code class="inline-code">330.5 MB</code> peak); FP16 ONNX Runtime = <code class="inline-code">27,295.79 sps</code> (<code class="inline-code">2.77 MB</code>, <code class="inline-code">15.25 MB</code> peak, <code class="inline-code">-98.46%</code> FLOPs) with <code class="inline-code">98.97%</code> clinical sensitivity.
           </div>
+        </div>
+
+        <div class="cs-sec-hdr" style="margin-top:34px;">
+          <div class="cs-sec-kicker cs-kicker-emerald mono">Empirical Benchmark Proof</div>
+          <h3 class="cs-sec-title" style="font-size:1.15rem;">Verified Telemetry Behind These Unit Economics</h3>
+        </div>
+        <div class="gallery-grid">
+          
+        <figure class="gallery-figure">
+          <a href="../../../assets/telemetry/charts/pulmoscan-hardware-aware-onnx-radiology/slas_vs_targets.png" target="_blank" rel="noopener">
+            <img src="../../../assets/telemetry/charts/pulmoscan-hardware-aware-onnx-radiology/slas_vs_targets.png" alt="Architecture Optimization Results vs. 5 Production Clinical SLAs" loading="lazy" />
+          </a>
+          <figcaption class="gallery-caption mono">Architecture Optimization Results vs. 5 Production Clinical SLAs (Full-Res ↗)</figcaption>
+        </figure>
+        
+
+        <figure class="gallery-figure">
+          <a href="../../../assets/telemetry/charts/pulmoscan-hardware-aware-onnx-radiology/onnx_fp16_scaling.png" target="_blank" rel="noopener">
+            <img src="../../../assets/telemetry/charts/pulmoscan-hardware-aware-onnx-radiology/onnx_fp16_scaling.png" alt="ONNX Runtime FP16 CUDA Execution Provider Latency &amp; Throughput Scaling" loading="lazy" />
+          </a>
+          <figcaption class="gallery-caption mono">ONNX Runtime FP16 CUDA Execution Provider Latency &amp; Throughput Scaling (Full-Res ↗)</figcaption>
+        </figure>
+        
+
+        <figure class="gallery-figure">
+          <a href="../../../assets/telemetry/charts/pulmoscan-hardware-aware-onnx-radiology/batch_size_analysis.png" target="_blank" rel="noopener">
+            <img src="../../../assets/telemetry/charts/pulmoscan-hardware-aware-onnx-radiology/batch_size_analysis.png" alt="Batch Size Latency, Throughput &amp; Scaling Efficiency Curves (BS=1..128)" loading="lazy" />
+          </a>
+          <figcaption class="gallery-caption mono">Batch Size Latency, Throughput &amp; Scaling Efficiency Curves (BS=1..128) (Full-Res ↗)</figcaption>
+        </figure>
+        
+
+        <figure class="gallery-figure">
+          <a href="../../../assets/telemetry/charts/pulmoscan-hardware-aware-onnx-radiology/ablation_waterfall_gflops_sensitivity.png" target="_blank" rel="noopener">
+            <img src="../../../assets/telemetry/charts/pulmoscan-hardware-aware-onnx-radiology/ablation_waterfall_gflops_sensitivity.png" alt="8-Experiment Hardware-Aware Ablation: GFLOPs (-98.46%) vs. Clinical Sensitivity (98.97%)" loading="lazy" />
+          </a>
+          <figcaption class="gallery-caption mono">8-Experiment Hardware-Aware Ablation: GFLOPs (-98.46%) vs. Clinical Sensitivity (98.97%) (Full-Res ↗)</figcaption>
+        </figure>
+        
         </div>
       </section>
 

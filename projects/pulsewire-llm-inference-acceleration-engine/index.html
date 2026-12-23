@@ -480,33 +480,41 @@
           
         <figure class="gallery-figure">
           <a href="../../assets/telemetry/charts/pulsewire-llm-inference-acceleration-engine/fig1_latency.png" target="_blank" rel="noopener">
-            <img src="../../assets/telemetry/charts/pulsewire-llm-inference-acceleration-engine/fig1_latency.png" alt="9-Stage Mean &amp; P99 Inference Latency Comparison (N=50, Tesla T4)" loading="lazy" />
+            <img src="../../assets/telemetry/charts/pulsewire-llm-inference-acceleration-engine/fig1_latency.png" alt="Mean, Median &amp; P99 Latency Across 9 Inference Acceleration Stages" loading="lazy" />
           </a>
-          <figcaption class="gallery-caption mono">9-Stage Mean &amp; P99 Inference Latency Comparison (N=50, Tesla T4) (Full-Res ↗)</figcaption>
+          <figcaption class="gallery-caption mono">Mean, Median &amp; P99 Latency Across 9 Inference Acceleration Stages (Full-Res ↗)</figcaption>
         </figure>
         
 
         <figure class="gallery-figure">
           <a href="../../assets/telemetry/charts/pulsewire-llm-inference-acceleration-engine/fig2_throughput.png" target="_blank" rel="noopener">
-            <img src="../../assets/telemetry/charts/pulsewire-llm-inference-acceleration-engine/fig2_throughput.png" alt="Token Generation Throughput Across Optimization Stages (DeepSpeed TP 94.11 tok/s)" loading="lazy" />
+            <img src="../../assets/telemetry/charts/pulsewire-llm-inference-acceleration-engine/fig2_throughput.png" alt="Token Generation Throughput Scaling (DeepSpeed 4-GPU TP = 94.11 tok/s)" loading="lazy" />
           </a>
-          <figcaption class="gallery-caption mono">Token Generation Throughput Across Optimization Stages (DeepSpeed TP 94.11 tok/s) (Full-Res ↗)</figcaption>
+          <figcaption class="gallery-caption mono">Token Generation Throughput Scaling (DeepSpeed 4-GPU TP = 94.11 tok/s) (Full-Res ↗)</figcaption>
         </figure>
         
 
         <figure class="gallery-figure">
           <a href="../../assets/telemetry/charts/pulsewire-llm-inference-acceleration-engine/fig3_vram.png" target="_blank" rel="noopener">
-            <img src="../../assets/telemetry/charts/pulsewire-llm-inference-acceleration-engine/fig3_vram.png" alt="Static Weight &amp; Stage-Isolated Peak VRAM Footprint (-56.4% NF4)" loading="lazy" />
+            <img src="../../assets/telemetry/charts/pulsewire-llm-inference-acceleration-engine/fig3_vram.png" alt="Model Memory &amp; Peak VRAM Footprint (NF4 -56.4% Peak VRAM)" loading="lazy" />
           </a>
-          <figcaption class="gallery-caption mono">Static Weight &amp; Stage-Isolated Peak VRAM Footprint (-56.4% NF4) (Full-Res ↗)</figcaption>
+          <figcaption class="gallery-caption mono">Model Memory &amp; Peak VRAM Footprint (NF4 -56.4% Peak VRAM) (Full-Res ↗)</figcaption>
         </figure>
         
 
         <figure class="gallery-figure">
           <a href="../../assets/telemetry/charts/pulsewire-llm-inference-acceleration-engine/fig4_rouge.png" target="_blank" rel="noopener">
-            <img src="../../assets/telemetry/charts/pulsewire-llm-inference-acceleration-engine/fig4_rouge.png" alt="Headline Quality Retention Across Acceleration Stages (ROUGE-1 &amp; ROUGE-L)" loading="lazy" />
+            <img src="../../assets/telemetry/charts/pulsewire-llm-inference-acceleration-engine/fig4_rouge.png" alt="ROUGE-1 / ROUGE-2 / ROUGE-L Quality Retention (Lossless 3B+1B Speculative)" loading="lazy" />
           </a>
-          <figcaption class="gallery-caption mono">Headline Quality Retention Across Acceleration Stages (ROUGE-1 &amp; ROUGE-L) (Full-Res ↗)</figcaption>
+          <figcaption class="gallery-caption mono">ROUGE-1 / ROUGE-2 / ROUGE-L Quality Retention (Lossless 3B+1B Speculative) (Full-Res ↗)</figcaption>
+        </figure>
+        
+
+        <figure class="gallery-figure">
+          <a href="../../assets/telemetry/charts/pulsewire-llm-inference-acceleration-engine/fig5_speculative_k_sweep_and_pareto.png" target="_blank" rel="noopener">
+            <img src="../../assets/telemetry/charts/pulsewire-llm-inference-acceleration-engine/fig5_speculative_k_sweep_and_pareto.png" alt="Speculative Draft-Horizon Sweep (K=3,5,8) &amp; 9-Stage Peak VRAM vs. Latency Pareto" loading="lazy" />
+          </a>
+          <figcaption class="gallery-caption mono">Speculative Draft-Horizon Sweep (K=3,5,8) &amp; 9-Stage Peak VRAM vs. Latency Pareto (Full-Res ↗)</figcaption>
         </figure>
         
         </div>
@@ -836,6 +844,45 @@ pulsewire simulate-parallel --mode pp --batch-size 16 --microbatches 4</pre>
           <div class="sim-footnote">
             <strong class="mono">Benchmark Formula Basis:</strong> Grounded in repo benchmarks (<code class="inline-code">N=50</code> T4): Baseline <code class="inline-code">33.54 tok/s</code> (<code class="inline-code">2,385.3 MB</code>), KV-Cache <code class="inline-code">41.71 tok/s</code> (<code class="inline-code">-32.2%</code> P99), NF4 <code class="inline-code">1,041.3 MB</code> peak (<code class="inline-code">-56.4%</code>), and DeepSpeed 4-GPU TP <code class="inline-code">94.11 tok/s</code> (<code class="inline-code">2.81×</code> single-stream).
           </div>
+        </div>
+
+        <div class="cs-sec-hdr" style="margin-top:34px;">
+          <div class="cs-sec-kicker cs-kicker-emerald mono">Empirical Benchmark Proof</div>
+          <h3 class="cs-sec-title" style="font-size:1.15rem;">Verified Telemetry Behind These Unit Economics</h3>
+        </div>
+        <div class="gallery-grid">
+          
+        <figure class="gallery-figure">
+          <a href="../../assets/telemetry/charts/pulsewire-llm-inference-acceleration-engine/fig1_latency.png" target="_blank" rel="noopener">
+            <img src="../../assets/telemetry/charts/pulsewire-llm-inference-acceleration-engine/fig1_latency.png" alt="Mean, Median &amp; P99 Latency Across 9 Inference Acceleration Stages" loading="lazy" />
+          </a>
+          <figcaption class="gallery-caption mono">Mean, Median &amp; P99 Latency Across 9 Inference Acceleration Stages (Full-Res ↗)</figcaption>
+        </figure>
+        
+
+        <figure class="gallery-figure">
+          <a href="../../assets/telemetry/charts/pulsewire-llm-inference-acceleration-engine/fig2_throughput.png" target="_blank" rel="noopener">
+            <img src="../../assets/telemetry/charts/pulsewire-llm-inference-acceleration-engine/fig2_throughput.png" alt="Token Generation Throughput Scaling (DeepSpeed 4-GPU TP = 94.11 tok/s)" loading="lazy" />
+          </a>
+          <figcaption class="gallery-caption mono">Token Generation Throughput Scaling (DeepSpeed 4-GPU TP = 94.11 tok/s) (Full-Res ↗)</figcaption>
+        </figure>
+        
+
+        <figure class="gallery-figure">
+          <a href="../../assets/telemetry/charts/pulsewire-llm-inference-acceleration-engine/fig3_vram.png" target="_blank" rel="noopener">
+            <img src="../../assets/telemetry/charts/pulsewire-llm-inference-acceleration-engine/fig3_vram.png" alt="Model Memory &amp; Peak VRAM Footprint (NF4 -56.4% Peak VRAM)" loading="lazy" />
+          </a>
+          <figcaption class="gallery-caption mono">Model Memory &amp; Peak VRAM Footprint (NF4 -56.4% Peak VRAM) (Full-Res ↗)</figcaption>
+        </figure>
+        
+
+        <figure class="gallery-figure">
+          <a href="../../assets/telemetry/charts/pulsewire-llm-inference-acceleration-engine/fig4_rouge.png" target="_blank" rel="noopener">
+            <img src="../../assets/telemetry/charts/pulsewire-llm-inference-acceleration-engine/fig4_rouge.png" alt="ROUGE-1 / ROUGE-2 / ROUGE-L Quality Retention (Lossless 3B+1B Speculative)" loading="lazy" />
+          </a>
+          <figcaption class="gallery-caption mono">ROUGE-1 / ROUGE-2 / ROUGE-L Quality Retention (Lossless 3B+1B Speculative) (Full-Res ↗)</figcaption>
+        </figure>
+        
         </div>
       </section>
 

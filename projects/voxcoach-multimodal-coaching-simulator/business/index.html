@@ -542,17 +542,17 @@
           
         <figure class="gallery-figure">
           <a href="../../../assets/telemetry/charts/voxcoach-multimodal-coaching-simulator/eval_scorecard.png" target="_blank" rel="noopener">
-            <img src="../../../assets/telemetry/charts/voxcoach-multimodal-coaching-simulator/eval_scorecard.png" alt="Multimodal Evaluation Flag Accuracy &amp; Endpoint Latency Scorecard" loading="lazy" />
+            <img src="../../../assets/telemetry/charts/voxcoach-multimodal-coaching-simulator/eval_scorecard.png" alt="Multimodal Evaluation Flag Accuracy (100% Txt/Img/Aud) &amp; Endpoint Latency Scorecard" loading="lazy" />
           </a>
-          <figcaption class="gallery-caption mono">Multimodal Evaluation Flag Accuracy &amp; Endpoint Latency Scorecard (Full-Res ↗)</figcaption>
+          <figcaption class="gallery-caption mono">Multimodal Evaluation Flag Accuracy (100% Txt/Img/Aud) &amp; Endpoint Latency Scorecard (Full-Res ↗)</figcaption>
         </figure>
         
 
         <figure class="gallery-figure">
           <a href="../../../assets/telemetry/charts/voxcoach-multimodal-coaching-simulator/gradio_audio_pii.png" target="_blank" rel="noopener">
-            <img src="../../../assets/telemetry/charts/voxcoach-multimodal-coaching-simulator/gradio_audio_pii.png" alt="Gradio 5 Live Audio ASR Transcription &amp; SSN/DOB PII Guardrail" loading="lazy" />
+            <img src="../../../assets/telemetry/charts/voxcoach-multimodal-coaching-simulator/gradio_audio_pii.png" alt="Gradio 5 Live Audio ASR Transcription &amp; Spoken SSN/DOB PII Guardrail" loading="lazy" />
           </a>
-          <figcaption class="gallery-caption mono">Gradio 5 Live Audio ASR Transcription &amp; SSN/DOB PII Guardrail (Full-Res ↗)</figcaption>
+          <figcaption class="gallery-caption mono">Gradio 5 Live Audio ASR Transcription &amp; Spoken SSN/DOB PII Guardrail (Full-Res ↗)</figcaption>
         </figure>
         
 
@@ -561,6 +561,38 @@
             <img src="../../../assets/telemetry/charts/voxcoach-multimodal-coaching-simulator/phoenix_trace_tree.png" alt="Arize Phoenix 5-Turn Multimodal OpenTelemetry Trace Tree (:6006)" loading="lazy" />
           </a>
           <figcaption class="gallery-caption mono">Arize Phoenix 5-Turn Multimodal OpenTelemetry Trace Tree (:6006) (Full-Res ↗)</figcaption>
+        </figure>
+        
+
+        <figure class="gallery-figure">
+          <a href="../../../assets/telemetry/charts/voxcoach-multimodal-coaching-simulator/gradio_welcome_image.png" target="_blank" rel="noopener">
+            <img src="../../../assets/telemetry/charts/voxcoach-multimodal-coaching-simulator/gradio_welcome_image.png" alt="Gradio 5 Multimodal Cockpit: Image Quality &amp; Content Safety Inspection" loading="lazy" />
+          </a>
+          <figcaption class="gallery-caption mono">Gradio 5 Multimodal Cockpit: Image Quality &amp; Content Safety Inspection (Full-Res ↗)</figcaption>
+        </figure>
+        
+
+        <figure class="gallery-figure">
+          <a href="../../../assets/telemetry/charts/voxcoach-multimodal-coaching-simulator/gradio_flagged_text.png" target="_blank" rel="noopener">
+            <img src="../../../assets/telemetry/charts/voxcoach-multimodal-coaching-simulator/gradio_flagged_text.png" alt="Pre-Inference HTTPBearer Text Guardrail Blocking Adversarial Customer Tone" loading="lazy" />
+          </a>
+          <figcaption class="gallery-caption mono">Pre-Inference HTTPBearer Text Guardrail Blocking Adversarial Customer Tone (Full-Res ↗)</figcaption>
+        </figure>
+        
+
+        <figure class="gallery-figure">
+          <a href="../../../assets/telemetry/charts/voxcoach-multimodal-coaching-simulator/fastapi_swagger_docs.png" target="_blank" rel="noopener">
+            <img src="../../../assets/telemetry/charts/voxcoach-multimodal-coaching-simulator/fastapi_swagger_docs.png" alt="FastAPI (:8000) HTTPBearer Guardrail Microservice OpenAPI Specification" loading="lazy" />
+          </a>
+          <figcaption class="gallery-caption mono">FastAPI (:8000) HTTPBearer Guardrail Microservice OpenAPI Specification (Full-Res ↗)</figcaption>
+        </figure>
+        
+
+        <figure class="gallery-figure">
+          <a href="../../../assets/telemetry/charts/voxcoach-multimodal-coaching-simulator/phoenix_audio_span.png" target="_blank" rel="noopener">
+            <img src="../../../assets/telemetry/charts/voxcoach-multimodal-coaching-simulator/phoenix_audio_span.png" alt="Arize Phoenix Audio Span Inspector Showing ASR + PII Redaction Latency" loading="lazy" />
+          </a>
+          <figcaption class="gallery-caption mono">Arize Phoenix Audio Span Inspector Showing ASR + PII Redaction Latency (Full-Res ↗)</figcaption>
         </figure>
         
         </div>
@@ -900,6 +932,45 @@ multimodal-moderation</pre>
           <div class="sim-footnote">
             <strong class="mono">Benchmark Formula Basis:</strong> Grounded in repo benchmarks: <code class="inline-code">55/55</code> offline pytest gates + <code class="inline-code">100%</code> text/image/audio flag accuracy (<code class="inline-code">evals/</code>); models automated guardrail screening across <code class="inline-code">12</code> simulated turns per agent.
           </div>
+        </div>
+
+        <div class="cs-sec-hdr" style="margin-top:34px;">
+          <div class="cs-sec-kicker cs-kicker-emerald mono">Empirical Benchmark Proof</div>
+          <h3 class="cs-sec-title" style="font-size:1.15rem;">Verified Telemetry Behind These Unit Economics</h3>
+        </div>
+        <div class="gallery-grid">
+          
+        <figure class="gallery-figure">
+          <a href="../../../assets/telemetry/charts/voxcoach-multimodal-coaching-simulator/eval_scorecard.png" target="_blank" rel="noopener">
+            <img src="../../../assets/telemetry/charts/voxcoach-multimodal-coaching-simulator/eval_scorecard.png" alt="Multimodal Evaluation Flag Accuracy (100% Txt/Img/Aud) &amp; Endpoint Latency Scorecard" loading="lazy" />
+          </a>
+          <figcaption class="gallery-caption mono">Multimodal Evaluation Flag Accuracy (100% Txt/Img/Aud) &amp; Endpoint Latency Scorecard (Full-Res ↗)</figcaption>
+        </figure>
+        
+
+        <figure class="gallery-figure">
+          <a href="../../../assets/telemetry/charts/voxcoach-multimodal-coaching-simulator/gradio_audio_pii.png" target="_blank" rel="noopener">
+            <img src="../../../assets/telemetry/charts/voxcoach-multimodal-coaching-simulator/gradio_audio_pii.png" alt="Gradio 5 Live Audio ASR Transcription &amp; Spoken SSN/DOB PII Guardrail" loading="lazy" />
+          </a>
+          <figcaption class="gallery-caption mono">Gradio 5 Live Audio ASR Transcription &amp; Spoken SSN/DOB PII Guardrail (Full-Res ↗)</figcaption>
+        </figure>
+        
+
+        <figure class="gallery-figure">
+          <a href="../../../assets/telemetry/charts/voxcoach-multimodal-coaching-simulator/phoenix_trace_tree.png" target="_blank" rel="noopener">
+            <img src="../../../assets/telemetry/charts/voxcoach-multimodal-coaching-simulator/phoenix_trace_tree.png" alt="Arize Phoenix 5-Turn Multimodal OpenTelemetry Trace Tree (:6006)" loading="lazy" />
+          </a>
+          <figcaption class="gallery-caption mono">Arize Phoenix 5-Turn Multimodal OpenTelemetry Trace Tree (:6006) (Full-Res ↗)</figcaption>
+        </figure>
+        
+
+        <figure class="gallery-figure">
+          <a href="../../../assets/telemetry/charts/voxcoach-multimodal-coaching-simulator/gradio_welcome_image.png" target="_blank" rel="noopener">
+            <img src="../../../assets/telemetry/charts/voxcoach-multimodal-coaching-simulator/gradio_welcome_image.png" alt="Gradio 5 Multimodal Cockpit: Image Quality &amp; Content Safety Inspection" loading="lazy" />
+          </a>
+          <figcaption class="gallery-caption mono">Gradio 5 Multimodal Cockpit: Image Quality &amp; Content Safety Inspection (Full-Res ↗)</figcaption>
+        </figure>
+        
         </div>
       </section>
 

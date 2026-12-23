@@ -1278,6 +1278,19 @@ def build_flagship_html(
             g_cap = g.get("caption", slug) if isinstance(g, dict) else Path(g_url).stem.replace("-", " ").title()
             rem_gallery.append({"url": g_url, "caption": g_cap})
 
+    biz_proof_items = rem_gallery[:4]
+    biz_gallery_html = "\n".join(
+        f"""
+        <figure class="gallery-figure">
+          <a href="{esc(fix_asset_rel(g["url"], root_prefix))}" target="_blank" rel="noopener">
+            <img src="{esc(fix_asset_rel(g["url"], root_prefix))}" alt="{esc(g["caption"])}" loading="lazy" />
+          </a>
+          <figcaption class="gallery-caption mono">{esc(g["caption"])} (Full-Res ↗)</figcaption>
+        </figure>
+        """
+        for g in biz_proof_items
+    )
+
     gallery_html = "\n".join(
         f"""
         <figure class="gallery-figure">
@@ -1796,6 +1809,14 @@ def build_flagship_html(
           <div class="sim-footnote">
             <strong class="mono">Benchmark Formula Basis:</strong> {rich(sim_cfg["footnote"])}
           </div>
+        </div>
+
+        <div class="cs-sec-hdr" style="margin-top:34px;">
+          <div class="cs-sec-kicker cs-kicker-emerald mono">Empirical Benchmark Proof</div>
+          <h3 class="cs-sec-title" style="font-size:1.15rem;">Verified Telemetry Behind These Unit Economics</h3>
+        </div>
+        <div class="gallery-grid">
+          {biz_gallery_html}
         </div>
       </section>
 

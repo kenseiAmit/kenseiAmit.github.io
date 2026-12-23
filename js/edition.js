@@ -227,6 +227,11 @@ function normalizeGalleryUrl(item) {
   return typeof item === "string" ? item : item.url || "";
 }
 
+function normalizeGalleryCaption(item, idx, fallbackTitle) {
+  if (item && typeof item === "object" && item.caption) return item.caption;
+  return `${fallbackTitle} · Chart ${idx + 1}`;
+}
+
 function renderEditionSystems() {
   const grid = document.getElementById("editionSystemsGrid");
   if (!grid) return;
@@ -242,6 +247,7 @@ function renderEditionSystems() {
       const hasFullCaseStudy = Boolean(sys.flagship || sys.hasCaseStudy);
       const pillar = getPillarMeta(sys._pillarId);
       const linkedTrace = findTraceForSystem(sys.slug);
+      const chartCount = (sys.gallery || []).length;
 
       return `
         <article class="flagship-card ${isHeroSpan ? "hero-span" : ""}">
@@ -294,8 +300,8 @@ function renderEditionSystems() {
                 hasFullCaseStudy
                   ? `<a href="${caseStudyUrl(sys.slug, false)}" class="btn btn-primary btn-sm">Tech Case Study →</a>
                      <a href="${caseStudyUrl(sys.slug, true)}" class="btn btn-secondary btn-sm">📈 Business Value &amp; ROI →</a>
-                     <button type="button" class="btn btn-ghost btn-sm" data-open-system="${esc(sys.slug)}">Quick Spec</button>`
-                  : `<button type="button" class="btn btn-primary btn-sm" data-open-system="${esc(sys.slug)}">Architecture &amp; Charts</button>`
+                     <button type="button" class="btn btn-ghost btn-sm" data-open-system="${esc(sys.slug)}">Quick Spec (${chartCount})</button>`
+                  : `<button type="button" class="btn btn-primary btn-sm" data-open-system="${esc(sys.slug)}">Architecture &amp; Charts (${chartCount})</button>`
               }
               ${
                 linkedTrace
@@ -454,8 +460,13 @@ function openModal(slug, tab = "overview") {
       <a href="${esc(sys.repoUrl)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Open GitHub Repository ↗</a>
     `;
   }
+  const chartCount = (sys.gallery || []).length || (sys.primaryImage ? 1 : 0);
   document.querySelectorAll("#caseModalTabs .modal-tab").forEach((b) => {
-    b.classList.toggle("active", b.getAttribute("data-tab") === state.modalTab);
+    const t = b.getAttribute("data-tab");
+    if (t === "telemetry") {
+      b.textContent = `Charts & Demo (${chartCount})`;
+    }
+    b.classList.toggle("active", t === state.modalTab);
   });
   renderModalBody();
   if (backdrop) {
@@ -512,14 +523,29 @@ async function renderModalBody() {
       // Fallback pre remains visible offline
     }
   } else if (state.modalTab === "telemetry") {
-    const imgs = (sys.gallery || []).map(normalizeGalleryUrl).filter(Boolean);
-    const allImgs = imgs.length ? imgs : [sys.primaryImage].filter(Boolean);
+    const rawGal = (sys.gallery || []).length ? sys.gallery : (sys.primaryImage ? [sys.primaryImage] : []);
+    const items = rawGal
+      .map((item, i) => ({
+        url: normalizeGalleryUrl(item),
+        caption: normalizeGalleryCaption(item, i, sys.title)
+      }))
+      .filter((x) => Boolean(x.url));
     body.innerHTML = `
-      ${sys.liveDemoSvg ? `<div class="modal-section"><h4>Recorded Execution Trace</h4><div class="gallery-card"><img src="${esc(relUrl(sys.liveDemoSvg))}" alt="demo" /></div></div>` : ""}
+      ${sys.liveDemoSvg ? `<div class="modal-section"><h4>Recorded Execution Trace</h4><div class="gallery-card"><img src="${esc(relUrl(sys.liveDemoSvg))}" alt="${esc(sys.title)} live execution trace" /></div></div>` : ""}
       <div class="modal-section">
-        <h4>Architecture &amp; Empirical Charts (${allImgs.length})</h4>
-        <div class="gallery-grid" style="display:grid;gap:14px;">
-          ${allImgs.map((u) => `<div class="gallery-card"><img src="${esc(relUrl(u))}" alt="${esc(sys.title)} chart" style="width:100%;border-radius:10px;" /></div>`).join("")}
+        <h4>Architecture &amp; Empirical Charts (${items.length})</h4>
+        <div class="gallery-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;">
+          ${items
+            .map(
+              (it, i) => `
+              <figure class="gallery-figure" style="margin:0;">
+                <a href="${esc(relUrl(it.url))}" target="_blank" rel="noopener" title="Open full-resolution chart">
+                  <img src="${esc(relUrl(it.url))}" alt="${esc(it.caption)}" loading="${i < 2 ? "eager" : "lazy"}" style="width:100%;display:block;border-radius:10px 10px 0 0;" />
+                </a>
+                <figcaption class="gallery-caption mono">${String(i + 1).padStart(2, "0")} · ${esc(it.caption)} (Full-Res ↗)</figcaption>
+              </figure>`
+            )
+            .join("")}
         </div>
       </div>
     `;

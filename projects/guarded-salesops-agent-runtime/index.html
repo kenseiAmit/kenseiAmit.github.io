@@ -906,6 +906,21 @@ docker run --rm guarded-salesops-agent ask &quot;Summarize the current sales pip
             <strong class="mono">Benchmark Formula Basis:</strong> Grounded in repo benchmarks: <code class="inline-code">InputGuardrail</code> short-circuits rejected prompts at <code class="inline-code">0</code> LLM tokens (<code class="inline-code">100%</code> of adversarial evals vs. <code class="inline-code">~$0.008</code> multi-step agent loop baseline); <code class="inline-code">sandbox_tool.py</code> runs CRM rollups in <code class="inline-code">&lt; 10 ms</code> (modeled across a <code class="inline-code">35%</code> analytics query mix saving <code class="inline-code">6 min</code> of manual CSV/pivot work per lookup).
           </div>
         </div>
+
+        <div class="cs-sec-hdr" style="margin-top:34px;">
+          <div class="cs-sec-kicker cs-kicker-emerald mono">Empirical Benchmark Proof</div>
+          <h3 class="cs-sec-title" style="font-size:1.15rem;">Verified Telemetry Behind These Unit Economics</h3>
+        </div>
+        <div class="gallery-grid">
+          
+        <figure class="gallery-figure">
+          <a href="https://raw.githubusercontent.com/kenseiAmit/guarded-salesops-agent-runtime/main/docs/images/salesops_guardrail_telemetry.png" target="_blank" rel="noopener">
+            <img src="https://raw.githubusercontent.com/kenseiAmit/guarded-salesops-agent-runtime/main/docs/images/salesops_guardrail_telemetry.png" alt="SalesOps Guardrail &amp; Operational Telemetry" loading="lazy" />
+          </a>
+          <figcaption class="gallery-caption mono">SalesOps Guardrail &amp; Operational Telemetry (Full-Res ↗)</figcaption>
+        </figure>
+        
+        </div>
       </section>
 
       <!-- 06. Executive Stakeholder Sign-Off Grid -->

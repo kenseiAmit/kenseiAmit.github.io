@@ -479,17 +479,33 @@
           
         <figure class="gallery-figure">
           <a href="../../assets/telemetry/charts/vericount-grpo-verifiable-reasoning-rl/plot_full.png" target="_blank" rel="noopener">
-            <img src="../../assets/telemetry/charts/vericount-grpo-verifiable-reasoning-rl/plot_full.png" alt="125-Step Multi-Reward GRPO Convergence &amp; Implied Accuracy (68.6% -&gt; 92.3%)" loading="lazy" />
+            <img src="../../assets/telemetry/charts/vericount-grpo-verifiable-reasoning-rl/plot_full.png" alt="GRPO Full 125-Step Reward &amp; Accuracy Progression (68.6% -&gt; 92.3%)" loading="lazy" />
           </a>
-          <figcaption class="gallery-caption mono">125-Step Multi-Reward GRPO Convergence &amp; Implied Accuracy (68.6% -&gt; 92.3%) (Full-Res ↗)</figcaption>
+          <figcaption class="gallery-caption mono">GRPO Full 125-Step Reward &amp; Accuracy Progression (68.6% -&gt; 92.3%) (Full-Res ↗)</figcaption>
+        </figure>
+        
+
+        <figure class="gallery-figure">
+          <a href="../../assets/telemetry/charts/vericount-grpo-verifiable-reasoning-rl/fig3_reward_decomposition_5funcs.png" target="_blank" rel="noopener">
+            <img src="../../assets/telemetry/charts/vericount-grpo-verifiable-reasoning-rl/fig3_reward_decomposition_5funcs.png" alt="5-Function Deterministic Reward Decomposition (Correctness, Format, Numbering, Counting, Spelling)" loading="lazy" />
+          </a>
+          <figcaption class="gallery-caption mono">5-Function Deterministic Reward Decomposition (Correctness, Format, Numbering, Counting, Spelling) (Full-Res ↗)</figcaption>
+        </figure>
+        
+
+        <figure class="gallery-figure">
+          <a href="../../assets/telemetry/charts/vericount-grpo-verifiable-reasoning-rl/fig4_kl_and_completion_length.png" target="_blank" rel="noopener">
+            <img src="../../assets/telemetry/charts/vericount-grpo-verifiable-reasoning-rl/fig4_kl_and_completion_length.png" alt="KL-Divergence Drift (0.203) vs. Mean Terminated Reasoning Length &amp; Clipping Ratio" loading="lazy" />
+          </a>
+          <figcaption class="gallery-caption mono">KL-Divergence Drift (0.203) vs. Mean Terminated Reasoning Length &amp; Clipping Ratio (Full-Res ↗)</figcaption>
         </figure>
         
 
         <figure class="gallery-figure">
           <a href="../../assets/telemetry/charts/vericount-grpo-verifiable-reasoning-rl/plot_quick.png" target="_blank" rel="noopener">
-            <img src="../../assets/telemetry/charts/vericount-grpo-verifiable-reasoning-rl/plot_quick.png" alt="10-Step Rolling Mean Total Reward Trajectory (2.718 -&gt; 5.344)" loading="lazy" />
+            <img src="../../assets/telemetry/charts/vericount-grpo-verifiable-reasoning-rl/plot_quick.png" alt="GRPO Quick Validation Run Smoke Benchmark" loading="lazy" />
           </a>
-          <figcaption class="gallery-caption mono">10-Step Rolling Mean Total Reward Trajectory (2.718 -&gt; 5.344) (Full-Res ↗)</figcaption>
+          <figcaption class="gallery-caption mono">GRPO Quick Validation Run Smoke Benchmark (Full-Res ↗)</figcaption>
         </figure>
         
         </div>
@@ -817,6 +833,45 @@ vericount audit-telemetry</pre>
           <div class="sim-footnote">
             <strong class="mono">Benchmark Formula Basis:</strong> Grounded in repo benchmarks: <code class="inline-code">Qwen2.5-3B-Instruct</code> (<code class="inline-code">4-bit QLoRA r=64</code>) lifted from <code class="inline-code">68.6% -&gt; 92.3%</code> implied accuracy (<code class="inline-code">1.000</code> XML compliance, <code class="inline-code">KL=0.203</code>) in <code class="inline-code">125</code> GRPO steps; compares against self-hosted <code class="inline-code">vLLM</code> at <code class="inline-code">~$0.25/1k</code> tasks.
           </div>
+        </div>
+
+        <div class="cs-sec-hdr" style="margin-top:34px;">
+          <div class="cs-sec-kicker cs-kicker-emerald mono">Empirical Benchmark Proof</div>
+          <h3 class="cs-sec-title" style="font-size:1.15rem;">Verified Telemetry Behind These Unit Economics</h3>
+        </div>
+        <div class="gallery-grid">
+          
+        <figure class="gallery-figure">
+          <a href="../../assets/telemetry/charts/vericount-grpo-verifiable-reasoning-rl/plot_full.png" target="_blank" rel="noopener">
+            <img src="../../assets/telemetry/charts/vericount-grpo-verifiable-reasoning-rl/plot_full.png" alt="GRPO Full 125-Step Reward &amp; Accuracy Progression (68.6% -&gt; 92.3%)" loading="lazy" />
+          </a>
+          <figcaption class="gallery-caption mono">GRPO Full 125-Step Reward &amp; Accuracy Progression (68.6% -&gt; 92.3%) (Full-Res ↗)</figcaption>
+        </figure>
+        
+
+        <figure class="gallery-figure">
+          <a href="../../assets/telemetry/charts/vericount-grpo-verifiable-reasoning-rl/fig3_reward_decomposition_5funcs.png" target="_blank" rel="noopener">
+            <img src="../../assets/telemetry/charts/vericount-grpo-verifiable-reasoning-rl/fig3_reward_decomposition_5funcs.png" alt="5-Function Deterministic Reward Decomposition (Correctness, Format, Numbering, Counting, Spelling)" loading="lazy" />
+          </a>
+          <figcaption class="gallery-caption mono">5-Function Deterministic Reward Decomposition (Correctness, Format, Numbering, Counting, Spelling) (Full-Res ↗)</figcaption>
+        </figure>
+        
+
+        <figure class="gallery-figure">
+          <a href="../../assets/telemetry/charts/vericount-grpo-verifiable-reasoning-rl/fig4_kl_and_completion_length.png" target="_blank" rel="noopener">
+            <img src="../../assets/telemetry/charts/vericount-grpo-verifiable-reasoning-rl/fig4_kl_and_completion_length.png" alt="KL-Divergence Drift (0.203) vs. Mean Terminated Reasoning Length &amp; Clipping Ratio" loading="lazy" />
+          </a>
+          <figcaption class="gallery-caption mono">KL-Divergence Drift (0.203) vs. Mean Terminated Reasoning Length &amp; Clipping Ratio (Full-Res ↗)</figcaption>
+        </figure>
+        
+
+        <figure class="gallery-figure">
+          <a href="../../assets/telemetry/charts/vericount-grpo-verifiable-reasoning-rl/plot_quick.png" target="_blank" rel="noopener">
+            <img src="../../assets/telemetry/charts/vericount-grpo-verifiable-reasoning-rl/plot_quick.png" alt="GRPO Quick Validation Run Smoke Benchmark" loading="lazy" />
+          </a>
+          <figcaption class="gallery-caption mono">GRPO Quick Validation Run Smoke Benchmark (Full-Res ↗)</figcaption>
+        </figure>
+        
         </div>
       </section>
 
