@@ -249,6 +249,17 @@ function initGradeSimulator() {
   evaluate();
 }
 
+function applyEditionReturn() {
+  const qEd = new URLSearchParams(window.location.search).get("ed");
+  const ed = qEd || sessionStorage.getItem("ak_active_edition") || "";
+  if (!ed || !["fintech", "healthcare", "enterprise"].includes(ed)) return;
+  if (qEd) sessionStorage.setItem("ak_active_edition", ed);
+  const isRootBlog = window.location.pathname.endsWith("/blog/") || window.location.pathname.endsWith("/blog/index.html");
+  const prefix = isRootBlog ? ".." : "../..";
+  document.querySelectorAll("[data-ed-home]").forEach((a) => a.setAttribute("href", `${prefix}/${ed}/`));
+  document.querySelectorAll("[data-ed-systems]").forEach((a) => a.setAttribute("href", `${prefix}/${ed}/#systems`));
+}
+
 function bootBlog() {
   localStorage.removeItem("ak_portfolio_theme");
   const saved = localStorage.getItem(THEME_STORAGE_KEY);
@@ -266,6 +277,7 @@ function bootBlog() {
     copyText(window.location.href, "Copied article URL for sharing");
   });
 
+  applyEditionReturn();
   initScrollAndProgress();
   initGradeSimulator();
   renderMermaidDiagrams();

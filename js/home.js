@@ -1,6 +1,6 @@
 /* ==========================================================================
    Lightweight Home Page Controller (/)
-   Theme Toggle · Legacy Deep-Link Forwarding (?track= / ?system= -> /portfolio/)
+   Theme Toggle · General Edition Home Controller (/)
    ========================================================================== */
 
 import "./grid-warp.js";

@@ -139,6 +139,16 @@ function switchLens(view, { syncUrl = true } = {}) {
     window.history.replaceState({}, "", url.toString());
   }
 
+  document.querySelectorAll(".cs-pager a.cs-pager-card").forEach((card) => {
+    const slug = card.getAttribute("data-pager-slug");
+    if (!slug) return;
+    const projPrefix = document.body.dataset.projPrefix || "..";
+    const ed = card.getAttribute("data-pager-ed") || "";
+    const edSuffix = ed ? `?ed=${encodeURIComponent(ed)}` : "";
+    const sub = activeView === "business" ? "business/" : "";
+    card.setAttribute("href", `${projPrefix}/${slug}/${sub}${edSuffix}`);
+  });
+
   updateScrollSpy();
   renderVisibleMermaidBlocks(false);
 }
@@ -713,17 +723,21 @@ async function applyEditionLock() {
     const nextSlug = allowedSlugs[(idx + 1) % allowedSlugs.length];
     const prevSys = port.systems.find((x) => x.slug === prevSlug);
     const nextSys = port.systems.find((x) => x.slug === nextSlug);
-    const isBiz = (document.body.dataset.defaultView || "tech") === "business";
+    const isBiz = activeView === "business";
     const sub = isBiz ? "business/" : "";
 
     document.querySelectorAll(".cs-pager").forEach((nav) => {
       const cards = nav.querySelectorAll("a.cs-pager-card");
       if (cards[0] && prevSys) {
+        cards[0].setAttribute("data-pager-slug", prevSlug);
+        cards[0].setAttribute("data-pager-ed", ed);
         cards[0].setAttribute("href", `${projPrefix}/${prevSlug}/${sub}${edSuffix}`);
         const nameEl = cards[0].querySelector(".cs-pager-name");
         if (nameEl) nameEl.textContent = prevSys.title;
       }
       if (cards[1] && nextSys) {
+        cards[1].setAttribute("data-pager-slug", nextSlug);
+        cards[1].setAttribute("data-pager-ed", ed);
         cards[1].setAttribute("href", `${projPrefix}/${nextSlug}/${sub}${edSuffix}`);
         const nameEl = cards[1].querySelector(".cs-pager-name");
         if (nameEl) nameEl.textContent = nextSys.title;
@@ -772,7 +786,7 @@ function bootCaseStudy() {
   document.getElementById("copyPageUrlBtn")?.addEventListener("click", () => {
     const slug = document.body.dataset.slug;
     const projPrefix = document.body.dataset.projPrefix || "..";
-    const ed = new URLSearchParams(window.location.search).get("ed");
+    const ed = new URLSearchParams(window.location.search).get("ed") || sessionStorage.getItem("ak_active_edition") || "";
     const edQ = ed ? `?ed=${encodeURIComponent(ed)}` : "";
     const relTarget = activeView === "business" ? `${projPrefix}/${slug}/business/${edQ}` : `${projPrefix}/${slug}/${edQ}`;
     const shareUrl = new URL(relTarget, window.location.href).href;

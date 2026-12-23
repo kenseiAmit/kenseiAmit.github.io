@@ -1001,6 +1001,15 @@ def _draw_og_footer(draw: ImageDraw.ImageDraw, url_text: str, url_color: str, W:
     draw.text((author_x, 532), author, fill="#94A3B8", font=f_url_lg)
 
 
+def _fit_mono_font(draw: ImageDraw.ImageDraw, text: str, max_w: int = 214, start_size: int = 14, min_size: int = 10):
+    paths = ["/System/Library/Fonts/SFNSMono.ttf", "/System/Library/Fonts/Menlo.ttc"]
+    for sz in range(start_size, min_size - 1, -1):
+        f = load_font(paths, sz)
+        if draw.textlength(text, font=f) <= max_w:
+            return f
+    return load_font(paths, min_size)
+
+
 def generate_project_og_card(sys_obj: dict, spec: dict) -> str:
     OG_DIR.mkdir(parents=True, exist_ok=True)
     slug = sys_obj["slug"]
@@ -1050,7 +1059,8 @@ def generate_project_og_card(sys_obj: dict, spec: dict) -> str:
         draw.rounded_rectangle([kx, 316, kx + 250, 452], radius=16, fill="#0F172A", outline="#1E293B", width=2)
         draw.rectangle([kx, 336, kx + 5, 432], fill=cols[i % 4])
         draw.text((kx + 20, 344), kpi["val"], fill="#F8FAFC", font=f_kpi)
-        draw.text((kx + 20, 396), kpi["lbl"][:24], fill="#94A3B8", font=f_mono_xs)
+        f_lbl = _fit_mono_font(draw, kpi["lbl"], max_w=214, start_size=14, min_size=10)
+        draw.text((kx + 20, 396), kpi["lbl"], fill="#94A3B8", font=f_lbl)
         kx += 268
 
     draw.line([(72, 504), (W - 72, 504)], fill="#1E293B", width=2)
@@ -1110,7 +1120,8 @@ def generate_business_og_card(sys_obj: dict, biz: dict) -> str:
         draw.rounded_rectangle([kx, 316, kx + 250, 452], radius=16, fill="#0D1D24", outline="#1E3A3A", width=2)
         draw.rectangle([kx, 336, kx + 5, 432], fill=cols[i % 4])
         draw.text((kx + 20, 344), kpi["val"], fill="#F8FAFC", font=f_kpi)
-        draw.text((kx + 20, 396), kpi["lbl"][:24], fill="#94A3B8", font=f_mono_xs)
+        f_lbl = _fit_mono_font(draw, kpi["lbl"], max_w=214, start_size=14, min_size=10)
+        draw.text((kx + 20, 396), kpi["lbl"], fill="#94A3B8", font=f_lbl)
         kx += 268
 
     draw.line([(72, 504), (W - 72, 504)], fill="#1E3A3A", width=2)

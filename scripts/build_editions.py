@@ -34,6 +34,15 @@ def load_font(paths: list[str], size: int):
     return ImageFont.load_default()
 
 
+def _fit_mono_font(draw: ImageDraw.ImageDraw, text: str, max_w: int = 214, start_size: int = 14, min_size: int = 10):
+    paths = ["/System/Library/Fonts/SFNSMono.ttf", "/System/Library/Fonts/Menlo.ttc"]
+    for sz in range(start_size, min_size - 1, -1):
+        f = load_font(paths, sz)
+        if draw.textlength(text, font=f) <= max_w:
+            return f
+    return load_font(paths, min_size)
+
+
 def generate_edition_og_card(ed: dict, out_path: Path, accent: str = "#3B82F6") -> None:
     out_path.parent.mkdir(parents=True, exist_ok=True)
     W, H = 1200, 630
@@ -81,7 +90,8 @@ def generate_edition_og_card(ed: dict, out_path: Path, accent: str = "#3B82F6") 
         draw.rounded_rectangle([kx, 316, kx + 250, 452], radius=16, fill="#0F172A", outline="#1E293B", width=2)
         draw.rectangle([kx, 336, kx + 5, 432], fill=cols[i % 4])
         draw.text((kx + 20, 344), st["val"], fill="#F8FAFC", font=f_kpi)
-        draw.text((kx + 20, 396), st["lbl"][:24], fill="#94A3B8", font=f_mono_xs)
+        f_lbl = _fit_mono_font(draw, st["lbl"], max_w=214, start_size=14, min_size=10)
+        draw.text((kx + 20, 396), st["lbl"], fill="#94A3B8", font=f_lbl)
         kx += 268
 
     draw.line([(72, 504), (W - 72, 504)], fill="#1E293B", width=2)
@@ -136,8 +146,15 @@ def build_general_home(ed: dict) -> str:
   <script>
     (function () {{
       var q = new URLSearchParams(window.location.search);
-      if (q.has("track") || q.has("system")) {{
-        window.location.replace("portfolio/" + window.location.search + window.location.hash);
+      var trk = (q.get("track") || "").toLowerCase();
+      if (trk === "fintech") {{
+        window.location.replace("fintech/");
+      }} else if (trk === "healthcare" || trk === "medtech" || trk === "biotech") {{
+        window.location.replace("healthcare/");
+      }} else if (trk === "mlops" || trk === "cloud" || trk === "enterprise") {{
+        window.location.replace("enterprise/");
+      }} else if (q.has("track") || q.has("system")) {{
+        window.location.replace("#systems");
       }}
     }})();
   </script>

@@ -12,8 +12,15 @@
   <script>
     (function () {
       var q = new URLSearchParams(window.location.search);
-      if (q.has("track") || q.has("system")) {
-        window.location.replace("portfolio/" + window.location.search + window.location.hash);
+      var trk = (q.get("track") || "").toLowerCase();
+      if (trk === "fintech") {
+        window.location.replace("fintech/");
+      } else if (trk === "healthcare" || trk === "medtech" || trk === "biotech") {
+        window.location.replace("healthcare/");
+      } else if (trk === "mlops" || trk === "cloud" || trk === "enterprise") {
+        window.location.replace("enterprise/");
+      } else if (q.has("track") || q.has("system")) {
+        window.location.replace("#systems");
       }
     })();
   </script>
